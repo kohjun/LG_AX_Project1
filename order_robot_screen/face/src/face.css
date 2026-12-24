@@ -91,7 +91,10 @@
    테두리는 view.css()가 ::after에 덧그려서 자리를 차지하지 않는다. 틀은 안쪽 여백을 상자의 끝에서부터 잰다 */
 .bx{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;
   padding:var(--py) var(--px);min-width:var(--mw,0px);min-height:var(--mh,0px);width:fit-content;max-width:100%;
-  border:0;background:none;font:inherit;color:inherit;text-align:left;appearance:none}
+  border:0;background:none;font:inherit;color:inherit;text-align:left;appearance:none;isolation:isolate}
+/* 테두리는 상자의 바탕 위, 속 아래에 그린다. BUILD 01도 상자를 먼저 그리고 속을 그 위에 그려서,
+   테두리에 걸친 글자(쉼표의 꼬리 같은 것)가 가려지지 않는다 */
+.bx::after{z-index:-1}
 .bx.top{justify-content:flex-start}
 .bx.center{align-items:center}
 .bx.stretch{width:100%}

@@ -322,6 +322,7 @@ const CHECKS: Record<string, (shot: Shot, bad: Note) => number> = {
         case 'box':
           computed(bad, el, {
             position: 'relative', // 테두리를 덧그리는 ::after가 이 상자에 붙으려면
+            isolation: 'isolate', // 그 ::after를 이 상자의 바탕 위, 속 아래에 그리려면
             'padding-top': px(node.pad[0]),
             'padding-bottom': px(node.pad[0]),
             'min-width': px(node.minW),
@@ -717,6 +718,20 @@ describe('the layout CSS and the BUILD 01 stage share one place', () => {
     }
     expect(seen.size).toBeGreaterThan(20)
     expect(hits).toEqual([])
+  })
+
+  it('the border of a box is drawn under what the box holds, and the arrow over it', () => {
+    // 테두리는 view.css()가 상자의 ::after에 그린다. 그대로 두면 속을 덮어서, 테두리에 걸친 글자(쉼표의 꼬리)가 가려진다.
+    // BUILD 01은 상자, 속, 화살표의 차례로 그린다. jsdom은 ::after의 값을 셈해 주지 않으므로 규칙을 읽어서 본다
+    const sheet = document.createElement('style')
+    sheet.textContent = CSS
+    document.head.appendChild(sheet)
+    const rules = [...sheet.sheet!.cssRules].filter((rule): rule is CSSStyleRule => 'selectorText' in rule)
+    const said = (selector: string, key: string): string[] =>
+      rules.filter((rule) => rule.selectorText.split(',').map((each) => each.trim()).includes(selector)).map((rule) => rule.style.getPropertyValue(key))
+    const got = [said('.bx', 'isolation'), said('.bx::after', 'z-index'), said('.ptr', 'z-index')]
+    sheet.remove()
+    expect(got).toEqual([['isolate'], ['-1'], ['1']])
   })
 
   it('the holder of the BUILD 01 stage takes no room and keeps the stage as BUILD 01 made it', () => {

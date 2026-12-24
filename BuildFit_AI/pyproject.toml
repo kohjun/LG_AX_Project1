@@ -1,0 +1,15 @@
+[project]
+name = "buildfit-ai"
+version = "0.1.0"
+description = "빌트인 가전이 놓을 자리에 들어가는지 LG전자 규격서와 대조해 답하는 에이전트"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
