@@ -1,0 +1,28 @@
+{
+ "exam": "washer_exam",
+ "print": "9a940315",
+ "made_by": "k-exaone",
+ "look_twice": true,
+ "only": [
+  "E17"
+ ],
+ "runs": [
+  {
+   "E17": {
+    "lane": "만들기",
+    "asks": [],
+    "code": "def feature(washer):\n    hour = washer.hour()\n    weekday = washer.weekday()\n    urgent_day = weekday == '월' or weekday == '화' or weekday == '수' or weekday == '목' or weekday == '금'\n    if hour >= 6 and hour < 9 and urgent_day:\n        washer.wash(15, 30)\n        washer.rinse(1)\n        washer.spin(1000, 5)\n    else:\n        washer.wash(40, 40)\n        washer.rinse(2)\n        washer.spin(1200, 8)",
+    "why": "",
+    "looks": [],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    hour = washer.hour()\n    weekday = washer.weekday()\n    urgent_day = weekday == '월' or weekday == '화' or weekday == '수' or weekday == '목' or weekday == '금'\n    if hour >= 6 and hour < 9 and urgent_day:\n        washer.wash(15, 30)\n        washer.rinse(1)\n        washer.spin(1000, 5)\n    else:\n        washer.wash(40, 40)\n        washer.rinse(2)\n        washer.spin(1200, 8)",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   }
+  }
+ ]
+}

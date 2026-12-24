@@ -1,0 +1,4 @@
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--ink:#161a26;--sub:#5a6275;--line:#d5d9e3;--soft:#f4f5f9;--b:#2f4bd6;--o:#e0752d;--bt:#e8ecfc;--ot:#fcebdf;--od:#8a3d0c}
+body{margin:0;color:var(--ink);font-family:"Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}svg{display:block;width:100%;height:auto}svg text{font-family:"Noto Sans KR"}p{margin:0}

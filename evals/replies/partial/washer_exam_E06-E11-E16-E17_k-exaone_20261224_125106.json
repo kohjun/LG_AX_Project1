@@ -1,0 +1,88 @@
+{
+ "exam": "washer_exam",
+ "print": "9a940315",
+ "made_by": "k-exaone",
+ "look_twice": true,
+ "only": [
+  "E06",
+  "E11",
+  "E16",
+  "E17"
+ ],
+ "runs": [
+  {
+   "E06": {
+    "lane": "만들기",
+    "asks": [],
+    "code": "def feature(washer):\n    washer.wait_until(18)\n    washer.wash(30, 40)\n    washer.rinse(2)\n    washer.spin(1200, 6)\n",
+    "why": "",
+    "looks": [
+     {
+      "about": "언제",
+      "fact": "고객의 말에 나온 적 없는 값: 세탁 시작 18시",
+      "verdict": "정해도 됨",
+      "why": "고객은 '저녁 7시에 끝난다'는 완료 시각만 정했고, 시작 시각은 완료 시각에 맞추기 위한 내부 일정값이다. 18시에 시작해 지정된 세탁·헹굼·탈수 조건으로 19시에 끝나도록 하면 고객이 부탁한 결과는 그대로이므로 별도로 묻지 않고 설계 값으로 둘 수 있다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    washer.wait_until(18)\n    washer.wash(30, 40)\n    washer.rinse(2)\n    washer.spin(1200, 6)\n",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   },
+   "E11": {
+    "lane": "만들기",
+    "asks": [],
+    "code": "def feature(washer):\n    rinse_times = 3 if washer.load_kg() >= 5 else 2\n    washer.wash(40, 40)\n    washer.rinse(rinse_times)\n    washer.spin(1200, 8)\n",
+    "why": "",
+    "looks": [
+     {
+      "about": "얼마나",
+      "fact": "고객의 말에 나온 적 없는 값: 헹굼 횟수 3번",
+      "verdict": "이미 말함",
+      "why": "고객이 기본 헹굼을 2회로 정했고 5kg 이상이면 1회를 추가하라고 했으므로, 5kg 이상일 때 총 헹굼 횟수가 3회가 되는 것은 고객이 말한 값으로 계산해 나오는 결과입니다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    rinse_times = 3 if washer.load_kg() >= 5 else 2\n    washer.wash(40, 40)\n    washer.rinse(rinse_times)\n    washer.spin(1200, 8)\n",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   },
+   "E16": {
+    "lane": "만들기",
+    "asks": [],
+    "code": "def feature(washer):\n    minutes = washer.load_kg() * 5 // 1\n    if minutes > 60:\n        minutes = 60\n    washer.wash(minutes, 40)\n    washer.rinse(2)\n    washer.spin(1000, 7)",
+    "why": "",
+    "looks": [
+     {
+      "about": "얼마나",
+      "fact": "고객의 말에 나온 적 없는 값: 세탁 시간 59분",
+      "verdict": "정해도 됨",
+      "why": "고객은 빨래 무게에 따라 5분씩 더해 최대 60분을 넘지 않는다는 규칙만 제시했다. 59분은 그 규칙 아래에서 실제 무게에 따라 달라질 수 있는 한 값일 뿐, 별도로 확정하기를 요구한 값이 아니므로 화면 확인 대상으로 두고 추가로 묻지 않는다."
+     },
+     {
+      "about": "얼마나",
+      "fact": "세탁 시간의 정수 분 처리: 1kg당 5분을 곱한 값을 정수 분으로 버림하고, 최대 60분을 넘지 않게 함 (정한 까닭: wash()의 minutes는 정수만 받고, 고객이 말한 최대 60분 조건을 지켜야 하기 때문)",
+      "verdict": "정해도 됨",
+      "why": "고객이 말한 1kg당 5분과 최대 60분은 분명하다. wash()가 정수 분 단위만 받는 제약에 맞추어 계산 결과를 정수 분으로 처리하는 부분은 기능의 본질을 바꾸는 고객 선택 사항이 아니라 구현상의 기본 처리이므로, 별도 질문 없이 설계 기본값으로 둔다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    minutes = washer.load_kg() * 5 // 1\n    if minutes > 60:\n        minutes = 60\n    washer.wash(minutes, 40)\n    washer.rinse(2)\n    washer.spin(1000, 7)",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   }
+  }
+ ]
+}

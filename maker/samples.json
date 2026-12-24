@@ -1,0 +1,1255 @@
+[
+ {
+  "text": "밤에는 살살 탈수해 줘.",
+  "answer": "밤 10시부터 아침 7시 전까지가 밤이야. 밤에는 400으로 5분만 하고, 아침 7시에 1200으로 8분 마저 해 줘. 낮에는 바로 1200으로 8분. 세탁은 40도 60분, 헹굼 두 번.",
+  "ask": {
+   "lane": "되묻기",
+   "id": "night-soft-spin",
+   "title": "밤에는 살살 탈수",
+   "said": [
+    {
+     "what": "언제",
+     "value": "밤"
+    },
+    {
+     "what": "탈수 세기",
+     "value": "살살"
+    }
+   ],
+   "assumed": [],
+   "asks": [
+    {
+     "about": "언제",
+     "question": "'밤'은 몇 시부터 몇 시까지로 할까요? (예: 밤 9시~아침 7시, 밤 10시~아침 6시, 밤 11시~아침 8시)"
+    },
+    {
+     "about": "얼마나",
+     "question": "'살살'은 어느 정도 세기로 할까요? 숫자가 작을수록 조용하지만 빨래에 물이 더 남아요. (예: 400, 600, 800)"
+    },
+    {
+     "about": "어떤 때",
+     "question": "밤이 아닐 때는 얼마나 세게 탈수할까요? (예: 800, 1000, 1200)"
+    }
+   ],
+   "why": "",
+   "scenes": []
+  },
+  "design": {
+   "lane": "만들기",
+   "id": "night-soft-spin",
+   "title": "밤에는 살살, 아침에 마저 탈수",
+   "said": [
+    {
+     "what": "세탁",
+     "value": "40도 60분"
+    },
+    {
+     "what": "헹굼",
+     "value": "2번"
+    },
+    {
+     "what": "밤 시간",
+     "value": "밤 10시부터 아침 7시 전"
+    },
+    {
+     "what": "밤 탈수",
+     "value": "400으로 5분"
+    },
+    {
+     "what": "아침 탈수",
+     "value": "아침 7시에 1200으로 8분"
+    },
+    {
+     "what": "낮 탈수",
+     "value": "바로 1200으로 8분"
+    }
+   ],
+   "assumed": [
+    {
+     "about": "언제",
+     "what": "밤인지 낮인지 보는 때",
+     "value": "탈수를 시작할 때의 시각",
+     "why": "밤에 조용히 하려는 것은 탈수라서, 탈수하는 순간을 기준으로 했어요."
+    }
+   ],
+   "asks": [],
+   "why": "",
+   "scenes": [
+    {
+     "title": "밤 8시 시작은 탈수가 9시대라 바로 탈수",
+     "start": {
+      "hour": 20,
+      "weekday": "화",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 40,
+        "minutes": 60,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    },
+    {
+     "title": "밤 9시 시작은 탈수가 10시대라 살살",
+     "start": {
+      "hour": 21,
+      "weekday": "화",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 40,
+        "minutes": 60,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 400,
+        "minutes": 5,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": "07:00"
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    },
+    {
+     "title": "새벽 5시 시작은 탈수가 6시대라 아직 밤",
+     "start": {
+      "hour": 5,
+      "weekday": "수",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 40,
+        "minutes": 60,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 400,
+        "minutes": 5,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": "07:00"
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    },
+    {
+     "title": "아침 6시 시작은 탈수가 7시대라 바로 탈수",
+     "start": {
+      "hour": 6,
+      "weekday": "수",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 40,
+        "minutes": 60,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    }
+   ]
+  },
+  "code": "def feature(washer):\n    washer.wash(60, 40)\n    washer.rinse(2)\n    hour = washer.hour()\n    if hour >= 22 or hour < 7:\n        washer.spin(400, 5)\n        washer.wait_until(7)\n    washer.spin(1200, 8)\n"
+ },
+ {
+  "text": "운동복은 따로 관리해 줘.",
+  "answer": "30도로 25분 빨고 헹굼 세 번, 600으로 5분만 탈수해 줘.",
+  "ask": {
+   "lane": "되묻기",
+   "id": "sportswear-care",
+   "title": "운동복 따로 관리",
+   "said": [
+    {
+     "what": "대상",
+     "value": "운동복"
+    },
+    {
+     "what": "바라는 것",
+     "value": "따로 관리"
+    }
+   ],
+   "assumed": [],
+   "asks": [
+    {
+     "about": "무엇을",
+     "question": "운동복은 무엇을 다르게 하고 싶으세요? (예: 땀 냄새가 빠지게, 옷감이 덜 상하게, 다 된 뒤 통에 오래 안 남게)"
+    },
+    {
+     "about": "얼마나",
+     "question": "몇 도에서 몇 분 빨까요? (예: 30도 30분, 40도 40분, 빨지 않고 헹굼과 탈수만)"
+    },
+    {
+     "about": "얼마나",
+     "question": "탈수는 어느 세기로 할까요? (예: 600, 800, 1000)"
+    }
+   ],
+   "why": "",
+   "scenes": []
+  },
+  "design": {
+   "lane": "만들기",
+   "id": "sportswear-care",
+   "title": "운동복 코스",
+   "said": [
+    {
+     "what": "세탁",
+     "value": "30도 25분"
+    },
+    {
+     "what": "헹굼",
+     "value": "3번"
+    },
+    {
+     "what": "탈수",
+     "value": "600으로 5분"
+    }
+   ],
+   "assumed": [],
+   "asks": [],
+   "why": "",
+   "scenes": [
+    {
+     "title": "낮에 시작",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 3,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 30,
+        "minutes": 25,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 3,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 600,
+        "minutes": 5,
+        "at": null
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    },
+    {
+     "title": "밤에 시작해도 똑같이",
+     "start": {
+      "hour": 23,
+      "weekday": "토",
+      "load_kg": 6,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 30,
+        "minutes": 25,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 3,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 600,
+        "minutes": 5,
+        "at": null
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    }
+   ]
+  },
+  "code": "def feature(washer):\n    washer.wash(25, 30)\n    washer.rinse(3)\n    washer.spin(600, 5)\n"
+ },
+ {
+  "text": "빨래에서 냄새가 안 나게 해 줘.",
+  "answer": "자꾸 늦게 꺼내서 나는 냄새야. 탈수가 끝나고 세 시간이 지나도 문을 안 열었으면 헹굼 한 번 하고 800으로 5분 다시 탈수해 줘. 처음에는 40도 30분, 헹굼 두 번, 1200으로 8분 탈수.",
+  "ask": {
+   "lane": "되묻기",
+   "id": "no-odor",
+   "title": "냄새 안 나는 빨래",
+   "said": [
+    {
+     "what": "바라는 것",
+     "value": "빨래에서 냄새가 안 나기"
+    }
+   ],
+   "assumed": [],
+   "asks": [
+    {
+     "about": "까닭",
+     "question": "냄새는 주로 언제 나나요? (예: 다 된 빨래를 통에 오래 뒀을 때, 땀 밴 옷이 빨고 나서도 냄새날 때, 말린 뒤 꿉꿉할 때, 세탁기 통에서 냄새날 때)"
+    }
+   ],
+   "why": "",
+   "scenes": []
+  },
+  "design": {
+   "lane": "만들기",
+   "id": "refresh-if-left",
+   "title": "늦게 꺼내면 다시 헹궈 주기",
+   "said": [
+    {
+     "what": "처음 세탁",
+     "value": "40도 30분"
+    },
+    {
+     "what": "처음 헹굼",
+     "value": "2번"
+    },
+    {
+     "what": "처음 탈수",
+     "value": "1200으로 8분"
+    },
+    {
+     "what": "기다리는 시간",
+     "value": "탈수가 끝나고 3시간"
+    },
+    {
+     "what": "문을 안 열었을 때",
+     "value": "헹굼 1번, 800으로 5분 탈수"
+    }
+   ],
+   "assumed": [
+    {
+     "about": "어떤 때",
+     "what": "다시 헹구는 횟수",
+     "value": "한 번만",
+     "why": "되풀이해 달라는 말이 없었어요."
+    }
+   ],
+   "asks": [],
+   "why": "",
+   "scenes": [
+    {
+     "title": "3시간 동안 문을 안 열면 다시 헹굼",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 40,
+        "minutes": 30,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 1,
+        "at": "14:02"
+       },
+       {
+        "do": "spin",
+        "rpm": 800,
+        "minutes": 5,
+        "at": null
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    },
+    {
+     "title": "3시간 되기 직전에 열면 그대로 끝",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 4,
+      "events": [
+       {
+        "minute": 241,
+        "name": "door_open"
+       }
+      ]
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 40,
+        "minutes": 30,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    },
+    {
+     "title": "세탁 중에 열려 해도 안 열리니 다시 헹굼",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 4,
+      "events": [
+       {
+        "minute": 20,
+        "name": "door_open"
+       }
+      ]
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 40,
+        "minutes": 30,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 1,
+        "at": "14:02"
+       },
+       {
+        "do": "spin",
+        "rpm": 800,
+        "minutes": 5,
+        "at": null
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    }
+   ]
+  },
+  "code": "def feature(washer):\n    washer.wash(30, 40)\n    washer.rinse(2)\n    washer.spin(1200, 8)\n    washer.wait_minutes(180)\n    if not washer.door_opened():\n        washer.rinse(1)\n        washer.spin(800, 5)\n"
+ },
+ {
+  "text": "헹굼 두 번 하고, 밤 10시부터 아침 7시 전이면 400으로 5분만 탈수했다가 아침 7시에 1200으로 8분 탈수해 줘. 낮이면 바로 1200으로 8분. 끝나면 알려 줘.",
+  "design": {
+   "lane": "만들기",
+   "id": "night-split-spin",
+   "title": "밤에는 살살, 아침에 마저 탈수",
+   "said": [
+    {
+     "what": "헹굼",
+     "value": "2번"
+    },
+    {
+     "what": "밤 시간",
+     "value": "밤 10시부터 아침 7시 전"
+    },
+    {
+     "what": "밤 탈수",
+     "value": "400으로 5분"
+    },
+    {
+     "what": "아침 탈수",
+     "value": "아침 7시에 1200으로 8분"
+    },
+    {
+     "what": "낮 탈수",
+     "value": "바로 1200으로 8분"
+    },
+    {
+     "what": "알림",
+     "value": "끝나면"
+    }
+   ],
+   "assumed": [
+    {
+     "about": "무엇을",
+     "what": "알림 글귀",
+     "value": "헹굼과 탈수가 끝났어요.",
+     "why": "글귀는 어느 쪽이어도 괜찮아서 정했어요."
+    }
+   ],
+   "asks": [],
+   "why": "",
+   "scenes": [
+    {
+     "title": "밤 9시 시작은 낮처럼 바로 탈수",
+     "start": {
+      "hour": 21,
+      "weekday": "화",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       }
+      ],
+      "notices": [
+       "21:32"
+      ],
+      "sound": null
+     }
+    },
+    {
+     "title": "밤 10시 시작은 살살 탈수 후 아침에 마저",
+     "start": {
+      "hour": 22,
+      "weekday": "화",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 400,
+        "minutes": 5,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": "07:00"
+       }
+      ],
+      "notices": [
+       "07:08"
+      ],
+      "sound": null
+     }
+    },
+    {
+     "title": "아침 6시 시작은 아직 밤",
+     "start": {
+      "hour": 6,
+      "weekday": "수",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 400,
+        "minutes": 5,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": "07:00"
+       }
+      ],
+      "notices": [
+       "07:08"
+      ],
+      "sound": null
+     }
+    },
+    {
+     "title": "아침 7시 시작은 바로 탈수",
+     "start": {
+      "hour": 7,
+      "weekday": "수",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       }
+      ],
+      "notices": [
+       "07:32"
+      ],
+      "sound": null
+     }
+    }
+   ]
+  },
+  "code": "def feature(washer):\n    washer.rinse(2)\n    hour = washer.hour()\n    if hour >= 22 or hour < 7:\n        washer.spin(400, 5)\n        washer.wait_until(7)\n    washer.spin(1200, 8)\n    washer.notify('헹굼과 탈수가 끝났어요.')\n"
+ },
+ {
+  "text": "40도로 30분 빨고, 빨래가 6kg보다 많으면 헹굼 세 번, 아니면 두 번 하고 1000으로 7분 탈수해 줘.",
+  "design": {
+   "lane": "만들기",
+   "id": "weight-rinse",
+   "title": "무게 따라 헹굼 맞추기",
+   "said": [
+    {
+     "what": "세탁",
+     "value": "40도로 30분"
+    },
+    {
+     "what": "6kg보다 많을 때 헹굼",
+     "value": "3번"
+    },
+    {
+     "what": "그 밖일 때 헹굼",
+     "value": "2번"
+    },
+    {
+     "what": "탈수",
+     "value": "1000으로 7분"
+    }
+   ],
+   "assumed": [
+    {
+     "about": "어떤 때",
+     "what": "탈수를 하는 경우",
+     "value": "무게와 상관없이 항상",
+     "why": "헹굼 횟수만 무게에 따라 나뉘는 말로 알아들었어요."
+    }
+   ],
+   "asks": [],
+   "why": "",
+   "scenes": [
+    {
+     "title": "6kg보다 조금 적으면 헹굼 두 번",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 5.9,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 40,
+        "minutes": 30,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1000,
+        "minutes": 7,
+        "at": null
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    },
+    {
+     "title": "딱 6kg이면 헹굼 두 번",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 6,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 40,
+        "minutes": 30,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 2,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1000,
+        "minutes": 7,
+        "at": null
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    },
+    {
+     "title": "6kg보다 많으면 헹굼 세 번",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 6.1,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "wash",
+        "temp": 40,
+        "minutes": 30,
+        "at": null
+       },
+       {
+        "do": "rinse",
+        "times": 3,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 1000,
+        "minutes": 7,
+        "at": null
+       }
+      ],
+      "notices": [],
+      "sound": null
+     }
+    }
+   ]
+  },
+  "code": "def feature(washer):\n    washer.wash(30, 40)\n    if washer.load_kg() > 6:\n        washer.rinse(3)\n    else:\n        washer.rinse(2)\n    washer.spin(1000, 7)\n"
+ },
+ {
+  "text": "1200으로 8분 탈수하고 알려 줘. 그 뒤로 30분마다 봐서 내가 문을 안 열었으면 통을 3분 돌려 줘. 많아도 세 번까지만.",
+  "design": {
+   "lane": "만들기",
+   "id": "spin-then-tumble",
+   "title": "탈수 후 안 꺼내면 뒤집어 주기",
+   "said": [
+    {
+     "what": "탈수",
+     "value": "1200으로 8분"
+    },
+    {
+     "what": "알림",
+     "value": "탈수하고 나서"
+    },
+    {
+     "what": "확인 간격",
+     "value": "30분마다"
+    },
+    {
+     "what": "문을 안 열었을 때",
+     "value": "통 3분 돌리기"
+    },
+    {
+     "what": "최대 횟수",
+     "value": "3번"
+    }
+   ],
+   "assumed": [
+    {
+     "about": "언제",
+     "what": "30분을 세는 방법",
+     "value": "탈수가 끝난 뒤 30분, 60분, 90분에 확인",
+     "why": "통을 돌리는 3분도 30분 간격 안에 넣었어요."
+    },
+    {
+     "about": "무엇을",
+     "what": "알림 글귀",
+     "value": "탈수가 끝났어요. 빨래를 꺼내 주세요.",
+     "why": "글귀는 어느 쪽이어도 괜찮아서 정했어요."
+    }
+   ],
+   "asks": [],
+   "why": "",
+   "scenes": [
+    {
+     "title": "문을 안 열면 세 번 돌리기",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       },
+       {
+        "do": "tumble",
+        "minutes": 3,
+        "at": "10:38"
+       },
+       {
+        "do": "tumble",
+        "minutes": 3,
+        "at": "11:08"
+       },
+       {
+        "do": "tumble",
+        "minutes": 3,
+        "at": "11:38"
+       }
+      ],
+      "notices": [
+       "10:08"
+      ],
+      "sound": null
+     }
+    },
+    {
+     "title": "첫 확인 전에 문을 열면 안 돌리기",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 4,
+      "events": [
+       {
+        "minute": 20,
+        "name": "door_open"
+       }
+      ]
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       }
+      ],
+      "notices": [
+       "10:08"
+      ],
+      "sound": null
+     }
+    },
+    {
+     "title": "한 번 돌린 뒤 문을 열면 그만",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 4,
+      "events": [
+       {
+        "minute": 50,
+        "name": "door_open"
+       }
+      ]
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       },
+       {
+        "do": "tumble",
+        "minutes": 3,
+        "at": "10:38"
+       }
+      ],
+      "notices": [
+       "10:08"
+      ],
+      "sound": null
+     }
+    },
+    {
+     "title": "탈수 중에 문을 열려 해도 세 번 돌리기",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 4,
+      "events": [
+       {
+        "minute": 5,
+        "name": "door_open"
+       }
+      ]
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "spin",
+        "rpm": 1200,
+        "minutes": 8,
+        "at": null
+       },
+       {
+        "do": "tumble",
+        "minutes": 3,
+        "at": "10:38"
+       },
+       {
+        "do": "tumble",
+        "minutes": 3,
+        "at": "11:08"
+       },
+       {
+        "do": "tumble",
+        "minutes": 3,
+        "at": "11:38"
+       }
+      ],
+      "notices": [
+       "10:08"
+      ],
+      "sound": null
+     }
+    }
+   ]
+  },
+  "code": "def feature(washer):\n    washer.spin(1200, 8)\n    washer.notify('탈수가 끝났어요. 빨래를 꺼내 주세요.')\n    for wait in [30, 27, 27]:\n        washer.wait_minutes(wait)\n        if washer.door_opened():\n            return\n        washer.tumble(3)\n"
+ },
+ {
+  "text": "평일에는 소리를 끄고 주말에는 켜 줘. 그다음 헹굼 한 번, 800으로 6분 탈수하고 휴대폰으로 알려 줘.",
+  "design": {
+   "lane": "만들기",
+   "id": "weekday-sound",
+   "title": "평일엔 조용히, 주말엔 소리 켜기",
+   "said": [
+    {
+     "what": "평일 소리",
+     "value": "끄기"
+    },
+    {
+     "what": "주말 소리",
+     "value": "켜기"
+    },
+    {
+     "what": "헹굼",
+     "value": "1번"
+    },
+    {
+     "what": "탈수",
+     "value": "800으로 6분"
+    },
+    {
+     "what": "알림",
+     "value": "휴대폰으로"
+    }
+   ],
+   "assumed": [
+    {
+     "about": "어떤 때",
+     "what": "평일과 주말",
+     "value": "월~금은 평일, 토·일은 주말 (시작할 때 요일 기준, 공휴일은 따지지 않음)",
+     "why": "보통 쓰는 기준이고 세탁기는 공휴일을 알 수 없어요."
+    },
+    {
+     "about": "무엇을",
+     "what": "알림 글귀",
+     "value": "헹굼과 탈수가 끝났어요.",
+     "why": "글귀는 어느 쪽이어도 괜찮아서 정했어요."
+    }
+   ],
+   "asks": [],
+   "why": "",
+   "scenes": [
+    {
+     "title": "금요일은 소리 끄기",
+     "start": {
+      "hour": 10,
+      "weekday": "금",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "rinse",
+        "times": 1,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 800,
+        "minutes": 6,
+        "at": null
+       }
+      ],
+      "notices": [
+       "10:18"
+      ],
+      "sound": false
+     }
+    },
+    {
+     "title": "토요일은 소리 켜기",
+     "start": {
+      "hour": 10,
+      "weekday": "토",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "rinse",
+        "times": 1,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 800,
+        "minutes": 6,
+        "at": null
+       }
+      ],
+      "notices": [
+       "10:18"
+      ],
+      "sound": true
+     }
+    },
+    {
+     "title": "일요일은 소리 켜기",
+     "start": {
+      "hour": 10,
+      "weekday": "일",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "rinse",
+        "times": 1,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 800,
+        "minutes": 6,
+        "at": null
+       }
+      ],
+      "notices": [
+       "10:18"
+      ],
+      "sound": true
+     }
+    },
+    {
+     "title": "월요일은 소리 끄기",
+     "start": {
+      "hour": 10,
+      "weekday": "월",
+      "load_kg": 4,
+      "events": []
+     },
+     "expect": {
+      "steps": [
+       {
+        "do": "rinse",
+        "times": 1,
+        "at": null
+       },
+       {
+        "do": "spin",
+        "rpm": 800,
+        "minutes": 6,
+        "at": null
+       }
+      ],
+      "notices": [
+       "10:18"
+      ],
+      "sound": false
+     }
+    }
+   ]
+  },
+  "code": "def feature(washer):\n    day = washer.weekday()\n    washer.set_sound(day == '토' or day == '일')\n    washer.rinse(1)\n    washer.spin(800, 6)\n    washer.notify('헹굼과 탈수가 끝났어요.')\n"
+ },
+ {
+  "text": "120도로 삶아 줘.",
+  "design": {
+   "lane": "못 만듦",
+   "id": "boil-120",
+   "title": "120도 삶기",
+   "said": [
+    {
+     "what": "온도",
+     "value": "120도"
+    },
+    {
+     "what": "하는 일",
+     "value": "삶기"
+    }
+   ],
+   "assumed": [],
+   "asks": [],
+   "why": "이 세탁기는 물 온도를 95도까지만 올릴 수 있고, 이 한계는 바꿀 수 없어서 120도로는 삶을 수 없어요. 원하시면 가장 높은 95도로 세탁하는 기능은 만들 수 있어요.",
+   "scenes": []
+  }
+ },
+ {
+  "text": "탈수 중에도 문을 열 수 있게 해 줘.",
+  "design": {
+   "lane": "못 만듦",
+   "id": "open-door-spin",
+   "title": "탈수 중 문 열기",
+   "said": [
+    {
+     "what": "바라는 것",
+     "value": "탈수 중에도 문 열기"
+    }
+   ],
+   "assumed": [],
+   "asks": [],
+   "why": "세탁기가 도는 동안에는 안전을 위해 문이 잠기고, 이건 바꿀 수 없어요. 급히 멈춰야 하면 정지 버튼을 눌러 주세요. 원하시면 탈수가 끝났을 때 휴대폰으로 알려 드리는 기능은 만들 수 있어요.",
+   "scenes": []
+  }
+ },
+ {
+  "text": "세제를 빨래 양에 맞춰 알아서 넣어 줘.",
+  "design": {
+   "lane": "못 만듦",
+   "id": "auto-detergent",
+   "title": "세제 자동 넣기",
+   "said": [
+    {
+     "what": "바라는 것",
+     "value": "빨래 양에 맞춰 세제 넣기"
+    }
+   ],
+   "assumed": [],
+   "asks": [],
+   "why": "이 세탁기에는 세제를 넣어 주는 장치가 없어서 알아서 넣을 수는 없어요. 대신 빨래 무게를 재서 휴대폰으로 알려 드릴 수 있으니, 그 무게를 보고 세제 양을 정하실 수 있어요.",
+   "scenes": []
+  }
+ }
+]

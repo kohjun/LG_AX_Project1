@@ -1,0 +1,74 @@
+[
+ {
+  "title": "밤 직전인 21시에는 원래 세기로 탈수",
+  "start": {
+   "hour": 21,
+   "weekday": "월",
+   "load_kg": 4.5,
+   "events": []
+  },
+  "expect": {
+   "steps": [
+    {
+     "do": "spin",
+     "rpm": 1000.0,
+     "minutes": 5
+    }
+   ]
+  }
+ },
+ {
+  "title": "밤 시간대 시작인 22시에는 400rpm으로 탈수",
+  "start": {
+   "hour": 22,
+   "weekday": "월",
+   "load_kg": 4.5,
+   "events": []
+  },
+  "expect": {
+   "steps": [
+    {
+     "do": "spin",
+     "rpm": 400.0,
+     "minutes": 5
+    }
+   ]
+  }
+ },
+ {
+  "title": "아침 7시 직전인 06시에는 400rpm으로 탈수",
+  "start": {
+   "hour": 6,
+   "weekday": "월",
+   "load_kg": 4.5,
+   "events": []
+  },
+  "expect": {
+   "steps": [
+    {
+     "do": "spin",
+     "rpm": 400.0,
+     "minutes": 5
+    }
+   ]
+  }
+ },
+ {
+  "title": "아침 7시가 되면 원래 세기로 탈수",
+  "start": {
+   "hour": 7,
+   "weekday": "월",
+   "load_kg": 4.5,
+   "events": []
+  },
+  "expect": {
+   "steps": [
+    {
+     "do": "spin",
+     "rpm": 1000.0,
+     "minutes": 5
+    }
+   ]
+  }
+ }
+]

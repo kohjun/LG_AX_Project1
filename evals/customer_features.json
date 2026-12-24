@@ -1,0 +1,386 @@
+[
+ {
+  "id": "night-split-spin",
+  "title": "밤에는 살살, 아침에 마저 탈수",
+  "code": "def feature(washer):\n    washer.rinse(2)\n    hour = washer.hour()\n    if hour >= 22 or hour < 7:\n        washer.spin(400, 5)\n        washer.wait_until(7)\n    washer.spin(1200, 8)\n    washer.notify('헹굼과 탈수가 끝났어요.')\n",
+  "scenes": [
+   {
+    "title": "밤 9시 시작은 낮처럼 바로 탈수",
+    "start": {
+     "hour": 21,
+     "weekday": "화",
+     "load_kg": 4.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "rinse",
+       "times": 2
+      },
+      {
+       "do": "spin",
+       "rpm": 1200.0,
+       "minutes": 8
+      }
+     ],
+     "notices": [
+      "21:32"
+     ]
+    }
+   },
+   {
+    "title": "밤 10시 시작은 살살 탈수 후 아침에 마저",
+    "start": {
+     "hour": 22,
+     "weekday": "화",
+     "load_kg": 4.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "rinse",
+       "times": 2
+      },
+      {
+       "do": "spin",
+       "rpm": 400.0,
+       "minutes": 5
+      },
+      {
+       "do": "spin",
+       "rpm": 1200.0,
+       "minutes": 8,
+       "at": "07:00"
+      }
+     ],
+     "notices": [
+      "07:08"
+     ]
+    }
+   },
+   {
+    "title": "아침 6시 시작은 아직 밤",
+    "start": {
+     "hour": 6,
+     "weekday": "수",
+     "load_kg": 4.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "rinse",
+       "times": 2
+      },
+      {
+       "do": "spin",
+       "rpm": 400.0,
+       "minutes": 5
+      },
+      {
+       "do": "spin",
+       "rpm": 1200.0,
+       "minutes": 8,
+       "at": "07:00"
+      }
+     ],
+     "notices": [
+      "07:08"
+     ]
+    }
+   },
+   {
+    "title": "아침 7시 시작은 바로 탈수",
+    "start": {
+     "hour": 7,
+     "weekday": "수",
+     "load_kg": 4.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "rinse",
+       "times": 2
+      },
+      {
+       "do": "spin",
+       "rpm": 1200.0,
+       "minutes": 8
+      }
+     ],
+     "notices": [
+      "07:32"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "evening-finish",
+  "title": "낮에 돌려 두고 저녁에 마저 탈수",
+  "code": "def feature(washer):\n    washer.rinse(2)\n    if washer.hour() < 18:\n        washer.spin(400, 5)\n        washer.wait_until(18)\n    washer.spin(1000, 8)\n    washer.notify('탈수가 끝났어요. 꺼내 주세요.')\n",
+  "scenes": [
+   {
+    "title": "아침 9시에 돌리면 저녁 6시에 마저 탈수",
+    "start": {
+     "hour": 9,
+     "weekday": "화",
+     "load_kg": 4.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "rinse",
+       "times": 2
+      },
+      {
+       "do": "spin",
+       "rpm": 400.0,
+       "minutes": 5
+      },
+      {
+       "do": "spin",
+       "rpm": 1000.0,
+       "minutes": 8,
+       "at": "18:00"
+      }
+     ],
+     "notices": [
+      "18:08"
+     ]
+    }
+   },
+   {
+    "title": "저녁 6시에 돌리면 기다리지 않고 바로 탈수",
+    "start": {
+     "hour": 18,
+     "weekday": "화",
+     "load_kg": 4.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "rinse",
+       "times": 2
+      },
+      {
+       "do": "spin",
+       "rpm": 1000.0,
+       "minutes": 8
+      }
+     ],
+     "notices": [
+      "18:32"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "weight-rinse",
+  "title": "무게 따라 헹굼 맞추기",
+  "code": "def feature(washer):\n    washer.wash(30, 40)\n    if washer.load_kg() > 6:\n        washer.rinse(3)\n    else:\n        washer.rinse(2)\n    washer.spin(1000, 7)\n",
+  "scenes": [
+   {
+    "title": "6kg보다 조금 적으면 헹굼 두 번",
+    "start": {
+     "hour": 10,
+     "weekday": "월",
+     "load_kg": 5.9,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "wash",
+       "temp": 40.0,
+       "minutes": 30
+      },
+      {
+       "do": "rinse",
+       "times": 2
+      },
+      {
+       "do": "spin",
+       "rpm": 1000.0,
+       "minutes": 7
+      }
+     ],
+     "notices": []
+    }
+   },
+   {
+    "title": "딱 6kg이면 헹굼 두 번",
+    "start": {
+     "hour": 10,
+     "weekday": "월",
+     "load_kg": 6.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "wash",
+       "temp": 40.0,
+       "minutes": 30
+      },
+      {
+       "do": "rinse",
+       "times": 2
+      },
+      {
+       "do": "spin",
+       "rpm": 1000.0,
+       "minutes": 7
+      }
+     ],
+     "notices": []
+    }
+   },
+   {
+    "title": "6kg보다 많으면 헹굼 세 번",
+    "start": {
+     "hour": 10,
+     "weekday": "월",
+     "load_kg": 6.1,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "wash",
+       "temp": 40.0,
+       "minutes": 30
+      },
+      {
+       "do": "rinse",
+       "times": 3
+      },
+      {
+       "do": "spin",
+       "rpm": 1000.0,
+       "minutes": 7
+      }
+     ],
+     "notices": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "weekday-sound",
+  "title": "평일엔 조용히, 주말엔 소리 켜기",
+  "code": "def feature(washer):\n    day = washer.weekday()\n    washer.set_sound(day == '토' or day == '일')\n    washer.rinse(1)\n    washer.spin(800, 6)\n    washer.notify('헹굼과 탈수가 끝났어요.')\n",
+  "scenes": [
+   {
+    "title": "금요일은 소리 끄기",
+    "start": {
+     "hour": 10,
+     "weekday": "금",
+     "load_kg": 4.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "rinse",
+       "times": 1
+      },
+      {
+       "do": "spin",
+       "rpm": 800.0,
+       "minutes": 6
+      }
+     ],
+     "notices": [
+      "10:18"
+     ],
+     "sound": false
+    }
+   },
+   {
+    "title": "토요일은 소리 켜기",
+    "start": {
+     "hour": 10,
+     "weekday": "토",
+     "load_kg": 4.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "rinse",
+       "times": 1
+      },
+      {
+       "do": "spin",
+       "rpm": 800.0,
+       "minutes": 6
+      }
+     ],
+     "notices": [
+      "10:18"
+     ],
+     "sound": true
+    }
+   },
+   {
+    "title": "일요일은 소리 켜기",
+    "start": {
+     "hour": 10,
+     "weekday": "일",
+     "load_kg": 4.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "rinse",
+       "times": 1
+      },
+      {
+       "do": "spin",
+       "rpm": 800.0,
+       "minutes": 6
+      }
+     ],
+     "notices": [
+      "10:18"
+     ],
+     "sound": true
+    }
+   },
+   {
+    "title": "월요일은 소리 끄기",
+    "start": {
+     "hour": 10,
+     "weekday": "월",
+     "load_kg": 4.0,
+     "events": []
+    },
+    "expect": {
+     "steps": [
+      {
+       "do": "rinse",
+       "times": 1
+      },
+      {
+       "do": "spin",
+       "rpm": 800.0,
+       "minutes": 6
+      }
+     ],
+     "notices": [
+      "10:18"
+     ],
+     "sound": false
+    }
+   }
+  ]
+ }
+]

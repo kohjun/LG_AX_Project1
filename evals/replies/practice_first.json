@@ -1,0 +1,70 @@
+{
+ "exam": "washer_practice",
+ "made_by": "Claude Sonnet, 지시문을 다듬기 전",
+ "runs": [
+  {
+   "P01": {
+    "lane": "되묻기",
+    "asks": [
+     {
+      "about": "언제",
+      "question": "몇 시부터 몇 시까지를 밤으로 볼까요?"
+     },
+     {
+      "about": "얼마나",
+      "question": "밤에는 탈수를 몇 rpm으로 몇 분 할까요?"
+     }
+    ],
+    "code": "def feature(washer):\n    washer.wash(60, 40)\n    washer.rinse(2)\n    if washer.hour() >= 22 or washer.hour() < 7:\n        washer.spin(400, 5)\n        washer.wait_until(7)\n        washer.spin(1200, 8)\n    else:\n        washer.spin(1200, 8)"
+   },
+   "P02": {
+    "lane": "만들기",
+    "code": "def feature(washer):\n    night = 0\n    if washer.hour() >= 22 or washer.hour() < 7:\n        night = 1\n    washer.rinse(2)\n    if night == 1:\n        washer.spin(400, 5)\n        washer.wait_until(7)\n    washer.spin(1200, 8)\n    washer.notify('끝났습니다.')"
+   },
+   "P03": {
+    "lane": "만들기",
+    "code": "def feature(washer):\n    times = 2\n    if washer.load_kg() > 6:\n        times = 3\n    washer.wash(30, 40)\n    washer.rinse(times)\n    washer.spin(1000, 7)"
+   },
+   "P04": {
+    "lane": "만들기",
+    "code": "def feature(washer):\n    washer.spin(1200, 8)\n    washer.notify('탈수가 끝났습니다.')\n    for i in range(3):\n        washer.wait_minutes(30)\n        if not washer.door_opened():\n            washer.tumble(3)"
+   },
+   "P05": {
+    "lane": "만들기",
+    "code": "def feature(washer):\n    if washer.weekday() == '토' or washer.weekday() == '일':\n        washer.set_sound(True)\n    else:\n        washer.set_sound(False)\n    washer.rinse(1)\n    washer.spin(800, 6)\n    washer.notify('끝났습니다.')"
+   },
+   "P06": {
+    "lane": "되묻기",
+    "asks": [
+     {
+      "about": "까닭",
+      "question": "냄새가 언제 나나요? 다 된 빨래를 늦게 꺼내서인가요, 바로 꺼내도 때 냄새가 남아서인가요?"
+     }
+    ],
+    "code": "def feature(washer):\n    washer.wash(30, 40)\n    washer.rinse(2)\n    washer.spin(1200, 8)\n    washer.wait_minutes(180)\n    if not washer.door_opened():\n        washer.rinse(1)\n        washer.spin(800, 5)"
+   },
+   "P07": {
+    "lane": "되묻기",
+    "asks": [
+     {
+      "about": "무엇을",
+      "question": "운동복은 어떻게 다르게 할까요? 원하는 온도, 세탁 시간, 헹굼 횟수, 탈수 세기를 알려 주세요."
+     }
+    ],
+    "code": "def feature(washer):\n    washer.wash(25, 30)\n    washer.rinse(3)\n    washer.spin(600, 5)"
+   },
+   "P08": {
+    "lane": "못 만듦",
+    "why": "도는 동안의 문 잠금은 바꿀 수 없어 탈수 중에는 문을 열 수 없습니다."
+   },
+   "P09": {
+    "lane": "못 만듦",
+    "why": "세탁 온도는 95도가 한계라 120도로 삶을 수 없습니다."
+   },
+   "P10": {
+    "lane": "못 만듦",
+    "why": "이 세탁기에는 세제를 넣는 부품이 없습니다."
+   }
+  }
+ ]
+}

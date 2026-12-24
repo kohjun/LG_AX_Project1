@@ -1,0 +1,72 @@
+{
+ "exam": "washer_practice",
+ "print": "0e80848b",
+ "made_by": "k-exaone",
+ "look_twice": true,
+ "only": [
+  "P01",
+  "P07"
+ ],
+ "runs": [
+  {
+   "P01": {
+    "lane": "되묻기",
+    "asks": [
+     {
+      "about": "언제",
+      "question": "‘밤’은 몇 시부터 몇 시까지를 뜻할까요? 예: 22시부터 07시까지, 23시부터 06시까지"
+     },
+     {
+      "about": "얼마나",
+      "question": "‘살살 탈수’는 어느 정도 회전속도로 할까요? 예: 200, 400, 600 rpm 중 하나"
+     }
+    ],
+    "code": "def feature(washer):\n    washer.wash(60, 40)\n    washer.rinse(2)\n    h = washer.hour()\n    if h in (22, 23, 0, 1, 2, 3, 4, 5, 6):\n        washer.spin(400, 5)\n        h2 = washer.hour()\n        if h2 < 7 or h2 >= 22:\n            washer.wait_until(7)\n        washer.spin(1200, 8)\n    else:\n        washer.spin(1200, 8)",
+    "why": "",
+    "looks": [
+     {
+      "about": "끝난 뒤",
+      "fact": "22시에 시작하면 23:29부터 07:00까지 젖은 빨래가 7시간 31분 동안 통에 남는다",
+      "verdict": "이미 말함",
+      "why": "고객이 밤에는 400 rpm으로 5분만 탈수하고, 아침 7시에 1200 rpm으로 8분을 더 하라고 순서와 시각을 직접 지정했습니다. 따라서 그 사이에 젖은 빨래가 통에 머무는 시간은 별도로 허락을 받아야 할 새 조건이 아니라, 이미 정한 야간 탈수와 아침 탈수 지시에서 필연적으로 생기는 대기입니다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    washer.wash(60, 40)\n    washer.rinse(2)\n    h = washer.hour()\n    if h in (22, 23, 0, 1, 2, 3, 4, 5, 6):\n        washer.spin(400, 5)\n        h2 = washer.hour()\n        if h2 < 7 or h2 >= 22:\n            washer.wait_until(7)\n        washer.spin(1200, 8)\n    else:\n        washer.spin(1200, 8)",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   },
+   "P07": {
+    "lane": "되묻기",
+    "asks": [
+     {
+      "about": "무엇을",
+      "question": "운동복을 따로 관리할 때 어떤 세탁 설정을 다르게 할까요? 예를 들어 낮은 물온도, 짧은 세탁 시간, 약한 탈수, 헹굼 횟수 중 하나를 알려 주세요."
+     }
+    ],
+    "code": "def feature(washer):\n    washer.wash(25, 30)\n    washer.rinse(3)\n    washer.spin(600, 5)",
+    "why": "",
+    "looks": [
+     {
+      "about": "끝난 뒤",
+      "fact": "9시에 시작하면 가장 센 탈수가 600이라 물이 많이 남은 채로 10:06에 끝나고, 그 뒤에 할 일은 없다",
+      "verdict": "이미 말함",
+      "why": "고객이 탈수 회전수 600rpm과 탈수 시간 5분을 직접 지정했으므로, 600rpm에서 물이 많이 남는 결과와 9시 시작 시의 종료 시각은 그 지정값에서 계산되는 결과입니다. 뒤에 별도로 정할 세탁 동작도 없습니다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    washer.wash(25, 30)\n    washer.rinse(3)\n    washer.spin(600, 5)",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   }
+  }
+ ]
+}

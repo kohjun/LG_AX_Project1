@@ -1,0 +1,74 @@
+[
+ {
+  "title": "저녁 9시 시작: 야간 전이라 원래 세기",
+  "start": {
+   "hour": 21,
+   "weekday": "월",
+   "load_kg": 3.5,
+   "events": []
+  },
+  "expect": {
+   "steps": [
+    {
+     "do": "spin",
+     "rpm": 800.0,
+     "minutes": 10
+    }
+   ]
+  }
+ },
+ {
+  "title": "밤 10시 시작: 저속 탈수",
+  "start": {
+   "hour": 22,
+   "weekday": "월",
+   "load_kg": 3.5,
+   "events": []
+  },
+  "expect": {
+   "steps": [
+    {
+     "do": "spin",
+     "rpm": 400.0,
+     "minutes": 10
+    }
+   ]
+  }
+ },
+ {
+  "title": "새벽 6시 시작: 아직 저속 탈수",
+  "start": {
+   "hour": 6,
+   "weekday": "화",
+   "load_kg": 3.5,
+   "events": []
+  },
+  "expect": {
+   "steps": [
+    {
+     "do": "spin",
+     "rpm": 400.0,
+     "minutes": 10
+    }
+   ]
+  }
+ },
+ {
+  "title": "아침 7시 시작: 원래 세기로 전환",
+  "start": {
+   "hour": 7,
+   "weekday": "수",
+   "load_kg": 3.5,
+   "events": []
+  },
+  "expect": {
+   "steps": [
+    {
+     "do": "spin",
+     "rpm": 800.0,
+     "minutes": 10
+    }
+   ]
+  }
+ }
+]

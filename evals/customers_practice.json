@@ -1,0 +1,234 @@
+[
+ {
+  "id": "P01",
+  "seed": "practice-1:P01",
+  "feature": "evening-finish",
+  "hour": 10,
+  "often": 0.85,
+  "load": [
+   4.0,
+   5.0
+  ],
+  "slips": 0.08,
+  "on": 0,
+  "change": {
+   "day": 8,
+   "keeps": 0.9,
+   "does": "hand",
+   "what": "spin",
+   "to": 1200
+  },
+  "spell": null
+ },
+ {
+  "id": "P02",
+  "seed": "practice-1:P02",
+  "feature": "night-split-spin",
+  "hour": 22,
+  "often": 0.85,
+  "load": [
+   4.0,
+   7.0
+  ],
+  "slips": 0.08,
+  "on": 0,
+  "change": {
+   "day": 12,
+   "keeps": 0.8,
+   "does": "early",
+   "open": "06:50",
+   "jitter": 8
+  },
+  "spell": null
+ },
+ {
+  "id": "P03",
+  "seed": "practice-1:P03",
+  "feature": "night-split-spin",
+  "hour": 23,
+  "often": 1.0,
+  "load": [
+   4.0,
+   7.0
+  ],
+  "slips": 0.08,
+  "on": 0,
+  "change": {
+   "day": 14,
+   "keeps": 0.8,
+   "does": "early",
+   "open": "06:20",
+   "jitter": 8
+  },
+  "spell": null
+ },
+ {
+  "id": "P04",
+  "seed": "practice-1:P04",
+  "feature": "weekday-sound",
+  "hour": 21,
+  "often": 0.7,
+  "load": [
+   2.0,
+   4.0
+  ],
+  "slips": 0.08,
+  "on": 8,
+  "change": {
+   "day": 11,
+   "keeps": 1.0,
+   "does": "undo"
+  },
+  "spell": null
+ },
+ {
+  "id": "P05",
+  "seed": "practice-1:P05",
+  "feature": "evening-finish",
+  "hour": 8,
+  "often": 0.7,
+  "load": [
+   3.0,
+   6.0
+  ],
+  "slips": 0.0,
+  "on": 0,
+  "change": null,
+  "spell": {
+   "from": 11,
+   "days": 5,
+   "does": "hand",
+   "what": "spin",
+   "to": 1200
+  }
+ },
+ {
+  "id": "P06",
+  "seed": "practice-1:P06",
+  "feature": "weekday-sound",
+  "hour": 7,
+  "often": 0.85,
+  "load": [
+   4.0,
+   6.0
+  ],
+  "slips": 0.08,
+  "on": 0,
+  "change": null,
+  "spell": null
+ },
+ {
+  "id": "P07",
+  "seed": "practice-1:P07",
+  "feature": "weight-rinse",
+  "hour": 9,
+  "often": 1.0,
+  "load": [
+   2.0,
+   4.0
+  ],
+  "slips": 0.08,
+  "on": 0,
+  "change": null,
+  "spell": {
+   "from": 12,
+   "days": 5,
+   "does": "hand",
+   "what": "temp",
+   "to": 60
+  }
+ },
+ {
+  "id": "P08",
+  "seed": "practice-1:P08",
+  "feature": "night-split-spin",
+  "hour": 22,
+  "often": 0.85,
+  "load": [
+   5.0,
+   7.0
+  ],
+  "slips": 0.04,
+  "on": 0,
+  "change": null,
+  "spell": {
+   "from": 7,
+   "days": 5,
+   "does": "early",
+   "open": "06:50",
+   "jitter": 3
+  }
+ },
+ {
+  "id": "P09",
+  "seed": "practice-1:P09",
+  "feature": "evening-finish",
+  "hour": 10,
+  "often": 0.5,
+  "load": [
+   5.0,
+   8.0
+  ],
+  "slips": 0.0,
+  "on": 0,
+  "change": {
+   "day": 16,
+   "keeps": 0.9,
+   "does": "hand",
+   "what": "spin",
+   "to": 1200
+  },
+  "spell": null
+ },
+ {
+  "id": "P10",
+  "seed": "practice-1:P10",
+  "feature": "night-split-spin",
+  "hour": 23,
+  "often": 0.7,
+  "load": [
+   4.0,
+   6.0
+  ],
+  "slips": 0.0,
+  "on": 0,
+  "change": null,
+  "spell": null
+ },
+ {
+  "id": "P11",
+  "seed": "practice-1:P11",
+  "feature": "night-split-spin",
+  "hour": 22,
+  "often": 0.85,
+  "load": [
+   4.0,
+   7.0
+  ],
+  "slips": 0.08,
+  "on": 0,
+  "change": null,
+  "spell": null
+ },
+ {
+  "id": "P12",
+  "seed": "practice-1:P12",
+  "feature": "night-split-spin",
+  "hour": 23,
+  "often": 0.7,
+  "load": [
+   2.0,
+   4.0
+  ],
+  "slips": 0.08,
+  "on": 0,
+  "change": {
+   "day": 13,
+   "keeps": 0.9,
+   "does": "early",
+   "open": "06:50",
+   "jitter": 3
+  },
+  "spell": null
+ }
+]

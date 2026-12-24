@@ -1,0 +1,40 @@
+{
+ "exam": "washer_practice",
+ "print": "0e80848b",
+ "made_by": "k-exaone",
+ "look_twice": true,
+ "only": [
+  "P06"
+ ],
+ "runs": [
+  {
+   "P06": {
+    "lane": "되묻기",
+    "asks": [
+     {
+      "about": "까닭",
+      "question": "어떤 냄새가 걱정되는지 알려 주세요. 땀이나 곰팡이처럼 빨래 자체에서 나는 냄새인지, 세제가 덜 헹궈졌거나 젖은 채 오래 두어 생기는 냄새인지에 따라 필요한 세탁 방법이 달라집니다."
+     }
+    ],
+    "code": "def feature(washer):\n    washer.wash(30, 40)\n    washer.rinse(2)\n    washer.spin(1200, 8)\n    washer.wait_minutes(180)\n    if not washer.door_opened():\n        washer.rinse(1)\n        washer.spin(800, 5)",
+    "why": "",
+    "looks": [
+     {
+      "about": "끝난 뒤",
+      "fact": "9시에 시작하면 10:02부터 13:02까지 젖은 빨래가 3시간 동안 통에 남는다",
+      "verdict": "이미 말함",
+      "why": "고객이 첫 탈수 종료 후 3시간이 지나도 문을 열지 않으면 추가 헹굼과 탈수를 하라고 직접 지정했다. 해당 3시간은 고객이 정한 조건이므로 따로 묻지 않는다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    washer.wash(30, 40)\n    washer.rinse(2)\n    washer.spin(1200, 8)\n    washer.wait_minutes(180)\n    if not washer.door_opened():\n        washer.rinse(1)\n        washer.spin(800, 5)",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   }
+  }
+ ]
+}

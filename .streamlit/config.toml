@@ -1,0 +1,26 @@
+# 화면의 색, 글꼴과 실행 설정
+[theme]
+base = "light"
+primaryColor = "#000000"  # 슬라이더의 손잡이와 값 글자가 이 색으로 그려진다. 빨강은 3D 세탁기와 휴대폰의 정해진 자리에만 쓴다
+backgroundColor = "#FFFFFF"  # 흰 바탕. 3D 세탁기의 무대, 휴대폰 화면과 같은 값. 셋이 같아야 상자의 경계가 보이지 않는다
+secondaryBackgroundColor = "#F0ECE4"  # 무엇을 담는 면(조절 칸, 접힌 상자)은 웜 그레이
+textColor = "#000000"
+linkColor = "#000000"
+borderColor = "#817869"  # 웜 그레이 칸은 흰 바탕과 밝기가 거의 같아 테두리가 있어야 경계가 보인다
+showWidgetBorder = true
+baseRadius = "0.75rem"
+buttonRadius = "full"
+baseFontSize = 16
+# 글꼴 파일은 받지 않는다. 이 컴퓨터에 있는 글꼴을 앞에서부터 찾아 쓴다. 3D 세탁기, 휴대폰과 같은 묶음이다
+font = "'LG EI Text', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif"
+headingFont = "'LG EI Headline', 'LG EI Text', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif"
+
+[client]
+toolbarMode = "minimal"  # 위쪽의 Deploy 단추와 메뉴를 보이지 않게 한다
+
+[server]
+headless = true  # 처음 실행할 때 이메일을 묻지 않게 한다. 주소는 터미널에 나온다
+address = "localhost"  # 이 컴퓨터에서만 열린다. 비워 두면 같은 네트워크의 누구나 들어와 내 AI 키로 말을 보낼 수 있다
+
+[browser]
+gatherUsageStats = false

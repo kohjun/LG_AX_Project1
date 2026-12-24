@@ -1,0 +1,18 @@
+[project]
+name = "up-feature-agent"
+version = "0.1.0"
+description = "고객의 말로 가전 기능을 만드는 에이전트. 지금은 가상 세탁기까지"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.24.0",
+    "psycopg[binary]>=3.2",
+    "requests>=2.32",
+    "streamlit>=1.69.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "thinqconnect==1.0.15"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

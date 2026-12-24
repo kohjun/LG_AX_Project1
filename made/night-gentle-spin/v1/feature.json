@@ -1,0 +1,16 @@
+{
+  "featureId": "night-gentle-spin",
+  "version": 1,
+  "improves": null,
+  "appliances": [
+    "washer"
+  ],
+  "title": "밤 시간 저자극 탈수",
+  "actions": [
+    "hour",
+    "spin"
+  ],
+  "code": "feature.py",
+  "tests": "scenes.json",
+  "madeFrom": "밤에는 살살 탈수해 줘"
+}

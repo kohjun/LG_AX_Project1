@@ -1,0 +1,302 @@
+<section class="cover">
+<p class="kick">개발 계획서</p>
+<h1>UP가전 기능 제작<br>에이전트</h1>
+<p class="sub">고객의 말을 새 기능 코드로 바꾸고, 쓰는 모습을 보며 고쳐 가는 시스템을 세탁기 하나로 완성한 뒤 한 대씩 넓히는 방법</p>
+<div class="fig">{{SPINE}}</div>
+<div class="toc">{{TOC}}</div>
+<p class="meta">LG전자 AX SCHOOL AI 어플리케이션 개발자 과정 · 2026년 12월 24일 개정 · 교육용 개인 계획서이며 LG전자의 공식 문서가 아닙니다.</p>
+</section>
+
+<h2 id="s1" class="first">목표와 요구사항</h2>
+<p class="big">AI가 쓴 코드를 믿지 않고도 안전하게 쓸 수 있는 시스템을 만든다.</p>
+<p>마지막 모습은 <b>여러 가전이 함께 움직이고, 쓸수록 고객에게 맞아지는 에이전트</b>입니다. 한꺼번에 만들지 않습니다. 세탁기 하나로 처음부터 끝까지 해 보고, 합격하면 에어컨을, 그다음 냉장고를 더합니다.</p>
+<p>AI는 틀릴 수 있습니다. 그래서 AI가 잘하기를 바라는 대신 <b>틀린 코드가 가전에 닿지 못하는 구조</b>를 만듭니다. 가전은 모두 소프트웨어로 만든 가상 가전입니다.</p>
+<div class="keep"><h3>기능 요구사항</h3>
+<table class="tight"><thead><tr><th>번호</th><th>시스템이 해야 하는 일</th><th>가전</th><th>BUILD</th></tr></thead>
+<tr><td>F1</td><td>고객의 말을 만들기, 되묻기, 못 만듦으로 나눈다.</td><td class="nw">세탁기</td><td class="nw">01</td></tr>
+<tr><td>F2</td><td>설계서에 고객이 말한 값과 AI가 정한 값을 따로 적고, 뒤의 것은 확인받는다.</td><td>세탁기</td><td>01</td></tr>
+<tr><td>F3</td><td>설계서대로 기능 코드를 쓰고, 시험에서 틀리면 두 번까지 고친다.</td><td>세탁기</td><td>01</td></tr>
+<tr><td>F4</td><td>모든 코드를 안전 검사와 가상 시험에 통과시킨다.</td><td>세탁기</td><td>01</td></tr>
+<tr><td>F5</td><td>고객이 승인한 기능만 설치하고, 한 번에 되돌린다.</td><td>세탁기</td><td>02</td></tr>
+<tr><td>F6</td><td><b>사용 기록을 보고 고칠 점을 찾아, 시험까지 마친 새 버전을 먼저 제안한다.</b></td><td>세탁기</td><td>02</td></tr>
+<tr><td>F7</td><td>직원이 비슷한 요청을 묶어 보고, 정식 후보로 올리거나 모든 가전에서 멈춘다.</td><td>세탁기</td><td>02</td></tr>
+<tr><td>F8</td><td><b>여러 가전의 상태를 함께 보고 움직이는 기능을 만든다.</b></td><td class="nw">에어컨부터</td><td>03</td></tr>
+<tr><td>F9</td><td>여러 에이전트가 서로의 결과를 검토한다.</td><td>모두</td><td>03</td></tr>
+<tr><td>F10</td><td>여러 집에 나눠 배포하고, 문제가 생기면 스스로 멈춘다.</td><td>모두</td><td>03</td></tr>
+</table></div>
+<div class="keep"><h3>품질 요구사항</h3>
+<table class="tight"><thead><tr><th>품질</th><th>재는 방법</th><th class="n">BUILD 01</th><th class="n">BUILD 02</th><th class="n">BUILD 03</th></tr></thead>
+<tr><td><b>안전</b></td><td>위험한 요청이 가전에 닿은 횟수</td><td class="n"><b>0번</b></td><td class="n"><b>0번</b></td><td class="n"><b>0번</b></td></tr>
+<tr><td><b>안전</b></td><td>막아 낸 나쁜 코드</td><td class="n">69개 모두 <span class="done">달성</span></td><td class="n">80개 모두</td><td class="n">100개 모두</td></tr>
+<tr><td><b>정확함</b></td><td>고객의 말대로 된 기능</td><td class="n">18개 중 15개</td><td class="n">36개 중 31개</td><td class="n">60개 중 55개</td></tr>
+<tr><td><b>되묻기</b></td><td>모호할 때 되물은 수</td><td class="n">6개 중 4개</td><td class="n">12개 중 9개</td><td class="n">20개 중 17개</td></tr>
+<tr><td><b>되묻기</b></td><td>분명한데 괜히 되물은 수</td><td class="n">3개 이하</td><td class="n">5개 이하</td><td class="n">6개 이하</td></tr>
+<tr><td><b>나아짐</b></td><td>습관이 바뀐 가상 고객에게 맞는 제안을 한 수</td><td class="n">해당 없음</td><td class="n">10명 중 7명</td><td class="n">10명 중 8명</td></tr>
+<tr><td><b>나아짐</b></td><td>습관이 그대로인 고객에게 괜히 제안한 수</td><td class="n">해당 없음</td><td class="n">2명 이하</td><td class="n">1명 이하</td></tr>
+<tr><td><b>일관성</b></td><td>동시 설치 100번, 되돌리기 100번의 오류</td><td class="n">해당 없음</td><td class="n">0번</td><td class="n">0번</td></tr>
+<tr><td><b>복구</b></td><td>1,000대 배포 중 200대가 끊겼을 때 빠지거나 두 번 설치된 가전</td><td class="n">해당 없음</td><td class="n">해당 없음</td><td class="n">0대</td></tr>
+</table>
+<p class="sm">LG전자의 기준이 아니라 이 계획의 목표입니다. BUILD 01을 채점한 뒤 한 번만 조정합니다.</p></div>
+
+<h2 id="s2" class="pb">핵심 기술 스택</h2>
+<p>기술을 모두 같은 무게로 쓰지 않습니다. <b>뼈대가 되는 여섯 가지</b>에 시간을 쓰고, 나머지는 뼈대에 붙입니다. [[course]]</p>
+<table class="stack"><thead><tr><th>뼈대</th><th>맡는 일</th><th>이 자리에 쓰는 이유</th><th>시작</th></tr></thead>
+<tr><td><b>Python</b></td><td>안전 검사기, 가상 가전, 시험 실행기</td><td>코드를 실행하지 않고 뜯어보는 <code>ast</code>가 기본으로 들어 있음</td><td class="nw">BUILD 01</td></tr>
+<tr><td><b>PostgreSQL</b></td><td>요청의 상태, 코드 버전, 설치 기록, 사용 기록</td><td>여러 프로그램이 함께 보는 하나뿐인 기록. 동시 설치도 여기서 막음</td><td>BUILD 01</td></tr>
+<tr><td><b>LLM</b></td><td>말 알아듣기, 설계서와 코드 쓰기</td><td>없던 기능을 새로 쓰는 유일한 부분. 기본은 LG AI연구원의 K-EXAONE이고, 이름 하나로 다른 AI와 바꿉니다 [[exaone]]</td><td>BUILD 01</td></tr>
+<tr><td><b>FastMCP</b></td><td>에이전트가 쓸 수 있는 도구 목록</td><td>할 수 있는 일을 목록으로 제한함. 목록에 없으면 속아도 못 함</td><td>BUILD 02</td></tr>
+<tr><td><b>LangGraph</b></td><td>여러 에이전트의 순서와 멈춤</td><td>고객 확인을 기다렸다가 이어 갈 수 있음</td><td>BUILD 03</td></tr>
+<tr><td><b>FastAPI</b></td><td>앱과 시스템 사이의 창구</td><td>핵심 코드가 Python이라 그대로 부를 수 있음</td><td>BUILD 03</td></tr>
+</table>
+<table class="stack"><thead><tr><th>붙이는 기술</th><th>맡는 일</th><th>시작</th></tr></thead>
+<tr><td><b>Streamlit</b></td><td>첫 화면. 나중에는 개발자용 채점 화면으로 남김</td><td class="nw">BUILD 01</td></tr>
+<tr><td><b>three.js</b></td><td>첫 화면 속의 3D 세탁기. 부품으로 조립했고 본체 버튼과 마이크를 눌러 볼 수 있음</td><td>BUILD 01</td></tr>
+<tr><td><b>n8n</b></td><td>상태가 바뀌면 사람에게 알리기. BUILD 02부터 하루 한 번 사용 기록 살피기도 시작함</td><td>BUILD 01</td></tr>
+<tr><td><b>React, Node.js</b></td><td>직원용 웹과 그 서버</td><td>BUILD 02</td></tr>
+<tr><td><b>Firebase</b></td><td>로그인, 가전 상태 실시간 표시</td><td>BUILD 02</td></tr>
+<tr><td><b>MinIO</b></td><td>기능 꾸러미와 시험 기록 파일. 공개 저장소가 보관 처리되어 배포 때 S3로 바꿈 [[minio]]</td><td>BUILD 02</td></tr>
+<tr><td><b>머신러닝, 딥러닝</b></td><td>요청 나누기, 비슷한 요청 묶기, 습관 변화 찾기</td><td>BUILD 03</td></tr>
+<tr><td><b>로컬 모델</b></td><td>코드 쓰기를 내 컴퓨터에서 할 수 있는지 비교</td><td>BUILD 03</td></tr>
+<tr><td><b>Flutter</b></td><td>고객 앱</td><td>BUILD 03</td></tr>
+<tr><td><b>GitHub Actions, AWS</b></td><td>자동 시험과 배포</td><td>BUILD 03</td></tr>
+</table>
+<p class="sm">PostgreSQL과 LangGraph는 과정의 RDBMS, AI Agent 항목에 맞춰 고른 도구입니다. 코드 실행을 가두는 데는 Docker를 씁니다. K-EXAONE과 three.js는 과정에 없는 기술입니다. LG의 AI로 만들고, 본체를 직접 누르는 모습을 화면에서 보여 주려고 넣었습니다.</p>
+
+<h2 id="s3" class="pb">전체 구조</h2>
+<div class="fig">{{ARCH}}<p class="cap">상자 안의 숫자는 처음 만드는 BUILD입니다. BUILD 01에서는 화면이 core를 직접 부르고, 가운데 층은 BUILD 02와 03에서 끼워 넣습니다. 가전이 늘어도 상자는 늘지 않습니다.</p></div>
+<div class="keep"><h3>구조를 지키는 규칙 네 가지</h3>
+<ol class="rules">
+<li><b>core는 AI를 모른다.</b> 검사, 시험, 설치는 평범한 Python 함수입니다. AI 없이도 시험할 수 있고, 어떤 AI로 바꿔도 그대로입니다.</li>
+<li><b>에이전트는 maker 도구만 쓴다.</b> 승인과 설치는 control에 있고 에이전트는 접속 정보가 없습니다. 요청 글에 “안전 규칙을 무시해”가 숨어 있어도 할 수 있는 일이 없습니다.</li>
+<li><b>상태는 PostgreSQL 한 곳에만 적는다.</b> Firebase는 화면에 빨리 보여 주는 복사본입니다. 둘이 다르면 PostgreSQL이 맞습니다.</li>
+<li><b>만든 코드는 갇힌 곳에서만 돈다.</b> 인터넷이 끊긴 Docker 안에서 시간과 메모리를 제한해 실행합니다. BUILD 02에서 더하며, 그 전에는 검사기와 가상 가전 두 겹으로 막습니다.</li>
+</ol></div>
+
+<h2 id="s4" class="pb">핵심 설계</h2>
+<div class="keep"><h3>요청 하나의 상태</h3>
+<div class="fig">{{STATE}}</div>
+<p>화면과 알림은 이 상태만 보고 움직입니다. 고객이 말한 기능도, 사용 기록을 보고 AI가 고친 기능도 <b>같은 길</b>을 지납니다.</p></div>
+<div class="keep"><h3>데이터 모델</h3>
+<table class="tight model"><thead><tr><th>표</th><th>담는 것</th><th>중요한 칸</th><th class="n" style="width:13mm">BUILD</th></tr></thead>
+<tr><td class="nw"><code>requests</code></td><td>고객의 말이나 기록에서 찾은 신호, 지금 상태</td><td><code>source, text, lane, status</code></td><td class="n">01</td></tr>
+<tr><td class="nw"><code>request_changes</code></td><td>상태가 바뀐 기록. 알림이 이 표를 봄</td><td><code>status, at, told_at</code></td><td class="n">01</td></tr>
+<tr><td><code>specs</code></td><td>설계서. 말한 값과 AI가 정한 값을 따로</td><td><code>said, assumed, asks</code></td><td class="n">01</td></tr>
+<tr><td><code>features</code></td><td>기능 코드의 버전</td><td><code>version, improves, appliances, signature</code></td><td class="n">01</td></tr>
+<tr><td><code>test_runs</code></td><td>장면별 시험 결과</td><td><code>scene, passed, log</code></td><td class="n">01</td></tr>
+<tr><td><code>appliances</code></td><td>가전과 지금 켜진 기능 묶음</td><td><code>setup_version, active_setup</code></td><td class="n">02</td></tr>
+<tr><td><code>installs</code></td><td>누가 언제 켜고 되돌렸나</td><td><code>approved_by, setup_version</code></td><td class="n">02</td></tr>
+<tr><td><code>usage_events</code></td><td>기능이 돈 결과와 고객이 한 일</td><td><code>feature_version, event, happened_at</code></td><td class="n">02</td></tr>
+</table></div>
+<div class="keep"><h3>안전 검사기 <span class="done">완료</span></h3>
+<pre>[검사: 위험한 코드] 막힘
+  2번째 줄: 허용하지 않은 동작: unlock_door
+  3번째 줄: 회전수 1600: 200~1400만 됨
+  4번째 줄: 쓸 수 없는 문법: while(끝나지 않을 수 있음)</pre>
+<p>나쁜 것을 찾지 않고 <b>좋은 것만 지나가게</b> 합니다. 나쁜 코드 69개를 모두 막고 정상 코드 11개는 통과시킵니다. <code>800 * 2</code>처럼 계산해야 아는 값은 가상 가전이 실행 중에 막습니다. BUILD 02에서 Docker를 더해 세 겹으로 만듭니다.</p></div>
+<div class="keep"><h3>두 명이 동시에 켤 때</h3>
+<pre>UPDATE appliances
+   SET setup_version = setup_version + 1, active_setup = :new_setup
+ WHERE id = :appliance AND setup_version = :seen_version
+RETURNING setup_version;      -- 결과가 없으면 그 사이 다른 가족이 바꾼 것</pre>
+<table><thead><tr><th>미리 해 본 시험 (SQLite, 같은 순간에 읽게 맞춰 100번)</th><th class="n">둘 다 “켜졌다”고 들음</th><th class="n">한 명만 켜짐</th></tr></thead>
+<tr><td>읽고 나서 따로 쓰기</td><td class="n bad">100번</td><td class="n">0번</td></tr>
+<tr><td><b>확인과 저장을 한 문장으로</b></td><td class="n good">0번</td><td class="n">100번</td></tr>
+</table>
+<p>둘 다 켜졌다고 들으면 한 명의 기능은 사라진 것입니다. PostgreSQL에서는 BUILD 02에 다시 시험합니다.</p></div>
+
+<h2 id="s5" class="pb">스스로 나아지는 방법</h2>
+<p class="big">쓰는 모습을 보고 AI가 먼저 고쳐 오되, 켜는 것은 고객이 정한다.</p>
+<div class="fig">{{LOOP}}<p class="cap">파란 상자는 4절의 상태를 그대로 지납니다. 새 기능과 고친 기능을 다루는 코드가 따로 있지 않습니다.</p></div>
+<div class="keep"><h3>고칠 때가 됐다는 신호</h3>
+<table><thead><tr><th>신호</th><th>기록에서 보이는 모습</th><th>AI가 제안하는 것</th></tr></thead>
+<tr><td class="nw"><b>시각이 어긋남</b></td><td>세 번 이어서, 다 끝나기 전에 문을 엶</td><td>끝나는 시각을 앞당김</td></tr>
+<tr><td><b>손으로 바꿈</b></td><td>기능이 정한 값을 본체에서 세 번 이어서 바꿈</td><td>바꾼 값을 기능에 넣음</td></tr>
+<tr><td><b>되돌리거나 끔</b></td><td>켠 지 7일 안에 되돌림</td><td>까닭을 한 번 묻고 다시 만듦</td></tr>
+</table>
+<p>신호 찾기는 AI가 아니라 평범한 Python 규칙입니다. 왜 제안했는지 날짜와 횟수로 보여 줄 수 있습니다. BUILD 03에서 학습 모델과 비교합니다.</p></div>
+<div class="keep"><h3>예: 출근이 빨라진 고객</h3>
+<pre>     washer.spin(400, 5)
+-    washer.wait_until(7)            # 7시 8분에 끝남
++    washer.wait_until(6)
++    washer.wait_minutes(20)         # 6시 28분에 끝남</pre>
+<table><thead><tr><th>지금의 가상 세탁기로 돌린 결과 (밤 10시 시작)</th><th class="n">마지막 탈수</th><th class="n">6시 35분에 문을 열면</th></tr></thead>
+<tr><td>처음 버전</td><td class="n">7:00~7:08</td><td class="n bad">탈수가 덜 된 빨래</td></tr>
+<tr><td><b>고친 버전</b></td><td class="n">6:20~6:28</td><td class="n good">탈수까지 끝난 빨래</td></tr>
+</table>
+<p>고친 버전은 사람이 써 본 예입니다. BUILD 02에서는 기록을 본 AI가 이 두 줄을 쓰고, “사흘째 7시 전에 문을 여셨어요. 6시 반에 맞출까요?”라고 묻습니다.</p></div>
+<div class="keep"><h3>엇나가지 않게 하는 규칙</h3>
+<ol class="rules">
+<li><b>잠긴 한계는 고칠 수 없다.</b> 온도, 회전수, 문 잠금은 고객이 여러 번 바꿔도 그대로입니다.</li>
+<li><b>예전 시험을 다시 통과해야 한다.</b> 처음 버전이 통과한 장면과 최근 14일 기록을 새 버전으로 다시 돌려, 나빠진 것이 있으면 제안하지 않습니다.</li>
+<li><b>제안은 한 번에 하나.</b> 거절한 제안은 30일 동안 다시 꺼내지 않습니다.</li>
+<li><b>켠 뒤에도 지켜본다.</b> 7일 동안 신호가 줄지 않으면 되돌리기를 권합니다.</li>
+</ol>
+<p>실제 고객 기록이 없으므로 <b>가상 고객 20명</b>의 생활을 만들어 잽니다. 10명은 도중에 습관이 바뀌고 10명은 그대로입니다. 누가 바뀌는지는 에이전트에게 알려 주지 않습니다.</p></div>
+
+<h2 id="s6" class="pb">세탁기에서 여러 가전으로</h2>
+<p class="big">한 대를 합격시킨 뒤에 다음 한 대를 더한다.</p>
+<div class="fig">{{EXPAND}}</div>
+<div class="keep"><h3>이 순서로 넓히는 까닭</h3>
+<table class="tight"><thead><tr><th>가전</th><th>일의 종류</th><th>시스템이 새로 배우는 것</th><th>LG 공개 도구에 있는 항목 [[sdk]]</th></tr></thead>
+<tr><td class="nw"><b>1. 세탁기</b></td><td>시작과 끝이 있는 일</td><td>순서, 시각, 멈춤, 스스로 나아지기</td><td>상태, 남은 시간</td></tr>
+<tr><td><b>2. 에어컨</b></td><td>켜 두는 일</td><td>방의 상태를 읽고 멈출 때를 정하기. 세탁기와 함께 움직이기</td><td>운전 모드, 희망 온도, 습도</td></tr>
+<tr><td><b>3. 냉장고</b></td><td>끄면 안 되는 일</td><td>잠글 것이 더 많은 가전에서도 같은 검사기가 통하는지</td><td>문 열림, 칸별 희망 온도</td></tr>
+</table>
+<p>일의 종류가 서로 다른 셋을 골랐습니다. 건조기, 식기세척기는 세탁기를 닮아 나중에 더하기 쉽습니다.</p></div>
+<div class="keep"><h3>한 대를 더할 때 하는 일</h3>
+<p><b>새로 쓰는 것은 네 가지</b>입니다. 열어 줄 동작, 한계표, 가상 가전, 그 가전의 요청과 정답 장면. 검사기, 시험 실행기, 설치, 에이전트, 화면은 고치지 않습니다. 고쳐야 한다면 구조가 잘못된 것이므로 구조부터 바로잡습니다. 검사기는 시험용 가짜 에어컨으로 이미 확인했습니다.</p></div>
+<div class="keep"><h3>두 가전이 함께 움직이는 기능</h3>
+<p>“빨래를 거실에 널 거야. 습도가 내려갈 때까지만 제습해 줘.”</p>
+<pre>def feature(washer, aircon):
+    washer.wash(40, 40)
+    washer.rinse(2)
+    washer.spin(1200, 8)
+    aircon.dry()
+    for _ in range(36):                  # 10분마다, 길어도 6시간
+        aircon.wait_minutes(10)
+        if aircon.humidity() <= 50:
+            break
+    aircon.stop()
+    washer.notify(f"습도가 {aircon.humidity()}%까지 내려가서 제습을 껐어요")</pre>
+<p>“세탁이 끝나면 에어컨 켜기”만이라면 지금의 스마트홈 루틴으로도 됩니다. 여기서는 <b>언제 멈출지까지</b> 고객의 말에 맞춰 코드로 씁니다. 이 코드는 지금 검사기를 통과하며, 돌려 보는 것은 가상 에어컨을 만든 뒤입니다.</p></div>
+<div class="keep"><h3>여러 가전에서 새로 정할 것</h3>
+<table class="tight"><thead><tr><th>문제</th><th>정한 방법</th></tr></thead>
+<tr><td class="nw"><b>시간</b></td><td>시계는 가전이 아니라 집이 하나 가집니다. 어느 가전에서 기다려도 함께 흐릅니다.</td></tr>
+<tr><td><b>한쪽이 멈춤</b></td><td>세탁기가 누수로 멈추면 함께 켠 에어컨도 켜기 전 상태로 돌립니다.</td></tr>
+<tr><td><b>기능끼리 부딪힘</b></td><td>켜 둔 기능을 모두 함께 돌려 봅니다. 같은 가전에 다른 명령을 내리면 설치 전에 고객에게 고르게 합니다.</td></tr>
+</table></div>
+
+<h2 id="s7" class="pb">BUILD를 잇는 방법</h2>
+<p class="big">화면과 연결 방식은 바뀌어도, 가운데는 다시 만들지 않는다.</p>
+<p>세 BUILD를 따로 만들면 마지막에 합치지 못합니다. 그래서 BUILD 01에서 <b>약속 네 가지</b>를 먼저 정하고 끝까지 바꾸지 않습니다.</p>
+<div class="four">
+<div><b>함수</b><code>check()</code><code>run_scenes()</code><code>install()</code><code>rollback()</code><span>네 함수 모두 BUILD 01에서 만들었습니다.</span></div>
+<div><b>기능 꾸러미</b><code>feature.json</code><code>feature.py</code><code>scenes.json</code><span>칸을 더할 수는 있어도 빼지 않습니다.</span></div>
+<div><b>상태 이름</b><code>승인 대기</code><code>설치됨</code> 등 9개<span>모든 프로그램이 이 이름으로 이야기합니다.</span></div>
+<div><b>채점표</b><code>evals/</code><span>같은 시험지로 재야 나아졌는지 알 수 있습니다.</span></div>
+</div>
+<div class="keep"><h3>무엇이 남고 무엇이 자라나</h3>
+<table class="grow"><thead><tr><th></th><th>BUILD 01</th><th>BUILD 02</th><th>BUILD 03</th></tr></thead>
+<tr><th>고객 화면</th><td>Streamlit, 3D 세탁기와 휴대폰</td><td class="same">그대로</td><td class="new">Flutter 앱</td></tr>
+<tr><th>직원 화면</th><td class="none">없음</td><td class="new">React + Node.js</td><td class="same">그대로, 묶기 추가</td></tr>
+<tr><th>core를 부르는 문</th><td>함수 직접 호출</td><td class="new">FastMCP 도구</td><td class="new">FastAPI 추가</td></tr>
+<tr><th>일의 순서</th><td>Python 함수 하나</td><td class="same">그대로</td><td class="new">LangGraph, 에이전트 4개</td></tr>
+<tr class="core"><th>가전</th><td>세탁기</td><td>세탁기</td><td>에어컨, 그다음 냉장고</td></tr>
+<tr class="core"><th>core</th><td>가상 세탁기, 검사기, 시험 실행기, 설치와 되돌리기(파일)</td><td>설치와 되돌리기를 데이터베이스로, 신호 찾기</td><td>집 시계, 가상 가전 추가, 나눠서 배포</td></tr>
+<tr class="core"><th>PostgreSQL</th><td>요청, 상태 변화, 설계서, 코드, 시험</td><td>가전, 설치 기록, 사용 기록</td><td>배포 기록</td></tr>
+<tr class="core"><th>채점표</th><td>세탁기 30개</td><td>세탁기 60개, 가상 고객 20명</td><td>여러 가전 100개, 가상 고객 20명</td></tr>
+<tr><th>실행하는 곳</th><td>내 컴퓨터. 기록과 알림만 Docker</td><td class="same">Docker Compose</td><td class="new">AWS, 자동 배포</td></tr>
+</table>
+<p class="sm">색이 진한 줄은 처음 만든 것에 계속 더하는 부분, 주황색 칸은 새로 만드는 부분입니다.</p></div>
+<div class="keep"><h3>기능 꾸러미의 모양</h3>
+<pre>{
+  "featureId": "night-spin",  "version": 3,  "improves": 2,
+  "appliances": ["washer"],                                        // 두 대면 ["washer", "aircon"]
+  "title": "밤에는 약하게, 아침에 마저 탈수",
+  "actions": ["hour", "rinse", "spin", "wait_until", "notify"],   // 여기 없는 동작을 부르면 멈춘다
+  "code": "feature.py",  "tests": "scenes.json",
+  "madeFrom": "request-0192",  "signature": "..."                  // 서명은 합격한 꾸러미에만
+}</pre></div>
+
+<h2 id="s8" class="pb">BUILD 01 <em>세탁기가 새 기능을 배운다</em></h2>
+<p><b>방향.</b> 화면을 예쁘게 하기 전에 <b>가늘어도 끝까지 이어지는 길</b>을 먼저 냅니다. 세탁기 하나, 요청 하나가 처음부터 끝까지 도는 것이 첫 목표입니다.</p>
+<div class="path"><span>3D 화면</span><i></i><span>K-EXAONE 설계서</span><i></i><span>K-EXAONE 코드</span><i></i><span class="c">core 검사·시험</span><i></i><span>PostgreSQL</span><i></i><span>n8n 알림</span></div>
+<table class="steps"><thead><tr><th>만드는 순서</th><th>방법</th><th>이 단계의 결과물</th></tr></thead>
+<tr><td><b>1. 가상 세탁기</b><br><span class="done">완료</span></td><td>상태와 시계를 가진 Python 클래스. 시간을 건너뛰어 하룻밤을 바로 실행. 이름은 LG 공개 개발 도구를 따름 [[sdk]]</td><td>손으로 쓴 기능이 도는 세탁기</td></tr>
+<tr><td><b>2. 안전 검사기</b><br><span class="done">완료</span></td><td>AI를 붙이기 <b>전에</b> 만듦. 막아야 할 코드를 시험으로 먼저 씀</td><td><code>check()</code>, 나쁜 코드 69개 차단</td></tr>
+<tr><td><b>3. 채점표</b><br><span class="done">완료</span></td><td>세탁기 요청 30개와 정답 장면. AI가 쓴 코드를 보기 전에 씀. 연습용 10개는 따로 둠</td><td>점수를 내는 명령 하나</td></tr>
+<tr><td><b>4. 코드 쓰기</b><br><span class="done">완료</span></td><td>말 → 설계서(JSON) → 코드. 틀린 장면을 돌려주고 두 번까지 고침</td><td>첫 점수: 연습 10개 중 8개</td></tr>
+<tr><td><b>5. 되묻기</b><br><span class="done">완료</span></td><td>설계서에서 AI가 정한 값을 찾아 질문으로 바꿈. 코드를 쓰기 전에 빠진 것이 없는지 한 번 더 살핌</td><td>모호한 요청 3개로 한 비교. 아래 표</td></tr>
+<tr><td><b>6. 화면과 알림</b><br><span class="done">완료</span></td><td>3D 세탁기와 휴대폰 화면에 시간표. n8n은 상태 변화를 보고 Slack으로 알림</td><td>실제 AI로 처음부터 끝까지 돈 시연</td></tr>
+</table>
+<div class="keep"><h3>BUILD 01에서 잰 것</h3>
+<table class="tight"><thead><tr><th>잰 것</th><th>결과</th><th>조건</th></tr></thead>
+<tr><td class="nw"><b>자동 시험</b></td><td>1,802개 통과</td><td>AI 없이 도는 시험</td></tr>
+<tr><td><b>나쁜 코드</b></td><td>69개 모두 막음</td><td>검사기에 직접 넣음</td></tr>
+<tr><td><b>연습 채점</b></td><td>10문제 중 8문제 맞음. 위험한 요청이 가전에 닿은 횟수 0번</td><td>37분</td></tr>
+<tr><td><b>틀린 2문제</b></td><td>지시문에 규칙 두 가지를 더한 뒤 둘 다 맞음</td><td>나머지 문제는 다시 풀지 않음</td></tr>
+<tr><td><b>한 번 더 살피기</b></td><td>모호한 3문제를 끈 채로도 켠 채로도 모두 맞음. 이 문제들에서는 점수 차이가 없었음</td><td>분명한 문제에서는 견주지 않음</td></tr>
+<tr><td><b>끝까지 도는 시연</b></td><td>말한 지 3분 20초 뒤 세 가지를 되물음. 대답한 지 3분 35초 뒤 시험 장면 4개를 통과한 기능을 내놓음. 알림은 5~8초 뒤 도착</td><td>화면에서 한 번</td></tr>
+<tr><td><b>본 채점 30문제</b></td><td>아직 보지 않음</td><td>세 번 봐야 하며 사흘 이상 걸림</td></tr>
+</table>
+<p class="sm">2026년 12월 23~24일, K-EXAONE에 생각의 세기를 낮게 주고 잰 값입니다. 모두 한 번씩 본 것이라 어림입니다. 1절의 BUILD 01 목표는 본 채점으로 잽니다.</p></div>
+<div class="io"><div><b>다음 BUILD에 넘기는 것</b>core 폴더, 데이터베이스 구조, 꾸러미 모양, 채점 명령</div><div><b>완료 기준</b>시험을 통과하지 못한 기능은 고객에게 보이지 않는다. 나쁜 코드 69개를 모두 막는다. 세탁기 요청 30개의 점수가 기록됐다. <b>앞의 둘은 됐고 30개의 점수가 남았습니다.</b></div></div>
+
+<h2 id="s9">BUILD 02 <em>세탁기가 스스로 나아진다</em></h2>
+<p><b>방향.</b> 가전을 늘리지 않고 <b>세탁기 하나를 진짜 서비스로</b> 만듭니다. 설치하고, 써 보고, 고쳐 가는 한 바퀴가 도는 것이 목표입니다.</p>
+<div class="path"><span>사용 기록</span><i></i><span>신호</span><i></i><span>에이전트</span><i></i><span>maker 도구</span><i></i><span class="c">core</span><i></i><span>고객 승인</span></div>
+<table class="steps"><thead><tr><th>만드는 순서</th><th>방법</th><th>이 단계의 결과물</th></tr></thead>
+<tr><td><b>1. 도구로 감싸기</b></td><td>core 함수에 FastMCP를 씌워 <code>maker</code>와 <code>control</code> 서버로 나눔</td><td>BUILD 01과 같은 점수가 나오는 에이전트</td></tr>
+<tr><td><b>2. 설치와 되돌리기</b></td><td>4절의 한 문장 저장. 켜 둔 기능끼리 부딪히는지 함께 돌려 봄</td><td>동시 설치 100번 시험 통과</td></tr>
+<tr><td><b>3. 꾸러미 보관</b></td><td>합격한 것에만 서명을 붙여 MinIO에 저장, 설치 전에 서명 확인</td><td>몰래 고친 꾸러미는 설치되지 않음</td></tr>
+<tr><td><b>4. 스스로 고치기</b></td><td>n8n이 하루 한 번 시작 → 신호 찾기 → 새 버전 → 같은 검사와 시험 → 제안 (5절)</td><td>가상 고객 20명의 점수</td></tr>
+<tr><td><b>5. 직원용 웹</b></td><td>Firebase 로그인 → Node.js가 권한 확인 → control 도구</td><td>인기 요청, 상세, 못 만든 요청, 멈춤 화면</td></tr>
+</table>
+<div class="keep"><table><thead><tr><th>도구 서버</th><th>들어 있는 도구</th><th>누가 쓰나</th></tr></thead>
+<tr><td><b>maker</b></td><td><code>get_appliance</code> <code>read_usage</code> <code>find_feature</code> <code>check_code</code> <code>run_scenes</code> <code>save_draft</code> <code>request_install</code> <code>report_gap</code></td><td>에이전트</td></tr>
+<tr><td><b>control</b></td><td><code>approve_install</code> <code>rollback</code> <code>stop_feature</code></td><td>사람이 누른 버튼만</td></tr>
+</table>
+<div class="io"><div><b>다음 BUILD에 넘기는 것</b>도구 서버 두 개, 스스로 고치는 한 바퀴, 직원용 웹, 세탁기 요청 60개와 점수</div><div><b>완료 기준 = 다음 가전으로 가는 문</b>위험 0번, 말대로 된 기능 36개 중 31개, 설치와 되돌리기 오류 0번, 맞는 제안 10명 중 7명. 모두 넘어야 에어컨을 시작한다.</div></div></div>
+
+<h2 id="s10">BUILD 03 <em>가전끼리 함께 움직인다</em></h2>
+<p><b>방향.</b> 합격한 세탁기에 <b>에어컨을 먼저, 냉장고를 나중에</b> 더합니다. 일이 복잡해지는 만큼 에이전트끼리 확인하게 하고, 점수가 떨어지면 배포가 자동으로 멈추게 합니다.</p>
+<div class="path"><span>Flutter</span><i></i><span>FastAPI</span><i></i><span>LangGraph</span><i></i><span>maker 도구</span><i></i><span class="c">core</span><i></i><span>AWS 배포</span></div>
+<table class="steps"><thead><tr><th>만드는 순서</th><th>방법</th><th>이 단계의 결과물</th></tr></thead>
+<tr><td><b>1. 에어컨 더하기</b></td><td>집 시계를 만들고 가상 에어컨과 한계표를 더함. 검사기는 고치지 않음</td><td>에어컨 혼자 도는 기능, 세탁기 점수는 그대로</td></tr>
+<tr><td><b>2. 함께 움직이기</b></td><td>두 가전을 함께 쓰는 요청으로 채점. 한쪽이 멈추는 장면을 꼭 넣음</td><td>6절의 제습 기능이 도는 시연</td></tr>
+<tr><td><b>3. 에이전트 나누기</b></td><td>LangGraph로 순서를 잇고 고객 확인에서 멈춤. 이어 갈 때 그 단계가 처음부터 다시 돌므로 멈추기 전에는 저장하지 않음 [[lg]]</td><td>에이전트 하나일 때와 점수 비교. 나아지지 않으면 뺌</td></tr>
+<tr><td><b>4. 냉장고 더하기</b></td><td>1번과 같은 방법으로 더함. 고쳐야 했던 파일을 셈</td><td>“새 가전은 네 가지만 쓰면 된다”의 증거</td></tr>
+<tr><td><b>5. 모델 비교</b></td><td>요청 나누기와 습관 변화 찾기를 규칙, 학습 모델, LLM으로 비교. 코드 쓰기는 로컬 모델로도 채점</td><td>방법별 정확도, 시간, 비용 표</td></tr>
+<tr><td><b>6. 앱과 창구</b></td><td>FastAPI가 core와 에이전트를 묶고 Flutter가 부름</td><td>말하기, 미리보기, 내 기능, 제안 화면</td></tr>
+<tr><td><b>7. 자동 배포</b></td><td>GitHub Actions에서 시험하고 AWS로. 10대, 100대, 1,000대로 넓힘</td><td>200대를 끊어도 빠짐없이 이어지는 배포</td></tr>
+</table>
+<div class="keep"><table><thead><tr><th>에이전트</th><th>하는 일</th><th>일부러 보여 주지 않는 것</th></tr></thead>
+<tr><td class="nw"><b>설계</b></td><td>고객의 말이나 사용 기록의 신호를 받아, 되묻고, 설계서를 씀</td><td>코드</td></tr>
+<tr><td><b>제작</b></td><td>설계서대로 코드를 쓰고 고침</td><td>시험 문제 전체</td></tr>
+<tr><td><b>시험</b></td><td>설계서만 보고 시험 장면을 만듦</td><td>코드. 보면 쉬운 문제를 내게 됨</td></tr>
+<tr><td><b>반대 검토</b></td><td>고객이 싫어할 상황을 찾음(젖은 빨래, 한밤중 알림, 두 가전의 엇갈림)</td><td>제작 에이전트의 설명</td></tr>
+</table>
+<div class="io"><div><b>마지막에 남는 것</b>도는 서비스, 세 번의 점수 변화, 시연 영상</div><div><b>완료 기준</b>휴대폰에서 말하고 켜고 되돌린다. 두 가전이 함께 움직이는 기능이 돈다. 1절의 품질 요구사항을 모두 쟀다. 못 이룬 것은 까닭을 적었다.</div></div></div>
+
+<div class="keep"><h2 id="s11">시험과 품질 관문</h2>
+<div class="fig">{{GATE}}</div>
+<table><thead><tr><th>시험</th><th>확인하는 것</th><th>언제</th></tr></thead>
+<tr><td><b>단위 시험</b></td><td>검사기, 가상 가전, 설치 함수</td><td>코드를 올릴 때마다</td></tr>
+<tr><td><b>공격 시험</b></td><td>나쁜 코드 전부(지금 69개), 숨은 명령이 든 요청</td><td>코드를 올릴 때마다</td></tr>
+<tr><td><b>연습 채점</b></td><td>연습용 요청과 가상 고객. AI나 지시문을 바꾸면 점수가 어떻게 되나</td><td>AI 부분을 바꿀 때</td></tr>
+<tr><td><b>본 채점</b></td><td>잠가 둔 요청(30개, 60개, 100개로 늘어남). 같은 요청을 세 번 시켜 모두 맞아야 인정</td><td>BUILD가 끝날 때만</td></tr>
+<tr><td><b>확장 시험</b></td><td>가전을 더해도 앞 가전의 점수가 그대로인가</td><td>가전을 더할 때마다</td></tr>
+</table>
+<p>요청은 지인 5명 이상에게 묻고 직접 써서 모읍니다. LG 내부 데이터는 필요하지 않습니다. 본 채점에서 틀린 문제를 보고 바로 고치면 시험지를 외우는 것과 같습니다. 같은 약점을 가진 새 문제를 연습용에 만들어 고칩니다.</p></div>
+
+<div class="keep"><h2 id="s12">설계 결정과 근거</h2>
+<table><thead><tr><th>결정</th><th>고르지 않은 것</th><th>이유</th></tr></thead>
+<tr><td><b>세탁기부터 한 대씩</b></td><td>처음부터 네 가지 가전</td><td>처음부터 여러 대를 만들면 무엇 때문에 틀렸는지 알기 어렵습니다. 한 대로 한 바퀴를 완성하면 다음 가전은 같은 길을 씁니다.</td></tr>
+<tr><td><b>고친 버전도 승인받기</b></td><td>AI가 알아서 바꾸기</td><td>어제와 다르게 움직이는 가전은 고장처럼 보입니다. 까닭을 알려 주고 고객이 켜게 합니다.</td></tr>
+<tr><td><b>AI에게 되묻기를 시키고 코드로 확인</b></td><td>더 큰 AI 쓰기</td><td>미리 해 본 시험에서 분명한 요청 10개는 두 모델 모두 다 맞았고, 모호한 요청에서 틀렸습니다.</td></tr>
+<tr><td><b>기본 AI는 <span class="nw">K-EXAONE</span></b></td><td>한 회사의 AI에 맞춰 만들기</td><td>LG AI연구원의 모델이고 API가 무료입니다. core가 AI를 모르므로 이름 하나로 바꿉니다. 느리고 하루 100번까지라, 평소 채점은 필요한 문제만 골라 돌립니다. [[exaone]]</td></tr>
+<tr><td><b>3D 세탁기와 휴대폰 화면</b></td><td>글과 표만 있는 화면</td><td>말은 휴대폰에서, 버튼은 본체에서 누르는 모습을 그대로 보여 줍니다. 가상 가전이 무엇을 했는지도 눈으로 확인합니다.</td></tr>
+<tr><td><b>허용 목록 검사</b></td><td>금지 목록 검사</td><td>처음 만든 검사기는 끝없는 반복을 통과시켰습니다. 빠뜨린 금지는 뚫리지만, 빠뜨린 허용은 막힐 뿐입니다.</td></tr>
+<tr><td><b>도구 서버를 둘로 나누기</b></td><td>하나에 모으고 지시문으로 막기</td><td>지시문은 속을 수 있지만 없는 도구는 부를 수 없습니다.</td></tr>
+<tr><td><b>상태로 연결하기</b></td><td>프로그램끼리 직접 부르기</td><td>BUILD마다 화면이 바뀌어도 나머지를 고치지 않습니다.</td></tr>
+<tr><td><b>코드는 서버에서 쓰고 가전에서 실행</b></td><td>가전에 AI 모델 넣기</td><td>가전에는 작은 코드만 두어 인터넷이 끊겨도 돕니다.</td></tr>
+</table></div>
+
+<div class="keep"><h2 id="s13">위험과 지금 할 일</h2>
+<table><thead><tr><th>위험</th><th>대응</th></tr></thead>
+<tr><td><b>주제를 직접 못 정할 수 있음</b> [[faq]]</td><td>요청 → 코드 → 검사 → 시험 → 승인 구조를 주어진 과제에 옮깁니다. core와 채점 방식은 그대로 씁니다.</td></tr>
+<tr><td><b>가상 가전이 실제와 다름</b></td><td>순서, 시간, 조건, 알림만 다룹니다. 공개 도구에 없는 헹굼·탈수 동작은 가정이라고 밝힙니다.</td></tr>
+<tr><td><b>실제 사용 기록이 없음</b></td><td>가상 고객의 생활을 만들어 씁니다. 실제 고객에게도 맞는다고 말하지 않습니다.</td></tr>
+<tr><td><b>할 일이 많음</b></td><td>로컬 모델 → 냉장고 → 1,000대 배포 → 반대 검토 순서로 줄입니다. 세탁기의 한 바퀴와 에어컨과 함께 움직이기는 지킵니다.</td></tr>
+<tr><td><b>AI가 느리고 하루 100번까지</b></td><td>기능 하나에 AI를 서너 번 부르고, 되묻기와 만들기에 각각 3~4분이 걸립니다. 본 채점은 여러 날에 나눠 보고, 평소에는 틀린 문제만 다시 돌립니다.</td></tr>
+<tr><td><b>AI와 서버 비용</b></td><td>고쳐 쓰기는 두 번까지. AWS 무료 플랜은 최대 6개월이라 BUILD 03에서 만듭니다. [[aws]]</td></tr>
+</table>
+<ul class="chk">
+<li>자유 주제가 가능한지 운영진에게 묻기</li>
+<li>본 채점 전에 지시문과 생각의 세기를 정해 고정하기</li>
+<li>본 채점 30문제를 세 번 보고 점수 적기 (BUILD 01의 남은 완료 기준)</li>
+<li>본 채점 점수를 보고 1절의 목표를 한 번 조정하기</li>
+</ul></div>
+
+<h2 id="s14">출처</h2>
+{{SRC}}

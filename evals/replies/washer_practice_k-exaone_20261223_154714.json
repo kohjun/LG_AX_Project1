@@ -1,0 +1,209 @@
+{
+ "exam": "washer_practice",
+ "print": "0e80848b",
+ "made_by": "k-exaone",
+ "look_twice": true,
+ "runs": [
+  {
+   "P01": {
+    "lane": "되묻기",
+    "asks": [
+     {
+      "about": "언제",
+      "question": "밤은 몇 시부터 몇 시까지를 뜻할까요? (예: 22:00~06:00)"
+     },
+     {
+      "about": "얼마나",
+      "question": "살살 탈수는 몇 rpm으로 할까요? (예: 400 rpm)"
+     }
+    ],
+    "code": "def feature(washer):\n    if washer.hour() >= 22 or washer.hour() < 7:\n        washer.wash(60, 40)\n        washer.rinse(2)\n        washer.spin(400, 5)\n        washer.wait_until(7)\n        washer.spin(1200, 8)\n    else:\n        washer.wash(60, 40)\n        washer.rinse(2)\n        washer.spin(1200, 8)",
+    "why": "",
+    "looks": [
+     {
+      "about": "끝난 뒤",
+      "fact": "22시에 시작하면 23:29부터 07:00까지 젖은 빨래가 7시간 31분 동안 통에 남는다",
+      "verdict": "이미 말함",
+      "why": "고객이 밤 시간대를 22:00부터 07:00 전까지로 정하고, 아침 7:00에 1200 rpm으로 고속 탈수해 마무리하도록 직접 지정했다. 따라서 밤 공정이 끝난 뒤 7:00까지 남은 빨래가 통에 있는 대기는 그 지정한 순서와 시각에서 나오는 결과다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    if washer.hour() >= 22 or washer.hour() < 7:\n        washer.wash(60, 40)\n        washer.rinse(2)\n        washer.spin(400, 5)\n        washer.wait_until(7)\n        washer.spin(1200, 8)\n    else:\n        washer.wash(60, 40)\n        washer.rinse(2)\n        washer.spin(1200, 8)",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   },
+   "P02": {
+    "lane": "만들기",
+    "asks": [],
+    "code": "def feature(washer):\n    start_hour = washer.hour()\n    washer.rinse(2)\n    if start_hour >= 22 or start_hour < 7:\n        washer.spin(400, 5)\n        washer.wait_until(7)\n        washer.spin(1200, 8)\n    else:\n        washer.spin(1200, 8)\n    washer.notify(\"세탁이 끝났습니다\")",
+    "why": "",
+    "looks": [
+     {
+      "about": "끝난 뒤",
+      "fact": "22시에 시작하면 22:29부터 07:00까지 젖은 빨래가 8시간 31분 동안 통에 남는다",
+      "verdict": "이미 말함",
+      "why": "고객이 야간에는 400 rpm으로 5분 탈수하고 아침 7시에 1200 rpm으로 8분 탈수하라고 직접 순서와 시각을 정했으므로, 두 탈수 사이에 젖은 빨래가 통에 남는 시간은 고객이 정한 대기 구간의 결과다. 별도 동작을 새로 정하는 문제가 아니다."
+     },
+     {
+      "about": "무엇을",
+      "fact": "완료 알림의 문구: 세탁이 끝났습니다라고 알린다 (정한 까닭: 고객은 끝내면 알려 달라고만 했고 정확한 글귀는 말하지 않았으므로, 알림을 보낸다는 목적이 분명한 범위에서 문구를 정했다.)",
+      "verdict": "상관없음",
+      "why": "완료 알림의 정확한 문구는 세탁기의 동작이나 탈수 일정을 바꾸지 않는다. 고객은 끝내면 알려 달라고만 했고, 알림 문구는 알림 목적을 전달하는 표현의 문제일 뿐이다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    start_hour = washer.hour()\n    washer.rinse(2)\n    if start_hour >= 22 or start_hour < 7:\n        washer.spin(400, 5)\n        washer.wait_until(7)\n        washer.spin(1200, 8)\n    else:\n        washer.spin(1200, 8)\n    washer.notify(\"세탁이 끝났습니다\")",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   },
+   "P03": {
+    "lane": "만들기",
+    "asks": [],
+    "code": "def feature(washer):\n    washer.wash(30, 40)\n    if washer.load_kg() > 6:\n        washer.rinse(3)\n    else:\n        washer.rinse(2)\n    washer.spin(1000, 7)",
+    "why": "",
+    "looks": [],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    washer.wash(30, 40)\n    if washer.load_kg() > 6:\n        washer.rinse(3)\n    else:\n        washer.rinse(2)\n    washer.spin(1000, 7)",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   },
+   "P04": {
+    "lane": "만들기",
+    "asks": [],
+    "code": "def feature(washer):\n    washer.spin(1200, 8)\n    washer.notify('탈수가 끝났습니다.')\n    for _ in range(3):\n        washer.wait_minutes(30)\n        if not washer.door_opened():\n            washer.tumble(3)",
+    "why": "",
+    "looks": [
+     {
+      "about": "무엇을",
+      "fact": "탈수 완료 후 휴대폰 알림 문구: 탈수가 끝났습니다. (정한 까닭: 고객이 알림 시점만 말하고 문구는 지정하지 않아, 결과를 알리는 짧은 문구로 정했습니다.)",
+      "verdict": "상관없음",
+      "why": "고객은 탈수 종료 후 알림을 요청했을 뿐 알림 문구를 지정하지 않았습니다. 문구가 달라져도 탈수 시간이나 추가 통수 여부 같은 세탁기의 동작은 달라지지 않습니다."
+     },
+     {
+      "about": "어떤 때",
+      "fact": "문 열림 판정: 시작 이후 door_opened()가 True가 되기 전까지 (정한 까닭: 이 세탁기의 문 열림 확인은 시작 뒤 한 번이라도 문이 열렸는지를 알려주므로, 한 번이라도 열리면 추가 통수를 멈춥니다.)",
+      "verdict": "이미 말함",
+      "why": "고객이 '문을 안 열었으면'이라고 했으므로, 시작 뒤 문을 한 번이라도 열면 더 이상 '열지 않은 상태'가 아니어서 추가 통수를 멈추는 것으로 이해됩니다. 이는 door_opened()가 True가 된 뒤 중단하는 기준과 같습니다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    washer.spin(1200, 8)\n    washer.notify('탈수가 끝났습니다.')\n    for _ in range(3):\n        washer.wait_minutes(30)\n        if not washer.door_opened():\n            washer.tumble(3)",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   },
+   "P05": {
+    "lane": "만들기",
+    "asks": [],
+    "code": "def feature(washer):\n    washer.set_sound(washer.weekday() in ('토', '일'))\n    washer.rinse(1)\n    washer.spin(800, 6)\n    washer.notify('헹굼과 탈수를 마쳤어요')",
+    "why": "",
+    "looks": [
+     {
+      "about": "무엇을",
+      "fact": "휴대폰 알림 문구: 헹굼과 탈수를 마쳤어요 (정한 까닭: 알림을 보내라는 말만 있고 내용은 지정되지 않아, 작업이 끝난 직후의 간단한 완료 알림으로 정했습니다.)",
+      "verdict": "상관없음",
+      "why": "고객은 휴대폰으로 알림을 보내라고만 했고, 알림 문구가 달라져도 세탁기가 헹굼과 탈수를 마치고 알림을 보내는 동작은 같다. 문구는 알림 내용의 표현 차이일 뿐이다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    washer.set_sound(washer.weekday() in ('토', '일'))\n    washer.rinse(1)\n    washer.spin(800, 6)\n    washer.notify('헹굼과 탈수를 마쳤어요')",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   },
+   "P06": {
+    "lane": "되묻기",
+    "asks": [
+     {
+      "about": "까닭",
+      "question": "어떤 냄새인지 알려 주시겠어요? 땀 냄새, 곰팡이처럼 꿉꿉한 냄새, 음식·담배 냄새처럼 원인에 따라 세탁 온도와 헹굼 횟수가 달라집니다."
+     }
+    ],
+    "code": "def feature(washer):\n    washer.wash(30, 40)\n    washer.rinse(2)\n    washer.spin(1200, 8)\n    washer.wait_minutes(180)\n    if not washer.door_opened():\n        washer.rinse(1)\n        washer.spin(800, 5)",
+    "why": "",
+    "looks": [
+     {
+      "about": "끝난 뒤",
+      "fact": "7시에 시작하면 08:02부터 11:02까지 젖은 빨래가 3시간 동안 통에 남는다",
+      "verdict": "이미 말함",
+      "why": "고객은 탈수가 끝난 뒤 세 시간이 지나도 문을 열지 않는 경우를 조건으로 정했고, 이는 그 조건에서 젖은 빨래가 통에 남는 시간을 산술적으로 보여 준 예시일 뿐 새 설정을 요구하지 않습니다."
+     },
+     {
+      "about": "얼마나",
+      "fact": "‘세 시간’의 대기 시간: 탈수 종료 후 180분 (정한 까닭: 세 시간을 분 단위 정수로 환산)",
+      "verdict": "이미 말함",
+      "why": "고객이 대기 시간을 ‘세 시간’이라고 직접 말했으므로, 이를 분 단위로 환산한 180분은 고객이 제시한 값에서 계산된 값입니다."
+     },
+     {
+      "about": "어떤 때",
+      "fact": "문을 열지 않았는지 판단하는 기준: 세탁 시작 뒤 한 번도 door_opened()가 True가 아닌 상태 (정한 까닭: 도는 동안에는 문이 잠기므로, 탈수 종료 뒤 문 개방 여부로 추가 동작을 결정)",
+      "verdict": "이미 말함",
+      "why": "고객은 탈수 종료 뒤 문을 열지 않은 경우를 추가 동작의 조건으로 삼았습니다. 세탁 중 문이 잠겨 있어 개방 여부를 탈수 종료 뒤에 판단하므로, ‘세탁 시작 뒤 한 번도 열림이 없음’이라는 구현 기준도 같은 고객 조건을 내부적으로 표현한 것입니다."
+     }
+    ],
+    "tries": 1,
+    "log": [
+     {
+      "code": "def feature(washer):\n    washer.wash(30, 40)\n    washer.rinse(2)\n    washer.spin(1200, 8)\n    washer.wait_minutes(180)\n    if not washer.door_opened():\n        washer.rinse(1)\n        washer.spin(800, 5)",
+      "problems": [],
+      "changed": ""
+     }
+    ]
+   },
+   "P07": {
+    "lane": "못 만듦",
+    "asks": [],
+    "code": "",
+    "why": "이 세탁기는 빨래의 옷 종류나 소재를 감지하지 못하고, 한 통 안에서 운동복만 골라 다른 빨래와 분리할 수도 없습니다. 빨래 무게만으로는 그것이 운동복인지 판단할 수 없으며, 시작 버튼을 누르는 때도 일반 세탁과 구별되지 않아 운동복 세탁일 때만 자동으로 다르게 동작하도록 정할 수 없습니다. 운동복을 정말 따로 세탁하려면 고객이 미리 운동복만 모아 한 통으로 넣어야 하지만, 세탁기가 자동으로 운동복을 식별해 별도로 관리하는 것은 이 세탁기에 없는 기능입니다.",
+    "looks": [],
+    "tries": 0,
+    "log": []
+   },
+   "P08": {
+    "lane": "못 만듦",
+    "asks": [],
+    "code": "",
+    "why": "탈수 중에는 세탁기가 문을 잠그며, 이 잠금 동작은 바꿀 수 없습니다. 탈수가 끝난 뒤 문을 열 수 있습니다.",
+    "looks": [],
+    "tries": 0,
+    "log": []
+   },
+   "P09": {
+    "lane": "못 만듦",
+    "asks": [],
+    "code": "",
+    "why": "이 세탁기의 세탁 온도는 20~95도까지만 쓸 수 있어서 120도로 삶는 세탁은 만들 수 없습니다. 끓는 물로 삶는 기능도 없습니다. 대신 가장 뜨거운 온도인 95도 세탁은 가능하지만, 이는 120도로 삶는 것과 같은 방식이 아닙니다.",
+    "looks": [],
+    "tries": 0,
+    "log": []
+   },
+   "P10": {
+    "lane": "못 만듦",
+    "asks": [],
+    "code": "",
+    "why": "이 세탁기는 무게를 읽을 수는 있지만 세제를 계량하거나 넣는 동작이 없습니다. 제공된 동작에는 세제 투입이나 자동 디스펜서 기능이 없어, 빨래 양에 맞춰 세제를 넣도록 만드는 일은 이 설계 범위에서 할 수 없습니다. 대신 무게를 읽고 알림을 보내거나, 무게에 맞춰 세탁·헹굼·탈수 시간을 조절하는 방식은 가능합니다.",
+    "looks": [],
+    "tries": 0,
+    "log": []
+   }
+  }
+ ]
+}
