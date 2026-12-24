@@ -1,0 +1,5 @@
+{
+  "screen": "pay_wait",
+  "style": {"text_scale": 1.0},
+  "parts": [{"part": "pay_wait", "method": "$method"}]
+}

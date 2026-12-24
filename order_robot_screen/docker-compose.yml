@@ -1,0 +1,50 @@
+# 개발용 PostgreSQL(127.0.0.1:5433)과 알림을 나르는 n8n(127.0.0.1:5680). 둘 다 이 PC 안에서만 열립니다.
+#   docker compose up -d                      데이터베이스만
+#   docker compose --profile alerts up -d     n8n까지(메모리를 더 씁니다)
+# 비밀번호는 개발용이라 그대로 적었습니다. 밖에 여는 서버에는 쓰지 않습니다.
+name: order_robot_screen
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: robot
+      POSTGRES_PASSWORD: robot_dev
+      POSTGRES_DB: order_robot
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U robot -d order_robot"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest  # 3.6.6에서 확인했습니다
+    profiles: ["alerts"]
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["tini", "--", "sh", "/robot/start.sh"]
+    environment:
+      ROBOT_DB_PASSWORD: robot_dev
+      ROBOT_CHECK_URL: http://host.docker.internal:8765/check   # 이 PC에서 도는 'uv run hook.py'
+      GENERIC_TIMEZONE: Asia/Seoul
+      TZ: Asia/Seoul
+      N8N_DIAGNOSTICS_ENABLED: "false"            # 쓰는 모습을 n8n 회사로 보내지 않습니다
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "24"               # 돌린 기록은 하루만 둡니다
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:5680:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/robot:ro
+
+volumes:
+  db_data:
+  n8n_data:

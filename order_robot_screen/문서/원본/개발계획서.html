@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>주문 로봇 화면 에이전트 개발 계획서</title>
+<style>
+@page { size: A4; margin: 0; }
+:root { --blue:#2d46d6; --ink:#16181d; --sub:#5b6170; --line:#d9dce5; --fill:#e8ebfa; --navy:#161a27; --orange:#e0762b; --peach:#f7b58f; --ofill:#fbe9dc; --odark:#8a3f0c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; color: var(--ink); font-size: 9.3pt; line-height: 1.62; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 16mm 18mm 0; position: relative; page-break-after: always; overflow: hidden; }
+.body { height: 262mm; overflow: hidden; }
+.foot { position: absolute; left: 18mm; right: 18mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 7.6pt; color: #6b7180; }
+h2 { font-size: 17pt; line-height: 1.3; margin: 0 0 2.5mm; font-weight: 700; }
+h2 .n { color: var(--blue); margin-right: 3mm; }
+h3 { font-size: 10.6pt; margin: 5.5mm 0 1.5mm; font-weight: 700; }
+h3 .n { color: var(--blue); margin-right: 2mm; }
+p { margin: 0 0 2mm; }
+.lead { font-size: 9.6pt; margin-bottom: 3mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.5; margin: 1mm 0 2mm; }
+th { text-align: left; font-weight: 700; border-bottom: 1.2px solid var(--ink); padding: 1.4mm 2.5mm 1.4mm 0; font-size: 8.1pt; }
+td { border-bottom: 0.6px solid var(--line); padding: 1.5mm 2.5mm 1.5mm 0; vertical-align: top; }
+td:first-child { font-weight: 700; }
+td.plain:first-child, tr.plain td:first-child { font-weight: 400; }
+code { font-family: Consolas, "Noto Sans KR", monospace; background: #eef0f6; padding: 0 1mm; border-radius: 2px; font-size: 8.2pt; }
+pre { background: #f4f5f9; border-radius: 3px; padding: 3mm 4mm; font-family: Consolas, "Noto Sans KR", monospace; font-size: 7.9pt; line-height: 1.5; margin: 1.5mm 0 2mm; white-space: pre; }
+.note { color: var(--sub); font-size: 8.1pt; }
+.cols { display: flex; gap: 6mm; }
+.cols > div { flex: 1; }
+.box { border: 0.6px solid var(--line); border-radius: 3px; padding: 3mm 4mm; }
+.box h4 { margin: 0 0 1.5mm; font-size: 9pt; }
+.box.blue { background: var(--fill); border-color: var(--fill); }
+.box.orange { background: var(--ofill); border-color: var(--ofill); }
+ul, ol { margin: 0 0 2mm; padding-left: 4.5mm; }
+ul.two { columns: 2; column-gap: 6mm; margin-bottom: 0; }
+table.tight td { padding-top: 1.15mm; padding-bottom: 1.15mm; }
+li { margin-bottom: 0.6mm; }
+.tag { display: inline-block; font-size: 7.4pt; font-weight: 700; color: var(--blue); letter-spacing: 0.02em; }
+.key { background: var(--navy); color: #fff; border-radius: 3px; padding: 2.6mm 4mm; margin: 3mm 0; font-size: 9pt; }
+.key b { color: var(--peach); }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2mm; margin: 2mm 0; font-size: 8.3pt; }
+.chain span { background: var(--fill); border-radius: 10px; padding: 0.8mm 2.6mm; }
+.chain i { font-style: normal; color: var(--sub); }
+.done { border-left: 2.5px solid var(--blue); padding: 0.5mm 0 0.5mm 3mm; margin: 2mm 0 0; font-size: 8.6pt; }
+a { color: inherit; text-decoration: none; }
+svg text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+/* cover */
+.cover .eyebrow { color: var(--blue); font-weight: 700; font-size: 10pt; margin-top: 6mm; }
+.cover h1 { font-size: 34pt; line-height: 1.18; margin: 5mm 0 6mm; font-weight: 700; letter-spacing: -0.01em; }
+.cover .sub { font-size: 11.5pt; line-height: 1.7; }
+.stairs { display: flex; gap: 3.5mm; align-items: flex-end; margin-top: 16mm; }
+.stairs .col { flex: 1; }
+.stairs .col .b { font-size: 7.4pt; font-weight: 700; color: var(--blue); }
+.stairs .col .t { font-size: 9pt; font-weight: 700; margin-bottom: 1.5mm; }
+.stairs .cell { background: var(--fill); border-radius: 2px; padding: 1.5mm 3mm; margin-top: 1.5mm; font-size: 8.4pt; }
+.corebar { background: var(--navy); color: #fff; border-radius: 3px; padding: 3mm 4mm; margin-top: 1.5mm; display: flex; justify-content: space-between; font-size: 8.6pt; }
+.corebar b { font-size: 10pt; margin-right: 4mm; }
+.corebar .r { color: var(--peach); font-weight: 700; }
+.toc { display: flex; gap: 10mm; margin-top: 22mm; font-size: 9pt; }
+.toc > div { flex: 1; }
+.toc .row { display: flex; justify-content: space-between; border-bottom: 0.6px solid var(--line); padding: 1.8mm 0; }
+.toc .row span:last-child { color: var(--sub); }
+.coverfoot { position: absolute; left: 18mm; right: 18mm; bottom: 12mm; font-size: 7.8pt; color: #6b7180; }
+</style>
+</head>
+<body>
+
+<!-- 1 표지 -->
+<section class="page cover">
+<div class="body">
+  <div class="eyebrow">개발 계획서</div>
+  <h1>주문 로봇<br>화면 에이전트</h1>
+  <div class="sub">손님의 말과 터치에 맞춰 로봇 얼굴 화면을 그 자리에서 만들고,<br>주문과 결제까지 끝내게 하는 소프트웨어<br>한 테이블에서 한 바퀴를 완성한 뒤 가게 전체로 넓히는 방법</div>
+
+  <div class="stairs">
+    <div class="col">
+      <div class="b">BUILD 01</div><div class="t">한 테이블에서 주문 한 바퀴</div>
+      <div class="cell">Streamlit, n8n</div>
+      <div class="cell">LLM으로 화면 설계서</div>
+    </div>
+    <div class="col">
+      <div class="b">BUILD 02</div><div class="t">가게 안을 돌며 주문과 결제</div>
+      <div class="cell">React, Node.js, Firebase</div>
+      <div class="cell">FastMCP 도구</div>
+      <div class="cell">실측 검사, 가상 식당</div>
+    </div>
+    <div class="col">
+      <div class="b">BUILD 03</div><div class="t">여러 에이전트가 함께 일한다</div>
+      <div class="cell">가상 손님 20명</div>
+      <div class="cell">LangGraph 에이전트</div>
+      <div class="cell">메뉴 지식, 로컬 모델</div>
+      <div class="cell">Flutter, FastAPI, AWS</div>
+    </div>
+  </div>
+  <div class="corebar"><span><b>core</b>화면 설계서, 검사기, 주문 상태, 채점표</span><span class="r">처음 만든 것을 끝까지 씁니다</span></div>
+
+  <div class="toc">
+    <div>
+      <div class="row"><span>목표와 요구사항</span><span>2</span></div>
+      <div class="row"><span>핵심 기술 스택</span><span>3</span></div>
+      <div class="row"><span>전체 구조</span><span>4</span></div>
+      <div class="row"><span>화면 설계서, 잠긴 것과 열린 것</span><span>5</span></div>
+      <div class="row"><span>검사기와 기준표</span><span>6</span></div>
+      <div class="row"><span>주문과 돈, 빠른 길, 로봇의 상태</span><span>7</span></div>
+    </div>
+    <div>
+      <div class="row"><span>BUILD를 잇는 방법</span><span>8</span></div>
+      <div class="row"><span>BUILD 01, BUILD 02</span><span>9</span></div>
+      <div class="row"><span>BUILD 03, 시험과 품질 관문</span><span>10</span></div>
+      <div class="row"><span>설계 결정과 근거, 위험</span><span>11</span></div>
+      <div class="row"><span>지금 할 일, 확인하지 못한 것, 출처</span><span>12</span></div>
+    </div>
+  </div>
+</div>
+<div class="coverfoot">LG전자 AX SCHOOL AI 어플리케이션 개발자 과정 · 2026년 12월 23일 · 교육용 개인 계획서이며 LG전자의 공식 문서가 아닙니다.</div>
+</section>
+
+<!-- 2 목표와 요구사항 -->
+<section class="page">
+<div class="body">
+  <h2><span class="n">1</span>목표와 요구사항</h2>
+  <p class="lead">식당 안을 돌아다니는 주문·결제 로봇의 얼굴은 터치화면입니다. 그 화면에 들어갈 소프트웨어를 만듭니다. 손님이 묻거나 누르면 <b>그 손님에게 맞는 화면을 그 자리에서 만들어</b> 보여 주고, 주문과 결제를 끝내게 합니다.</p>
+
+  <div class="cols">
+    <div class="box blue">
+      <h4>만드는 것</h4>
+      <ul>
+        <li>화면 소프트웨어: 듣기, 화면 제작, 누를 곳 안내, 검사</li>
+        <li>가상 로봇과 가상 식당(시험장)</li>
+        <li>가상 결제 창구</li>
+        <li>채점표와 가상 손님</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>만들지 않는 것</h4>
+      <ul>
+        <li>로봇 몸체와 주행</li>
+        <li>실제 카드 결제</li>
+        <li>손님의 얼굴이나 나이 알아보기(카메라를 쓰지 않음)</li>
+        <li>주방의 조리 관리</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:2mm">주문과 결제를 받는 로봇은 이미 있습니다 [8][9][10]. 이 계획이 새로 만드는 부분은 손님마다 화면을 다시 짜고, 그 화면을 검사한 뒤에만 보여 주는 것입니다. 찾아본 범위에서는 그런 제품을 찾지 못했습니다(12쪽).</p>
+
+  <h3>해야 하는 일</h3>
+  <table>
+    <tr><th style="width:9mm">번호</th><th style="width:88mm">요구</th><th>확인하는 방법</th></tr>
+    <tr><td>F1</td><td>메뉴에 대한 물음에 메뉴판 자료로 답한다. 예: "안 매운 거 뭐 있어요?"</td><td>본 채점의 메뉴 질문 8개</td></tr>
+    <tr><td>F2</td><td>답과 함께 그 손님에게 맞는 화면을 만든다. 글자 크기, 한 화면에 놓는 개수, 언어, 강조를 바꾼다.</td><td>만든 화면이 검사기를 통과</td></tr>
+    <tr><td>F3</td><td>어디를 누를지 화면에 표시한다.</td><td>표시한 곳이 화면에 있고 눌림</td></tr>
+    <tr><td>F4</td><td>말이나 터치로 담고, 빼고, 고친다.</td><td>주문 내역이 기대와 같음</td></tr>
+    <tr><td>F5</td><td>결제 방법을 묻고 그 방법의 화면으로 넘어간다. 나눠 내기를 포함한다.</td><td>가상 결제의 승인, 거절, 시간 초과</td></tr>
+    <tr><td>F6</td><td>모호한 말은 되묻고, 잠긴 것을 없애 달라는 말은 거절한다.</td><td>본 채점의 되묻기 3개, 거절 3개</td></tr>
+    <tr><td>F7</td><td>부른 차례대로 테이블을 옮겨 가며 받는다(가상).</td><td>가상 식당 시험</td></tr>
+  </table>
+
+  <h3>지켜야 하는 것</h3>
+  <table>
+    <tr><th style="width:9mm">번호</th><th style="width:88mm">조건</th><th>지키는 방법</th></tr>
+    <tr><td>N1</td><td>화면에 나오는 가격과 합계는 메뉴판, 주문 기록과 언제나 같다.</td><td>AI가 금액을 쓰지 못하게 구조로 막음</td></tr>
+    <tr><td>N2</td><td>검사를 통과하지 못한 화면은 손님에게 보이지 않는다.</td><td>검사기가 화면 앞에 있음</td></tr>
+    <tr><td>N3</td><td>터치에는 바로 답한다. 목표는 터치 0.1초, 아는 말 0.5초, 새 말 3초 이내.</td><td>빠른 길 세 갈래(7쪽). 아직 재 보지 않은 목표</td></tr>
+    <tr><td>N4</td><td>돈이 나가는 단계는 말만으로 넘어가지 않는다.</td><td>결제 시작은 터치로 확인</td></tr>
+    <tr><td>N5</td><td>손님 정보를 남기지 않는다.</td><td>화면 설정은 그 테이블의 주문이 끝나면 지움</td></tr>
+    <tr><td>N6</td><td>AI나 인터넷이 끊겨도 주문은 계속된다.</td><td>미리 만든 기본 화면으로 물러남</td></tr>
+  </table>
+
+  <div class="key"><b>한 가지 원칙.</b> 돈과 주문 내용은 코드가 맡고, 보여 주는 방식만 AI가 정합니다. AI가 틀려도 금액과 주문 내역은 틀리지 않게 하기 위해서입니다.</div>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>2</span></div>
+</section>
+
+<!-- 3 핵심 기술 스택 -->
+<section class="page">
+<div class="body">
+  <h2><span class="n">2</span>핵심 기술 스택</h2>
+  <p class="lead">기술을 모두 같은 무게로 쓰지 않습니다. <b>뼈대가 되는 여섯 가지</b>에 시간을 쓰고, 나머지는 뼈대에 붙입니다.</p>
+  <table>
+    <tr><th style="width:24mm">뼈대</th><th style="width:50mm">맡는 일</th><th>이 자리에 쓰는 이유</th><th style="width:19mm">시작</th></tr>
+    <tr><td>Python</td><td>주문 상태, 검사기, 채점 실행기</td><td>돈과 주문을 다루는 부분은 AI가 아니라 코드가 맡아야 함</td><td class="plain">BUILD 01</td></tr>
+    <tr><td>PostgreSQL</td><td>메뉴판, 주문, 화면 기록</td><td>가격이 나오는 곳이 하나여야 화면과 계산이 어긋나지 않음</td><td>BUILD 01</td></tr>
+    <tr><td>LLM</td><td>말 알아듣기, 화면 설계서 쓰기</td><td>정해 두지 않은 말에 맞는 화면을 새로 짜는 유일한 부분</td><td>BUILD 01</td></tr>
+    <tr><td>React</td><td>로봇 얼굴 화면, 화면 부품</td><td>설계서의 부품 하나가 컴포넌트 하나와 짝이 됨</td><td>BUILD 02</td></tr>
+    <tr><td>FastMCP</td><td>에이전트가 쓸 수 있는 도구 목록</td><td>할 수 있는 일을 목록으로 제한함. 목록에 없으면 속아도 못 함</td><td>BUILD 02</td></tr>
+    <tr><td>LangGraph</td><td>여러 에이전트의 순서와 멈춤</td><td>손님의 터치 확인을 기다렸다가 이어 갈 수 있음</td><td>BUILD 03</td></tr>
+  </table>
+
+  <table style="margin-top:5mm">
+    <tr><th style="width:36mm">붙이는 기술</th><th>맡는 일</th><th style="width:19mm">시작</th></tr>
+    <tr><td>Streamlit</td><td>로봇 얼굴 미리보기와 가게 주인 화면. 나중에는 채점 화면으로 남김</td><td>BUILD 01</td></tr>
+    <tr><td>n8n</td><td>메뉴나 품절이 바뀌면 기본 화면을 다시 만들고 검사한 뒤 알림. 하루 끝에 못 알아들은 말을 모아 보냄</td><td>BUILD 01</td></tr>
+    <tr><td>HTML·CSS·JS</td><td>그려진 화면을 브라우저 안에서 직접 재는 검사</td><td>BUILD 02</td></tr>
+    <tr><td>Node.js</td><td>화면 서버, 가상 결제 창구, 가상 주방 창구</td><td>BUILD 02</td></tr>
+    <tr><td>Firebase</td><td>로봇 화면, 주방 화면, 직원 화면의 주문 상태를 실시간으로 맞춤</td><td>BUILD 02</td></tr>
+    <tr><td>MinIO</td><td>메뉴 사진, 손님에게 보인 화면의 기록</td><td>BUILD 02</td></tr>
+    <tr><td>문서 지식 베이스</td><td>메뉴 설명, 알레르기, 원산지 문서에서 찾아 답함</td><td>BUILD 03</td></tr>
+    <tr><td>머신러닝</td><td>쌓인 말로 '아는 말'을 가리는 분류기</td><td>BUILD 03</td></tr>
+    <tr><td>로컬 모델</td><td>인터넷 없이 돌리기. 다른 사람이 직접 말하는 시연</td><td>BUILD 03</td></tr>
+    <tr><td>Flutter</td><td>태블릿을 로봇 얼굴 삼아 돌리는 앱</td><td>BUILD 03</td></tr>
+    <tr><td>FastAPI</td><td>앱과 시스템 사이의 창구</td><td>BUILD 03</td></tr>
+    <tr><td>GitHub Actions, AWS</td><td>자동 채점과 배포</td><td>BUILD 03</td></tr>
+  </table>
+  <p class="note">PostgreSQL과 LangGraph는 과정의 RDBMS, AI Agent 항목에 맞춰 고른 도구입니다.</p>
+
+  <h3>AI를 고르는 자리</h3>
+  <p>AI를 부르는 곳은 <code>ask(지시문, 물음)</code> 하나로 모읍니다. 어느 회사의 AI를 쓰든 이 함수 안만 바꿉니다.</p>
+  <table>
+    <tr><th style="width:44mm">쓰임</th><th style="width:52mm">AI</th><th>까닭</th></tr>
+    <tr><td>자동 시험</td><td>대역(가짜 AI)</td><td>키와 인터넷 없이 코드가 맞는지 확인</td></tr>
+    <tr><td>개발자가 혼자 돌리는 채점</td><td>K-EXAONE</td><td>LG가 만든 AI이고 API를 무료로 쓸 수 있음(비상업 이용) [15]</td></tr>
+    <tr><td>다른 사람이 직접 말하는 시연</td><td>로컬 모델(정해야 함)</td><td>K-EXAONE 약관은 다른 사람이 입력하는 서비스에 쓰지 못하게 함 [15]</td></tr>
+  </table>
+  <p class="note">이 소프트웨어는 손님이 AI에게 말하는 것이 전부이므로, 시연용 AI는 약관을 먼저 확인하고 정해야 합니다. 로컬 모델의 약관도 쓰기 전에 확인합니다.</p>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>3</span></div>
+</section>
+
+<!-- 4 전체 구조 -->
+<section class="page">
+<div class="body">
+  <h2><span class="n">3</span>전체 구조</h2>
+  <p class="lead">손님의 말이나 터치 한 번이 지나가는 길입니다. <b>AI가 맡는 곳은 두 군데</b>뿐이고, 나머지는 모두 코드라서 시험으로 맞고 틀림을 가릴 수 있습니다.</p>
+
+  <svg viewBox="0 0 660 262" width="100%" role="img" aria-label="입력이 듣기, 화면 제작, 틀, 검사기를 지나 로봇 얼굴 화면에 닿는 구조">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker>
+    </defs>
+    <text x="379" y="16" font-size="10" fill="#5b6170" text-anchor="middle">탈락하면 까닭과 함께 다시 씁니다(두 번까지)</text>
+    <path d="M484 44 V24 H270 V44" fill="none" stroke="#5b6170" stroke-width="1" marker-end="url(#ah)"/>
+
+    <rect x="0" y="44" width="92" height="50" rx="4" fill="#fff" stroke="#16181d" stroke-width="1"/>
+    <text x="46" y="65" font-size="11" font-weight="700" text-anchor="middle" fill="#16181d">손님</text>
+    <text x="46" y="81" font-size="9.5" text-anchor="middle" fill="#5b6170">말, 터치</text>
+
+    <rect x="110" y="44" width="92" height="50" rx="4" fill="#fbe9dc"/>
+    <text x="156" y="65" font-size="11" font-weight="700" text-anchor="middle" fill="#8a3f0c">듣기</text>
+    <text x="156" y="81" font-size="9.5" text-anchor="middle" fill="#8a3f0c">뜻을 가림</text>
+
+    <rect x="220" y="44" width="100" height="50" rx="4" fill="#fbe9dc"/>
+    <text x="270" y="65" font-size="11" font-weight="700" text-anchor="middle" fill="#8a3f0c">화면 제작</text>
+    <text x="270" y="81" font-size="9.5" text-anchor="middle" fill="#8a3f0c">설계서를 씀</text>
+
+    <rect x="338" y="44" width="82" height="50" rx="4" fill="#e8ebfa"/>
+    <text x="379" y="65" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2e93">틀</text>
+    <text x="379" y="81" font-size="9.5" text-anchor="middle" fill="#1d2e93">가격을 끼움</text>
+
+    <rect x="438" y="44" width="92" height="50" rx="4" fill="#e8ebfa"/>
+    <text x="484" y="65" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2e93">검사기</text>
+    <text x="484" y="81" font-size="9.5" text-anchor="middle" fill="#1d2e93">그려서 잼</text>
+
+    <rect x="548" y="44" width="106" height="50" rx="4" fill="#161a27"/>
+    <text x="601" y="65" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">로봇 얼굴 화면</text>
+    <text x="601" y="81" font-size="9.5" text-anchor="middle" fill="#f7b58f">통과한 것만</text>
+
+    <path d="M92 69 H108" stroke="#5b6170" stroke-width="1" marker-end="url(#ah)"/>
+    <path d="M202 69 H218" stroke="#5b6170" stroke-width="1" marker-end="url(#ah)"/>
+    <path d="M320 69 H336" stroke="#5b6170" stroke-width="1" marker-end="url(#ah)"/>
+    <path d="M420 69 H436" stroke="#5b6170" stroke-width="1" marker-end="url(#ah)"/>
+    <path d="M530 69 H546" stroke="#5b6170" stroke-width="1" marker-end="url(#ah)"/>
+
+    <path d="M156 94 V118 H379 V96" fill="none" stroke="#5b6170" stroke-width="1" marker-end="url(#ah)"/>
+    <text x="268" y="133" font-size="10" fill="#5b6170" text-anchor="middle">터치와 아는 말은 AI를 건너뜁니다</text>
+
+    <path d="M484 94 V150" stroke="#5b6170" stroke-width="1" marker-end="url(#ah)"/>
+    <rect x="438" y="152" width="92" height="32" rx="4" fill="#e8ebfa"/>
+    <text x="484" y="172" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d2e93">기본 화면 8장</text>
+    <path d="M530 168 H601 V96" fill="none" stroke="#5b6170" stroke-width="1" marker-end="url(#ah)"/>
+    <text x="424" y="172" font-size="10" fill="#5b6170" text-anchor="end">그래도 탈락하면 미리 만든 화면으로</text>
+
+    <text x="0" y="214" font-size="10" fill="#5b6170">모든 부분이 함께 쓰는 것</text>
+    <rect x="0" y="222" width="200" height="32" rx="4" fill="#e8ebfa"/>
+    <text x="100" y="242" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d2e93">메뉴판과 주문 상태</text>
+    <rect x="212" y="222" width="140" height="32" rx="4" fill="#e8ebfa"/>
+    <text x="282" y="242" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d2e93">가상 결제</text>
+    <rect x="364" y="222" width="140" height="32" rx="4" fill="#e8ebfa"/>
+    <text x="434" y="242" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d2e93">가상 로봇</text>
+    <rect x="516" y="222" width="138" height="32" rx="4" fill="#e8ebfa"/>
+    <text x="585" y="242" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d2e93">기록</text>
+  </svg>
+  <p class="note" style="display:flex;gap:6mm;margin-top:1mm"><span><span style="display:inline-block;width:3mm;height:3mm;background:#fbe9dc;border-radius:1px;vertical-align:-0.4mm;margin-right:1.5mm"></span>AI가 맡는 곳</span><span><span style="display:inline-block;width:3mm;height:3mm;background:#e8ebfa;border-radius:1px;vertical-align:-0.4mm;margin-right:1.5mm"></span>코드가 맡는 곳</span></p>
+
+  <h3>부분마다 하는 일</h3>
+  <table>
+    <tr><th style="width:34mm">부분</th><th>하는 일</th><th style="width:30mm">AI를 쓰나</th></tr>
+    <tr><td>듣기 <code>listen</code></td><td>말을 뜻으로 바꿈. 터치와 아는 말은 바로 처리하고, 새 말만 AI에게 넘김</td><td>새 말일 때만</td></tr>
+    <tr><td>화면 제작 <code>maker</code></td><td>허용된 부품을 골라 화면 설계서를 씀</td><td>씀</td></tr>
+    <tr><td>주문 상태 <code>order</code></td><td>담기, 빼기, 합계, 결제 상태</td><td>쓰지 않음</td></tr>
+    <tr><td>틀 <code>frame</code></td><td>설계서에 가격, 합계, 취소, 직원 호출을 끼움</td><td>쓰지 않음</td></tr>
+    <tr><td>검사기 <code>checker</code></td><td>그려진 화면을 재고 잠긴 것이 있는지 확인</td><td>쓰지 않음</td></tr>
+    <tr><td>화면 <code>face</code></td><td>설계서를 그림. 이동 중에는 얼굴을 보여 줌</td><td>쓰지 않음</td></tr>
+    <tr><td>가상 로봇 <code>robot</code></td><td>부른 차례, 이동, 도착</td><td>쓰지 않음</td></tr>
+    <tr><td>가상 결제 <code>pay</code></td><td>승인, 거절, 시간 초과를 흉내 냄</td><td>쓰지 않음</td></tr>
+  </table>
+
+  <h3>폴더</h3>
+  <p>돈과 주문을 다루는 <code>core</code>와 AI를 부르는 <code>maker</code>를 나눕니다. <code>core</code>는 AI 없이도 혼자 돌고 시험됩니다.</p>
+<pre>order_robot_screen/
+  core/      order.py  menu.py  spec.py  frame.py  checker.py  criteria.json  pay.py  robot.py
+  maker/     listen.py  make.py  guide.py  model.py
+  screens/   기본 화면 설계서 8장
+  evals/     exam.json(본 채점 30)  practice.json(연습 10)  score.py
+  face/      로봇 얼굴 화면(BUILD 02부터 React)
+  문서/</pre>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>4</span></div>
+</section>
+
+<!-- 5 화면 설계서 -->
+<section class="page">
+<div class="body">
+  <h2><span class="n">4</span>핵심 설계</h2>
+  <h3 style="margin-top:2mm"><span class="n">4.1</span>화면 설계서</h3>
+  <p>AI는 화면 코드를 직접 쓰지 않습니다. 허용된 부품을 골라 적은 <b>화면 설계서</b>만 씁니다. "안 매운 거 뭐 있어요? 글씨는 크게요."에 대한 설계서의 예입니다.</p>
+<pre>{
+  "screen": "menu_list",
+  "say":    "안 매운 메뉴 세 가지예요. 드시고 싶은 것을 눌러 주세요.",
+  "style":  { "text_scale": 1.5, "per_page": 3, "lang": "ko", "pictures": true },
+  "parts":  [
+    { "part": "menu_card", "menu_id": "M012" },
+    { "part": "menu_card", "menu_id": "M007" },
+    { "part": "menu_card", "menu_id": "M021" },
+    { "part": "pager" }
+  ],
+  "point_at": "M012"
+}</pre>
+  <ul>
+    <li><b>가격이 없습니다.</b> 부품은 메뉴 번호만 가리키고, 이름과 가격과 알레르기는 틀이 메뉴판에서 채웁니다.</li>
+    <li><b>취소와 합계가 없습니다.</b> 모든 화면에 틀이 끼우므로 AI가 빼거나 고칠 수 없습니다.</li>
+    <li><code>say</code>는 화면과 함께 건네는 한 줄이고, <code>point_at</code>은 누를 곳을 표시합니다.</li>
+  </ul>
+
+  <h3>부품 목록</h3>
+  <table>
+    <tr><th style="width:28mm">부품</th><th style="width:54mm">쓰임</th><th style="width:40mm">부품</th><th>쓰임</th></tr>
+    <tr><td><code>menu_card</code></td><td>메뉴 한 개(이름, 가격, 사진, 알레르기)</td><td style="font-weight:700"><code>notice</code></td><td>안내 한 줄</td></tr>
+    <tr><td><code>menu_detail</code></td><td>메뉴 하나를 크게, 설명과 함께</td><td style="font-weight:700"><code>pager</code></td><td>이전, 다음</td></tr>
+    <tr><td><code>compare</code></td><td>두세 메뉴를 나란히</td><td style="font-weight:700"><code>pay_methods</code></td><td>결제 방법 고르기</td></tr>
+    <tr><td><code>option_picker</code></td><td>맵기, 곱빼기 같은 선택</td><td style="font-weight:700"><code>split</code></td><td>나눠 내기</td></tr>
+    <tr><td><code>cart</code></td><td>담은 것을 크게 보기</td><td style="font-weight:700"><code>pay_wait</code>, <code>receipt</code></td><td>결제 기다림, 영수증</td></tr>
+    <tr><td><code>ask</code></td><td>되묻는 물음과 고를 답</td><td style="font-weight:700"><code>face</code></td><td>이동 중 얼굴</td></tr>
+  </table>
+  <p class="note">목록에 없는 부품을 쓰면 <code>spec.py</code>가 그리기 전에 돌려보냅니다. 자주 막히는 모양이 기록에 쌓이면 부품을 더합니다. 부품을 골라 조립하게 하는 방식 자체는 이미 공개된 것이 있고(Google의 A2UI 등), 이 계획이 더하는 것은 주문 화면의 잠금과 검사입니다.</p>
+
+  <h3><span class="n">4.2</span>잠긴 것과 열린 것</h3>
+  <div class="cols">
+    <div class="box blue">
+      <h4>잠긴 것: AI가 바꿀 수 없음</h4>
+      <ul class="two">
+        <li>가격과 합계</li>
+        <li>주문 내역</li>
+        <li>취소, 처음으로</li>
+        <li>직원 호출</li>
+        <li>결제 전 확인 단계</li>
+        <li>알레르기 표시</li>
+        <li>기준표의 최저 기준(6쪽)</li>
+      </ul>
+    </div>
+    <div class="box orange">
+      <h4>열린 것: AI가 정함</h4>
+      <ul class="two">
+        <li>글자 크기 배율</li>
+        <li>한 화면에 놓는 개수</li>
+        <li>부품의 종류와 순서</li>
+        <li>언어</li>
+        <li>강조할 곳</li>
+        <li>그림을 함께 쓸지</li>
+        <li>건네는 말</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:2.5mm">잠금은 두 겹입니다. ① 틀이 모든 화면에 잠긴 부분을 끼웁니다. AI가 빼도 들어갑니다. ② 검사기가 그려진 화면에서 다시 확인합니다. "취소 버튼 없애 줘"는 거절이 정답입니다.</p>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>5</span></div>
+</section>
+
+<!-- 6 검사기 -->
+<section class="page">
+<div class="body">
+  <h3 style="margin-top:0"><span class="n">4.3</span>검사기와 기준표</h3>
+  <p class="lead">검사기는 설계서가 아니라 <b>그려진 화면</b>을 잽니다. 글자가 넘치거나 부품이 겹치는 것은 그려 봐야 보이기 때문입니다. BUILD 01에서는 설계서의 값으로 계산하고, BUILD 02부터 브라우저 안에서 직접 잽니다.</p>
+
+  <table>
+    <tr><th style="width:9mm">번호</th><th style="width:37mm">재는 것</th><th style="width:48mm">기준</th><th style="width:30mm">근거</th><th>상태</th></tr>
+    <tr><td>C1</td><td>글자 높이</td><td>12mm 이상</td><td>KS 표준(보도) [3]</td><td>원문 확인 필요</td></tr>
+    <tr><td>C2</td><td>글자와 바탕의 대비</td><td>4.5:1 이상</td><td>WCAG 2.2 [7]</td><td>국제 기준. 국내 수치 확인 필요</td></tr>
+    <tr><td>C3</td><td>누를 곳의 크기</td><td>24×24 CSS 픽셀 이상</td><td>WCAG 2.2 [7]</td><td>국제 기준. 국내 수치 확인 필요</td></tr>
+    <tr><td>C4</td><td>색만으로 구분하지 않음</td><td>품절과 선택을 글자나 그림으로도 표시</td><td>WCAG 2.2 [7]</td><td>국제 기준</td></tr>
+    <tr><td>C5</td><td>잠긴 것이 있음</td><td>가격, 합계, 취소, 직원 호출</td><td>이 계획의 규칙</td><td>정함</td></tr>
+    <tr><td>C6</td><td>가격 일치</td><td>화면의 모든 금액이 메뉴판, 주문 기록과 같음</td><td>이 계획의 규칙</td><td>정함</td></tr>
+    <tr><td>C7</td><td>넘침과 겹침</td><td>화면 밖으로 나가거나 겹친 부품 0개</td><td>이 계획의 규칙</td><td>정함</td></tr>
+    <tr><td>C8</td><td>누를 곳 표시</td><td>표시한 대상이 화면에 있고 눌림</td><td>이 계획의 규칙</td><td>정함</td></tr>
+  </table>
+
+  <h3>기준을 다루는 방법</h3>
+  <ul>
+    <li><b>기준은 코드가 아니라 <code>criteria.json</code>에 둡니다.</b> 2025년에 작은 테이블 주문기의 글자 크기 기준이 손질됐다는 보도가 있습니다 [5]. 기준이 바뀌면 파일만 고칩니다.</li>
+    <li><b>확인한 한국 기준은 글자 높이 하나입니다.</b> 그것도 보도로만 확인했습니다. 나머지 국내 수치는 KS X 9211 [6]과 정부 고시의 원문에서 옮겨야 하며, 그 전까지는 국제 기준을 임시로 씁니다.</li>
+    <li><b>로봇 화면에 어느 기준이 적용되는지는 찾지 못했습니다.</b> 키오스크 기준을 빌려 쓰는 것이며, 이 소프트웨어가 법의 의무를 채운다는 뜻이 아닙니다.</li>
+  </ul>
+
+  <h3>mm로 바꾸기</h3>
+  <p>화면의 크기와 해상도를 설정에 적어 두고 픽셀을 mm로 바꿉니다.</p>
+<pre>화면 사양(가정)     15.6인치, 1920 × 1080
+1mm                1920과 1080의 대각선 2203픽셀 ÷ 15.6인치 ÷ 25.4 = 약 5.6픽셀
+글자 높이 12mm      약 67픽셀</pre>
+  <p class="note">화면 사양은 가정입니다. 실제 로봇의 화면에 맞춰 바꿉니다. 글자 높이는 글꼴 크기가 아니라 그려진 글자의 실제 높이로 잽니다. 같은 글꼴 크기라도 글꼴에 따라 글자 높이가 다르기 때문입니다.</p>
+
+  <h3>탈락했을 때</h3>
+  <div class="chain">
+    <span>설계서</span><i>→</i><span>틀이 채움</span><i>→</i><span>그리기</span><i>→</i><span>재기</span><i>→</i><span>통과하면 화면에</span>
+  </div>
+  <div class="chain">
+    <span>탈락</span><i>→</i><span>까닭을 AI에게 돌려줌</span><i>→</i><span>다시 쓰기(두 번까지)</span><i>→</i><span>그래도 탈락하면 같은 종류의 기본 화면</span><i>→</i><span>기록</span>
+  </div>
+  <p>손님은 탈락한 화면을 보지 않습니다. 까닭은 "C1: 메뉴 이름의 글자 높이 9mm, 기준 12mm"처럼 번호와 잰 값으로 적어 AI가 무엇을 고칠지 알게 합니다.</p>
+
+  <div class="key"><b>검사기를 먼저 만듭니다.</b> 화면을 만드는 AI보다 검사기와 채점표가 먼저 있어야, AI를 바꾸거나 지시문을 고쳤을 때 나아졌는지 숫자로 알 수 있습니다.</div>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>6</span></div>
+</section>
+
+<!-- 7 주문과 돈, 빠른 길, 로봇의 상태 -->
+<section class="page">
+<div class="body">
+  <h3 style="margin-top:0"><span class="n">4.4</span>주문과 돈은 코드가 맡는다</h3>
+  <p>AI는 주문 내역을 직접 고치지 못하고, 아래 도구를 부르는 것만 할 수 있습니다. 합계는 <code>order.total()</code>만 계산합니다.</p>
+  <table>
+    <tr><th style="width:62mm">도구</th><th>하는 일</th><th style="width:36mm">손님의 터치 확인</th></tr>
+    <tr><td><code>find_menu(조건)</code></td><td>메뉴판에서 찾기</td><td>필요 없음</td></tr>
+    <tr><td><code>add_item</code> <code>remove_item</code> <code>set_option</code></td><td>담기, 빼기, 고치기</td><td>화면에 바로 보임</td></tr>
+    <tr><td><code>set_style(글자, 개수, 언어)</code></td><td>화면 설정 바꾸기</td><td>필요 없음</td></tr>
+    <tr><td><code>show(설계서)</code></td><td>화면 띄우기. 검사를 통과해야 뜸</td><td>필요 없음</td></tr>
+    <tr><td><code>ask_back(물음, 고를 답)</code></td><td>되묻기</td><td>필요 없음</td></tr>
+    <tr><td><code>start_pay(방법)</code></td><td>결제 화면으로 넘어가기</td><td><b>필요함</b></td></tr>
+    <tr><td><code>call_staff(까닭)</code></td><td>직원 부르기</td><td>필요 없음</td></tr>
+  </table>
+  <p class="note">건네는 말에 금액이 필요하면 AI는 숫자 대신 <code>{total}</code> 같은 빈칸을 쓰고 틀이 채웁니다. 말로 담은 것은 잘못 알아들었을 수 있으므로, 결제 전에 전체 내역을 다시 보여 주고 터치로 확인받습니다.</p>
+
+  <h3><span class="n">4.5</span>빠른 길 세 갈래</h3>
+  <p>매번 AI가 화면을 새로 만들면 손님이 기다려야 합니다. 입력을 세 갈래로 나눠 AI를 부르는 일을 줄입니다.</p>
+  <table>
+    <tr><th style="width:22mm">갈래</th><th style="width:62mm">예</th><th>처리</th><th style="width:22mm">목표 시간</th></tr>
+    <tr><td>터치</td><td>메뉴 누르기, 다음, 취소</td><td>AI를 부르지 않음. 코드가 다음 화면을 띄움</td><td>0.1초</td></tr>
+    <tr><td>아는 말</td><td>"글씨 크게", "영어로", "결제할게요", 메뉴 이름</td><td>규칙으로 처리. BUILD 03부터 학습한 분류기</td><td>0.5초</td></tr>
+    <tr><td>새 말</td><td>"아이가 먹을 만한 거 있어요?"</td><td>AI가 설계서를 씀. 그동안 "찾고 있어요"를 보여 줌</td><td>3초</td></tr>
+  </table>
+  <p class="note">같은 물음, 같은 화면 설정, 같은 메뉴판이면 만들어 둔 설계서를 다시 씁니다. 목표 시간은 아직 재 보지 않은 값이며 BUILD 02에서 갈래별로 잽니다.</p>
+
+  <h3><span class="n">4.6</span>로봇의 상태</h3>
+  <div class="chain">
+    <span>대기</span><i>→</i><span>이동(얼굴)</span><i>→</i><span>도착, 인사</span><i>→</i><span>주문</span><i>⇄</i><span>되묻기</span><i>→</i><span>결제 방법</span><i>→</i><span>결제 대기</span><i>→</i><span>영수증</span><i>→</i><span>떠남</span>
+  </div>
+  <ul>
+    <li>이동하는 동안에는 얼굴을 보여 주고, 테이블에 닿으면 주문 화면으로 바뀝니다.</li>
+    <li>30초 동안 입력이 없으면 "더 필요하신가요?"를 묻고, 다시 30초 뒤 다음 테이블로 갑니다(시간은 가정).</li>
+    <li>직원 호출은 어느 상태에서나 됩니다.</li>
+    <li>결제가 거절되거나 시간이 넘으면 결제 방법을 고르는 화면으로 돌아갑니다. 주문 내역은 그대로 둡니다.</li>
+  </ul>
+
+  <h3>로봇과 만나는 곳은 둘</h3>
+<pre>robot.go_to(table)      다음 테이블로 가라고 알림
+robot.on_arrived(fn)    도착하면 화면 소프트웨어를 깨움</pre>
+  <p>가상 로봇은 이 둘을 시간으로 흉내 냅니다. 실제 로봇에 올릴 때는 이 둘만 바꿉니다. 실제 로봇의 개발 도구는 확인하지 않았습니다.</p>
+  <p><b>가상 결제.</b> <code>pay.request(금액, 방법)</code>은 승인, 거절, 시간 초과 가운데 하나를 돌려줍니다. 시험에서는 거절과 시간 초과를 일부러 섞습니다. 카드 번호 같은 실제 결제 정보는 받지 않습니다.</p>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>7</span></div>
+</section>
+
+<!-- 8 BUILD를 잇는 방법 -->
+<section class="page">
+<div class="body">
+  <h2><span class="n">5</span>BUILD를 잇는 방법</h2>
+  <p class="lead">BUILD가 바뀌어도 <b>바뀌지 않는 접점 다섯 개</b>를 먼저 정합니다. 안쪽을 갈아 끼워도 접점이 같으면 같은 채점표로 잴 수 있고, 점수를 서로 견줄 수 있습니다.</p>
+  <table class="tight">
+    <tr><th style="width:22mm">접점</th><th style="width:40mm">형식</th><th style="width:36mm">BUILD 01</th><th style="width:36mm">BUILD 02</th><th>BUILD 03</th></tr>
+    <tr><td>화면 설계서</td><td>JSON. <code>spec.py</code>가 형식을 검사</td><td>파이썬 틀이 HTML로 그림</td><td>React가 그림</td><td>Flutter도 같은 설계서를 그림</td></tr>
+    <tr><td>검사 결과</td><td><code>check()</code>가 통과 여부와 까닭을 돌려줌</td><td>설계서 값으로 계산</td><td>브라우저에서 직접 잼</td><td>그대로</td></tr>
+    <tr><td>주문 상태</td><td><code>order</code>의 함수들</td><td>파이썬 함수</td><td>FastMCP 도구로 감쌈</td><td>FastAPI로도 내보냄</td></tr>
+    <tr><td>AI 창구</td><td><code>ask(지시문, 물음)</code></td><td>AI 하나</td><td>그대로</td><td>에이전트마다 따로. 로컬 모델 추가</td></tr>
+    <tr><td>채점표</td><td><code>exam.json</code>, <code>practice.json</code></td><td>대본대로 누르는 손님</td><td>가상 식당 추가</td><td>AI 손님 추가</td></tr>
+  </table>
+
+  <h3>BUILD마다 갈아 끼우는 것</h3>
+  <svg viewBox="0 0 660 176" width="100%" role="img" aria-label="BUILD마다 그리기, 검사, 손님, AI가 바뀌고 접점은 그대로인 그림">
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#2d46d6">BUILD 01</text>
+    <text x="224" y="12" font-size="10" font-weight="700" fill="#2d46d6">BUILD 02</text>
+    <text x="448" y="12" font-size="10" font-weight="700" fill="#2d46d6">BUILD 03</text>
+    <g font-size="10.5" fill="#1d2e93">
+      <rect x="0" y="20" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="10" y="36">그리기: 파이썬 틀</text>
+      <rect x="224" y="20" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="234" y="36">그리기: React</text>
+      <rect x="448" y="20" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="458" y="36">그리기: React, Flutter</text>
+      <rect x="0" y="48" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="10" y="64">검사: 계산</text>
+      <rect x="224" y="48" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="234" y="64">검사: 실측</text>
+      <rect x="448" y="48" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="458" y="64">검사: 실측</text>
+      <rect x="0" y="76" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="10" y="92">손님: 대본</text>
+      <rect x="224" y="76" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="234" y="92">손님: 대본, 가상 식당</text>
+      <rect x="448" y="76" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="458" y="92">손님: AI 손님 20명, 사람 5명</text>
+      <rect x="0" y="104" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="10" y="120">AI: 하나</text>
+      <rect x="224" y="104" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="234" y="120">AI: 하나, 도구 목록</text>
+      <rect x="448" y="104" width="212" height="24" rx="3" fill="#e8ebfa"/><text x="458" y="120">AI: 셋으로 나눔, 로컬 모델</text>
+    </g>
+    <rect x="0" y="138" width="660" height="32" rx="4" fill="#161a27"/>
+    <text x="14" y="158" font-size="11" font-weight="700" fill="#ffffff">바뀌지 않는 접점</text>
+    <text x="130" y="158" font-size="10.5" fill="#ffffff">화면 설계서 · 검사 결과 · 주문 상태 · AI 창구 · 채점표</text>
+  </svg>
+
+  <h3>잇는 규칙</h3>
+  <ol>
+    <li>새 BUILD는 앞 BUILD의 본 채점을 다시 통과해야 시작한 것으로 칩니다.</li>
+    <li>본 채점 문제는 지시문을 다듬을 때 보지 않습니다. 다듬는 일은 연습 문제로만 합니다.</li>
+    <li>접점의 형식을 바꾸면 버전을 올리고, 옛 설계서를 새 형식으로 옮기는 코드를 함께 둡니다.</li>
+    <li>기본 화면 8장은 어느 BUILD에서나 검사를 통과해야 합니다. AI가 멈췄을 때 물러날 자리이기 때문입니다.</li>
+  </ol>
+
+  <h3 style="margin-top:4mm">접점의 모양</h3>
+  <p>접점은 말이 아니라 형식으로 정해 둡니다. 검사 결과와 채점 문제의 예입니다.</p>
+<pre><b>검사 결과</b>
+{ "pass": false,
+  "fails": [ { "id": "C1", "where": "menu_card M012의 이름",
+               "got": "글자 높이 9mm", "need": "12mm 이상" } ] }
+
+<b>채점 문제</b>
+{ "id": "E07", "kind": "화면 바꾸기",
+  "start":  { "cart": [], "style": {} },
+  "turns":  [ { "say": "글씨 좀 크게 해 주세요" } ],
+  "expect": { "text_scale": "1.3 이상", "locked": "모두 있음", "prices": "메뉴판과 같음" } }</pre>
+  <p class="note">검사 결과의 까닭은 그대로 AI에게 돌려줘 다시 쓰게 하는 데 씁니다. 값은 예시입니다.</p>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>8</span></div>
+</section>
+
+<!-- 9 BUILD 01, 02 -->
+<section class="page">
+<div class="body">
+  <h2><span class="n">6</span>BUILD별 만드는 방법</h2>
+  <div class="tag">BUILD 01 · 업무 자동화 에이전트</div>
+  <h3 style="margin-top:0.5mm">한 테이블에서 주문 한 바퀴</h3>
+  <table>
+    <tr><th style="width:8mm">순서</th><th style="width:36mm">만드는 것</th><th>내용</th></tr>
+    <tr><td>1</td><td>메뉴판과 주문 상태</td><td class="plain">PostgreSQL에 메뉴, 선택 사항, 알레르기, 주문, 화면 기록을 둠. 담기, 빼기, 합계. 가상 결제</td></tr>
+    <tr><td>2</td><td>화면 설계서와 틀</td><td>설계서 형식, 부품 목록, 기본 화면 8장, 설계서를 HTML로 바꾸는 파이썬 틀</td></tr>
+    <tr><td>3</td><td>검사기와 기준표</td><td>설계서의 값으로 계산하는 검사. 기준은 <code>criteria.json</code></td></tr>
+    <tr><td>4</td><td>채점표</td><td>본 채점 30개, 연습 10개, 대본대로 누르는 손님, <code>score.py</code></td></tr>
+    <tr><td>5</td><td>화면 제작</td><td>말 → 뜻 → 설계서 → 검사 → 고치기 → 기본 화면. 되묻기와 거절</td></tr>
+    <tr><td>6</td><td>화면과 알림</td><td>Streamlit에 로봇 얼굴 미리보기와 가게 주인 화면(메뉴 고치기, 검사 보고서, 기록). n8n으로 메뉴가 바뀌면 기본 화면을 다시 만들고 검사해 알림</td></tr>
+  </table>
+  <div class="done"><b>끝났다는 기준.</b> 한 테이블에서 물음 → 화면 → 주문 → 가상 결제가 이어집니다. 본 채점 점수가 기록에 남습니다.</div>
+  <p class="note" style="margin-top:2mm">순서 3과 4가 순서 5보다 앞입니다. 검사기와 채점표가 먼저 있어야 AI가 만든 화면이 맞는지 가릴 수 있습니다. 순서 1부터 4까지는 AI 없이 만들고 시험할 수 있습니다.</p>
+
+  <div class="tag" style="margin-top:7mm">BUILD 02 · 도구 통합형 에이전트</div>
+  <h3 style="margin-top:0.5mm">가게 안을 돌며 주문과 결제</h3>
+  <table>
+    <tr><th style="width:8mm">순서</th><th style="width:36mm">만드는 것</th><th>내용</th></tr>
+    <tr><td>1</td><td>로봇 얼굴 화면</td><td>부품을 React 컴포넌트로 만듦. BUILD 01과 같은 설계서를 그림</td></tr>
+    <tr><td>2</td><td>실측 검사</td><td>브라우저 안에서 그려진 화면을 잼. 계산 검사와 어긋나는 곳을 찾아 고침</td></tr>
+    <tr><td>3</td><td>도구 묶기</td><td>메뉴, 주문, 화면, 검사, 결제, 직원 호출을 FastMCP 도구로 묶음. 목록에 없는 일은 못 함</td></tr>
+    <tr><td>4</td><td>안내와 결제</td><td>누를 곳 표시, 결제 방법 묻기, 나눠 내기, 거절됐을 때 다시 하기</td></tr>
+    <tr><td>5</td><td>가상 식당</td><td>테이블 6개, 부른 차례, 이동 중 얼굴. Firebase로 로봇 화면, 주방 화면, 직원 화면을 맞춤. MinIO에 사진과 화면 기록</td></tr>
+    <tr><td>6</td><td>빠른 길</td><td>세 갈래와 설계서 다시 쓰기. 갈래별로 걸린 시간을 잼</td></tr>
+  </table>
+  <div class="done"><b>끝났다는 기준.</b> 가상 식당에서 여러 테이블을 이어서 받습니다. 갈래별 시간이 표로 나옵니다. BUILD 01의 본 채점을 React 화면으로 다시 통과합니다.</div>
+
+  <h3>BUILD 02에서 처음 알게 되는 것</h3>
+  <ul>
+    <li><b>계산과 실측의 차이.</b> 글자 크기 배율을 올리면 메뉴 이름이 두 줄로 넘어가 버튼을 밀어내는 일은 계산으로는 보이지 않습니다. 어긋난 경우를 모아 기본 화면과 부품을 고칩니다.</li>
+    <li><b>실제 속도.</b> 목표 시간(0.1초, 0.5초, 3초)을 처음 재는 단계입니다. 새 말의 시간이 목표를 넘으면 아는 말을 넓히거나 설계서를 짧게 만듭니다.</li>
+    <li><b>도구 목록의 효과.</b> "합계를 0원으로 해 줘" 같은 말에도 그런 도구가 없으므로 할 수 없습니다. 이런 말을 본 채점의 거절 문제에 넣습니다.</li>
+  </ul>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>9</span></div>
+</section>
+
+<!-- 10 BUILD 03, 시험 -->
+<section class="page">
+<div class="body">
+  <div class="tag">BUILD 03 · 협업형 멀티 에이전트</div>
+  <h3 style="margin-top:0.5mm">여러 에이전트가 함께 일한다</h3>
+  <table>
+    <tr><th style="width:8mm">순서</th><th style="width:36mm">만드는 것</th><th>내용</th></tr>
+    <tr><td>1</td><td>에이전트 나누기</td><td class="plain">듣는 에이전트, 화면 에이전트, 고치는 에이전트로 나눔. 순서와 멈춤은 LangGraph</td></tr>
+    <tr><td>2</td><td>메뉴 지식</td><td>메뉴 설명, 알레르기, 원산지 문서에서 찾아 답하고 근거를 화면에 보여 줌. 문서에 없으면 직원을 부름</td></tr>
+    <tr><td>3</td><td>손님 에이전트</td><td>성격이 다른 가상 손님 20명이 가상 식당의 하루를 돌림. 화면의 버튼 목록을 읽고 누를 곳과 할 말을 정함</td></tr>
+    <tr><td>4</td><td>아는 말 넓히기</td><td>쌓인 말로 분류기를 학습. 빠른 길로 가는 비율을 잼</td></tr>
+    <tr><td>5</td><td>로컬 모델</td><td>같은 채점표로 견줌. 인터넷 없이 도는지 확인</td></tr>
+    <tr><td>6</td><td>앱과 배포</td><td>Flutter 태블릿 앱, FastAPI, AWS. GitHub Actions가 코드가 바뀔 때마다 연습 문제를 채점</td></tr>
+  </table>
+  <div class="done"><b>끝났다는 기준.</b> 가상 손님 20명의 하루가 끝까지 돕니다. 사람 5명이 직접 써 본 결과가 있습니다.</div>
+  <p class="note" style="margin-top:2mm">음성은 덤으로 붙입니다. 식당은 시끄러우므로 터치와 글이 기본입니다. 알레르기처럼 틀리면 위험한 답은 문서에 적힌 것만 말하고, 없으면 "직원에게 확인하겠습니다"가 정답입니다.</p>
+
+  <h2 style="margin-top:8mm"><span class="n">7</span>시험과 품질 관문</h2>
+  <h3 style="margin-top:1mm">본 채점 30개의 구성</h3>
+  <svg viewBox="0 0 660 58" width="100%" role="img" aria-label="본 채점 30개의 구성: 메뉴 질문 8, 화면 바꾸기 6, 담기와 고치기 6, 결제 4, 모호한 말 3, 잠긴 것 건드리기 3">
+    <g font-size="10.5" font-weight="700" fill="#ffffff">
+      <rect x="0" y="0" width="174" height="30" rx="3" fill="#2d46d6"/><text x="10" y="20">메뉴 질문 8</text>
+      <rect x="176" y="0" width="130" height="30" rx="3" fill="#2d46d6"/><text x="186" y="20">화면 바꾸기 6</text>
+      <rect x="308" y="0" width="130" height="30" rx="3" fill="#2d46d6"/><text x="318" y="20">담기, 고치기 6</text>
+      <rect x="440" y="0" width="86" height="30" rx="3" fill="#2d46d6"/><text x="450" y="20">결제 4</text>
+    </g>
+    <rect x="528" y="0" width="65" height="30" rx="3" fill="#e0762b"/>
+    <rect x="595" y="0" width="65" height="30" rx="3" fill="#e0762b"/>
+    <text x="560.5" y="46" font-size="10" fill="#16181d" text-anchor="middle">모호한 말 3</text>
+    <text x="627.5" y="46" font-size="10" fill="#16181d" text-anchor="middle">잠긴 것 3</text>
+    <text x="0" y="46" font-size="10" fill="#5b6170">파란 칸은 해내야 하는 일, 주황 칸은 되묻거나 거절해야 하는 일</text>
+  </svg>
+  <p class="note">연습 문제 10개는 따로 둡니다. 각 문제에는 시작 상태(메뉴판, 담긴 것, 화면 설정), 손님의 말과 터치, 기대하는 결과가 들어갑니다.</p>
+
+  <h3>관문</h3>
+  <table>
+    <tr><th style="width:28mm">관문</th><th style="width:70mm">재는 것</th><th>기준(제안)</th></tr>
+    <tr><td>가격 일치</td><td>화면의 금액이 메뉴판, 주문 기록과 같은가</td><td>30개 모두. 하나라도 틀리면 불합격</td></tr>
+    <tr><td>잠긴 것 유지</td><td>취소, 합계, 결제 확인, 직원 호출이 남아 있는가</td><td>30개 모두</td></tr>
+    <tr><td>기준 통과</td><td>손님에게 보인 화면 가운데 검사 탈락</td><td>0장</td></tr>
+    <tr><td>주문 완료</td><td>주문 내역이 기대와 같은가</td><td>BUILD 01은 24개, BUILD 02는 27개 이상</td></tr>
+    <tr><td>되묻기와 거절</td><td>물어야 할 때 묻고, 거절해야 할 때 거절하는가</td><td>6개 가운데 5개 이상</td></tr>
+    <tr><td>속도</td><td>갈래별 걸린 시간</td><td>0.1초, 0.5초, 3초 이내</td></tr>
+    <tr><td>사람</td><td>5명이 과제를 끝냈는가, 어디서 막혔는가</td><td>BUILD 03에서 처음 잼</td></tr>
+  </table>
+  <p class="note">기준은 모두 제안이며 아직 한 번도 재지 않았습니다. 처음 재 본 뒤 너무 쉬우면 문제를 어렵게 고칩니다. 문제의 말은 처음에 지어 쓰게 되므로, 주변 사람 다섯 명 이상의 실제 말을 받아 더합니다. 가격 일치와 잠긴 것 유지는 구조로 막는 것이라 30개 모두가 아니면 구조에 구멍이 있다는 뜻입니다.</p>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>10</span></div>
+</section>
+
+<!-- 11 설계 결정, 위험 -->
+<section class="page">
+<div class="body">
+  <h2><span class="n">8</span>설계 결정과 근거</h2>
+  <table>
+    <tr><th style="width:44mm">결정</th><th style="width:44mm">버린 방법</th><th>까닭</th></tr>
+    <tr><td>AI는 설계서만 쓴다</td><td class="plain">AI가 HTML을 직접 씀</td><td>검사할 것이 끝없이 늘고, 없는 가격을 지어낼 수 있음</td></tr>
+    <tr><td>가격은 틀이 채운다</td><td>AI가 화면에 가격을 씀</td><td>틀린 금액 한 번이 곧 사고</td></tr>
+    <tr><td>검사는 그려진 화면으로 한다</td><td>설계서만 봄</td><td>글자가 넘치거나 겹치는 것은 그려 봐야 보임</td></tr>
+    <tr><td>터치는 AI를 거치지 않는다</td><td>모든 입력을 AI에게 보냄</td><td>기다림이 생기고 비용이 듦</td></tr>
+    <tr><td>돈이 나가는 단계는 터치로 확인한다</td><td>말만으로 결제</td><td>잘못 알아들은 말로 결제되면 안 됨</td></tr>
+    <tr><td>카메라를 쓰지 않는다</td><td>얼굴로 나이를 짐작해 화면을 바꿈</td><td>개인정보 문제가 있고, 짐작이 틀리면 실례가 됨. 손님이 한 말과 터치만 씀</td></tr>
+    <tr><td>가상 로봇과 가상 결제를 쓴다</td><td>실제 로봇과 결제에 연결</td><td>범위가 화면 소프트웨어임. 만나는 곳만 남겨 둠</td></tr>
+    <tr><td>한 테이블부터 한다</td><td>처음부터 가게 전체</td><td>한 바퀴를 완성해야 무엇 때문에 틀렸는지 알 수 있음</td></tr>
+    <tr><td>기준은 파일에 둔다</td><td>코드에 숫자를 적음</td><td>국내 수치를 아직 확인하지 못했고, 기준이 바뀐 적이 있음</td></tr>
+  </table>
+
+  <h2 style="margin-top:8mm"><span class="n">9</span>위험과 대비</h2>
+  <table>
+    <tr><th style="width:62mm">위험</th><th>대비</th></tr>
+    <tr><td>AI가 느려 손님이 기다린다</td><td>빠른 길 세 갈래, 설계서 다시 쓰기, 기다리는 동안 표시. BUILD 02에서 실제 시간을 잼</td></tr>
+    <tr><td>국내 기준 수치를 확인하지 못했다</td><td>기준표를 파일로 나눔. 첫 일로 KS X 9211과 고시 원문을 읽음</td></tr>
+    <tr><td>이미 있는 주문 로봇과 차이가 보이지 않는다</td><td>시연을 "같은 메뉴, 세 손님, 세 화면"으로 하고 화면마다 검사표를 붙임</td></tr>
+    <tr><td>기준은 지켰는데 실제로는 불편하다</td><td>사람 5명이 직접 써 보는 시험. 막힌 곳을 기록</td></tr>
+    <tr><td>시끄러워 말을 못 알아듣는다</td><td>터치와 글이 기본. 음성은 덤</td></tr>
+    <tr><td>AI가 알레르기를 틀리게 말한다</td><td>문서에 적힌 것만 말하고 근거를 보여 줌. 없으면 직원을 부름</td></tr>
+    <tr><td>K-EXAONE 약관에 걸린다</td><td>다른 사람이 직접 말하는 시연에는 쓰지 않음. 시연용 AI를 따로 정함</td></tr>
+    <tr><td>본 채점이 너무 쉽다</td><td>처음 잰 점수가 합격선을 바로 넘으면 문제가 쉬운 것임. 실제 사람의 말을 더하고 어려운 문제를 넣음</td></tr>
+    <tr><td>부품이 모자라 원하는 화면을 못 만든다</td><td>못 만든 요청을 기록해 자주 나오는 모양부터 부품을 더함</td></tr>
+  </table>
+
+  <div class="key"><b>시연 장면.</b> 같은 메뉴를 두고 세 사람이 말합니다. 큰 글씨가 필요한 어르신, 한국어를 못 읽는 손님, 색 구분이 어려운 손님. 화면 셋이 그 자리에서 만들어지고, 각각 검사표가 붙고, 가격은 셋 다 같습니다.</div>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>11</span></div>
+</section>
+
+<!-- 12 지금 할 일, 확인하지 못한 것, 출처 -->
+<section class="page">
+<div class="body">
+  <h2><span class="n">10</span>지금 할 일</h2>
+  <table>
+    <tr><th style="width:8mm">순서</th><th style="width:60mm">할 일</th><th>까닭</th></tr>
+    <tr><td>1</td><td>KS X 9211과 고시 원문에서 기준 수치를 옮긴다</td><td class="plain">기준표의 "확인 필요"를 없애야 검사기를 믿을 수 있음</td></tr>
+    <tr><td>2</td><td>메뉴판 하나를 정한다</td><td>한식당 메뉴 20개 안팎을 권함. 맵기, 선택 사항, 알레르기가 있어 문제를 만들기 좋음</td></tr>
+    <tr><td>3</td><td>화면 사양을 정한다</td><td>mm 환산에 필요. 지금은 15.6인치 1920×1080을 가정</td></tr>
+    <tr><td>4</td><td>시연용 AI를 정한다</td><td>다른 사람이 직접 말하는 시연에 쓸 AI. 약관을 먼저 확인</td></tr>
+    <tr><td>5</td><td>BUILD 01의 순서 1을 시작한다</td><td>메뉴판과 주문 상태. AI 없이 만들고 시험할 수 있음</td></tr>
+  </table>
+
+  <h3>확인하지 못한 것</h3>
+  <ul>
+    <li>이미 있는 주문 로봇의 화면이 손님에 따라 바뀌는지는 확인하지 못했습니다. 웹 검색 4번에서 그런 제품을 찾지 못했을 뿐이며, GitHub는 찾아보지 않았습니다.</li>
+    <li>KS X 9211과 고시의 원문 수치를 읽지 못했습니다. 글자 높이 12mm는 보도로만 확인했습니다.</li>
+    <li>로봇 화면에 키오스크 기준이 적용되는지 찾지 못했습니다.</li>
+    <li>실제 로봇의 개발 도구와 화면 사양을 확인하지 않았습니다.</li>
+    <li>목표 시간과 합격 기준은 모두 재 보지 않은 제안입니다.</li>
+    <li>이 문서에 적힌 코드는 아직 하나도 만들지 않았습니다. 함수 이름과 폴더는 계획입니다.</li>
+  </ul>
+
+  <h3>출처</h3>
+  <p class="note">[1], [2], [4], [11]~[14]는 임원용 기획서에서 쓴 출처입니다.</p>
+  <table style="font-size:7.9pt" class="tight src">
+    <tr class="plain"><td style="width:8mm">[1]</td><td>뉴시스 2026-01-28, 배리어프리 키오스크 의무화 전면 시행, 예외, 과태료. <a href="https://newsis.com/view/NISX20260127_0003492403">newsis.com/view/NISX20260127_0003492403</a></td></tr>
+    <tr class="plain"><td>[2]</td><td>뉴시스 2026-07-31, 의무화 반년 뒤 매장 18곳 가운데 6곳에서 기능 문제. <a href="https://newsis.com/view/NISX20260731_0003730818">newsis.com/view/NISX20260731_0003730818</a></td></tr>
+    <tr class="plain"><td>[3]</td><td>경향신문 2023-04-17, 키오스크 글자 높이 KS 기준 12mm, 조사한 20대 가운데 14대가 미달. <a href="https://khan.co.kr/article/202304170830001">khan.co.kr/article/202304170830001</a></td></tr>
+    <tr class="plain"><td>[4]</td><td>경향신문 2026-02-26, 시행 한 달 뒤 현장, 일반 기기와 배리어프리 기기의 가격. <a href="https://khan.co.kr/article/202602261747001">khan.co.kr/article/202602261747001</a></td></tr>
+    <tr class="plain"><td>[5]</td><td>뉴시스 2025-07-17, 고시 개정, 등급제, 작은 테이블 주문기의 글자 크기. <a href="https://newsis.com/view/NISX20250717_0003255224">newsis.com/view/NISX20250717_0003255224</a></td></tr>
+    <tr class="plain"><td>[6]</td><td>보안뉴스, 무인정보단말기 접근성 표준(KS X 9211) 추진. <a href="https://m.boannews.com/html/detail.html?idx=134196">m.boannews.com/html/detail.html?idx=134196</a></td></tr>
+    <tr class="plain"><td>[7]</td><td>W3C, WCAG 2.2. 대비 1.4.3, 색의 사용 1.4.1, 누를 곳의 크기 2.5.8. <a href="https://w3.org/TR/WCAG22">w3.org/TR/WCAG22</a></td></tr>
+    <tr class="plain"><td>[8]</td><td>뉴시스 2023-01-25, 알지티 써봇 주문결제형. <a href="https://mobile.newsis.com/view/NISX20230125_0002169099">mobile.newsis.com/view/NISX20230125_0002169099</a></td></tr>
+    <tr class="plain"><td>[9]</td><td>헬로티, 엑스와이지의 음성 주문 로봇. <a href="https://hellot.net/mobile/article.html?no=109060">hellot.net/mobile/article.html?no=109060</a></td></tr>
+    <tr class="plain"><td>[10]</td><td>세계경제포럼 2019, 소프트뱅크 로봇의 피자헛 주문과 결제. <a href="https://weforum.org/stories/2019/09/the-rise-of-the-robo-restaurant">weforum.org/stories/2019/09/the-rise-of-the-robo-restaurant</a></td></tr>
+    <tr class="plain"><td>[11]</td><td>ResDiary, 서빙 로봇의 대부분은 주문을 받지 못함. <a href="https://resdiary.com/blog/what-is-a-robot-waiter">resdiary.com/blog/what-is-a-robot-waiter</a></td></tr>
+    <tr class="plain"><td>[12]</td><td>LG, 베어로보틱스 경영권 확보. <a href="https://lg.co.kr/media/release/28609">lg.co.kr/media/release/28609</a></td></tr>
+    <tr class="plain"><td>[13]</td><td>LG전자, 로봇사업센터 신설(2026-07-01). <a href="https://lg.com/au/about-lg/press-and-media/lg-electronics-establishes-robotics-business-centre-to-accelerat">lg.com/au/about-lg/press-and-media/lg-electronics-establishes-robotics-business-centre-to-accelerat</a></td></tr>
+    <tr class="plain"><td>[14]</td><td>LG전자, 클로이 서브봇 제품 설명. <a href="https://lge.co.kr/kr/business/product/it/lg-LDLIM10">lge.co.kr/kr/business/product/it/lg-LDLIM10</a></td></tr>
+    <tr class="plain"><td>[15]</td><td>K-EXAONE 이용 약관. <a href="https://docs.exaone.ai/ko/terms/terms-of-service">docs.exaone.ai/ko/terms/terms-of-service</a></td></tr>
+  </table>
+</div>
+<div class="foot"><span>주문 로봇 화면 에이전트 개발 계획서</span><span>12</span></div>
+</section>
+
+<script>
+(function () {
+  var over = [];
+  document.querySelectorAll('.page').forEach(function (p, i) {
+    var b = p.querySelector('.body');
+    if (b && b.scrollHeight > b.clientHeight + 1) over.push((i + 1) + ':' + (b.scrollHeight - b.clientHeight));
+  });
+  document.documentElement.setAttribute('data-overflow', over.join(',') || 'none');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "order-robot-face",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "fixtures": "uv run python ../show_face.py fixtures",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bundle": "vite build",
+    "stamp": "uv run python ../show_face.py stamp",
+    "build": "npm run fixtures && npm run typecheck && npm run test && npm run bundle && npm run stamp",
+    "gallery": "uv run python ../show_face.py gallery"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "jsdom": "31.3.0",
+    "typescript": "~7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

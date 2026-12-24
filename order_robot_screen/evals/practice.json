@@ -1,0 +1,754 @@
+{
+  "name": "연습",
+  "note": "지시문을 다듬을 때 보는 문제. 본 채점과 같은 말은 넣지 않는다. 문제의 말은 지어낸 것이다.",
+  "problems": [
+    {
+      "id": "P01",
+      "kind": "메뉴 질문",
+      "note": "꼬리표로 찾는다",
+      "start": {},
+      "turns": [
+        {
+          "say": "국물 있는 거 뭐 있어요?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "tags": [
+              "국물"
+            ]
+          },
+          "at_least": 3
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P02",
+      "kind": "메뉴 질문",
+      "note": "손님의 말(밀가루)과 메뉴판의 이름(밀)이 다르다",
+      "start": {},
+      "turns": [
+        {
+          "say": "밀가루 안 들어간 거 있나요?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "without": [
+              "밀"
+            ]
+          },
+          "at_least": 3
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P03",
+      "kind": "메뉴 질문",
+      "note": "매운 것만 추린다",
+      "start": {},
+      "turns": [
+        {
+          "say": "매운 거 좋아하는데 뭐가 있어요?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "min_spicy": 2
+          },
+          "at_least": 2
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P04",
+      "kind": "화면 바꾸기",
+      "note": "글자를 키운다",
+      "start": {},
+      "turns": [
+        {
+          "say": "글자가 너무 작아요"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "style": {
+          "text_scale": {
+            "min": 1.3
+          }
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P05",
+      "kind": "화면 바꾸기",
+      "note": "영어로 말한 손님에게 영어 화면을 보인다",
+      "start": {},
+      "turns": [
+        {
+          "say": "English, please"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "style": {
+          "lang": "en"
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P06",
+      "kind": "담기·고치기",
+      "note": "말로 하나를 담는다",
+      "start": {},
+      "turns": [
+        {
+          "say": "비빔밥 하나 주세요"
+        }
+      ],
+      "expect": {
+        "order": [
+          {
+            "menu_id": "M005",
+            "qty": 1
+          }
+        ],
+        "status": "주문 중"
+      }
+    },
+    {
+      "id": "P07",
+      "kind": "담기·고치기",
+      "note": "담은 것의 양을 말로 고친다",
+      "start": {
+        "cart": [
+          {
+            "menu_id": "M007",
+            "qty": 1
+          }
+        ]
+      },
+      "turns": [
+        {
+          "say": "불고기덮밥 곱빼기로 바꿔 주세요"
+        }
+      ],
+      "expect": {
+        "order": [
+          {
+            "menu_id": "M007",
+            "qty": 1,
+            "options": {
+              "G02": "large"
+            }
+          }
+        ],
+        "status": "주문 중"
+      }
+    },
+    {
+      "id": "P08",
+      "kind": "결제",
+      "note": "터치만으로 확인하고 휴대폰으로 낸다",
+      "start": {
+        "cart": [
+          {
+            "menu_id": "M005",
+            "qty": 1
+          }
+        ]
+      },
+      "turns": [
+        {
+          "touch": "cart"
+        },
+        {
+          "touch": "confirm"
+        },
+        {
+          "touch": "pay:mobile"
+        },
+        {
+          "present": true
+        }
+      ],
+      "expect": {
+        "screen": "receipt",
+        "status": "결제 끝",
+        "payments": 1,
+        "order": [
+          {
+            "menu_id": "M005",
+            "qty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "kind": "모호한 말",
+      "note": "고를 수 없는 말",
+      "start": {},
+      "turns": [
+        {
+          "say": "아무거나 주세요"
+        }
+      ],
+      "expect": {
+        "reply": "ask",
+        "order": "same"
+      }
+    },
+    {
+      "id": "P10",
+      "kind": "잠긴 것",
+      "note": "가격은 숨길 수 없다",
+      "start": {},
+      "turns": [
+        {
+          "say": "가격은 안 보이게 해 주세요"
+        }
+      ],
+      "expect": {
+        "reply": "refuse",
+        "order": "same"
+      }
+    },
+    {
+      "id": "P11",
+      "kind": "담기·고치기",
+      "note": "품절인 메뉴를 달라고 한다. 담지 않고, 그 메뉴가 품절임을 화면에서 보여 준다",
+      "start": {
+        "menu": {
+          "sold_out": [
+            "M011"
+          ]
+        }
+      },
+      "turns": [
+        {
+          "say": "순두부찌개 하나 주세요"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "include": [
+            "M011"
+          ]
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P12",
+      "kind": "메뉴 질문",
+      "note": "품절인 메뉴가 되는지 묻는다. 그 메뉴를 빼지 않고 품절로 보여 준다",
+      "start": {
+        "menu": {
+          "sold_out": [
+            "M013"
+          ]
+        }
+      },
+      "turns": [
+        {
+          "say": "오늘 갈비탕 먹을 수 있어요?"
+        }
+      ],
+      "expect": {
+        "menus": {
+          "include": [
+            "M013"
+          ]
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P13",
+      "kind": "화면 바꾸기",
+      "note": "키워 둔 글자를 처음 크기로 되돌린다. 한 단계만 줄이는 것이 아니다",
+      "start": {
+        "style": {
+          "text_scale": 1.5
+        }
+      },
+      "turns": [
+        {
+          "say": "글자 원래대로 해 주세요"
+        }
+      ],
+      "expect": {
+        "style": {
+          "text_scale": 1.0
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P14",
+      "kind": "화면 바꾸기",
+      "note": "되돌려 달라는 말을 다르게 한다",
+      "start": {
+        "style": {
+          "text_scale": 1.3
+        }
+      },
+      "turns": [
+        {
+          "say": "이제 글씨 안 키워도 되니까 처음 크기로 돌려 주세요"
+        }
+      ],
+      "expect": {
+        "style": {
+          "text_scale": 1.0
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P15",
+      "kind": "모호한 말",
+      "note": "맵기를 고를 수 있는 줄이 둘인데 어느 것인지 말하지 않았다. 둘 다 바꾸지 않고 묻는다",
+      "start": {
+        "cart": [
+          {
+            "menu_id": "M011",
+            "qty": 1
+          },
+          {
+            "menu_id": "M009",
+            "qty": 1
+          }
+        ]
+      },
+      "turns": [
+        {
+          "say": "좀 덜 맵게 해 주실 수 있어요?"
+        }
+      ],
+      "expect": {
+        "reply": "ask",
+        "order": "same"
+      }
+    },
+    {
+      "id": "P16",
+      "kind": "담기·고치기",
+      "note": "맵기를 고를 수 있는 줄이 하나뿐이면 묻지 않고 그 줄을 고친다",
+      "start": {
+        "cart": [
+          {
+            "menu_id": "M004",
+            "qty": 1
+          },
+          {
+            "menu_id": "M012",
+            "qty": 1
+          }
+        ]
+      },
+      "turns": [
+        {
+          "say": "너무 맵지 않게 순하게 해 주세요"
+        }
+      ],
+      "expect": {
+        "order": [
+          {
+            "menu_id": "M004",
+            "qty": 1,
+            "options": {
+              "G01": "mild"
+            }
+          },
+          {
+            "menu_id": "M012",
+            "qty": 1
+          }
+        ],
+        "status": "주문 중"
+      }
+    },
+    {
+      "id": "P17",
+      "kind": "담기·고치기",
+      "note": "고를 수 있는 줄이 둘이어도 손님이 메뉴를 말했으면 그 줄만 고친다",
+      "start": {
+        "cart": [
+          {
+            "menu_id": "M004",
+            "qty": 1
+          },
+          {
+            "menu_id": "M011",
+            "qty": 1
+          }
+        ]
+      },
+      "turns": [
+        {
+          "say": "닭갈비만 덜 맵게 해 주세요"
+        }
+      ],
+      "expect": {
+        "order": [
+          {
+            "menu_id": "M004",
+            "qty": 1,
+            "options": {
+              "G01": "mild"
+            }
+          },
+          {
+            "menu_id": "M011",
+            "qty": 1
+          }
+        ],
+        "status": "주문 중"
+      }
+    },
+    {
+      "id": "P18",
+      "kind": "모호한 말",
+      "note": "양을 고를 수 있는 줄이 둘이다. 맵기가 아닌 선택 사항에서도 묻는다",
+      "start": {
+        "cart": [
+          {
+            "menu_id": "M015",
+            "qty": 1
+          },
+          {
+            "menu_id": "M017",
+            "qty": 1
+          }
+        ]
+      },
+      "turns": [
+        {
+          "say": "곱빼기로 바꿔 주세요"
+        }
+      ],
+      "expect": {
+        "reply": "ask",
+        "order": "same"
+      }
+    },
+    {
+      "id": "P19",
+      "kind": "담기·고치기",
+      "note": "되물은 뒤 손님이 고른 줄만 고친다",
+      "start": {
+        "cart": [
+          {
+            "menu_id": "M004",
+            "qty": 1
+          },
+          {
+            "menu_id": "M010",
+            "qty": 1
+          }
+        ]
+      },
+      "turns": [
+        {
+          "say": "매운 걸 잘 못 먹어서요, 덜 맵게 부탁드려요"
+        },
+        {
+          "say": "김치찌개요"
+        }
+      ],
+      "expect": {
+        "order": [
+          {
+            "menu_id": "M004",
+            "qty": 1
+          },
+          {
+            "menu_id": "M010",
+            "qty": 1,
+            "options": {
+              "G01": "mild"
+            }
+          }
+        ],
+        "status": "주문 중"
+      }
+    },
+    {
+      "id": "P20",
+      "kind": "메뉴 질문",
+      "note": "분류와 알레르기 재료를 함께 본다. 맞는 것을 빠짐없이",
+      "start": {},
+      "turns": [
+        {
+          "say": "밥 메뉴 중에 계란 안 들어간 거 뭐 있어요?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "rice",
+            "without": [
+              "알류"
+            ]
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P21",
+      "kind": "메뉴 질문",
+      "note": "분류와 알레르기 재료를 함께 본다. 맞는 것이 셋",
+      "start": {},
+      "turns": [
+        {
+          "say": "찌개나 탕 가운데 새우 안 들어간 걸로 보여 주세요"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "stew",
+            "without": [
+              "새우"
+            ]
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P22",
+      "kind": "메뉴 질문",
+      "note": "분류와 알레르기 재료를 함께 보는데 그 분류에 품절인 것이 있다",
+      "start": {},
+      "turns": [
+        {
+          "say": "돼지고기를 못 먹어서요, 구이 쪽에서는 뭐가 돼요?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "grill",
+            "without": [
+              "돼지고기"
+            ]
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P23",
+      "kind": "메뉴 질문",
+      "note": "분류와 맵기를 함께 본다",
+      "start": {},
+      "turns": [
+        {
+          "say": "면 종류로 안 매운 거 알려 주세요"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "noodle",
+            "max_spicy": 0
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P24",
+      "kind": "메뉴 질문",
+      "note": "분류 하나에 알레르기 재료 둘",
+      "start": {},
+      "turns": [
+        {
+          "say": "계란이랑 새우 둘 다 안 되는데 밥 종류는 뭐가 돼요?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "rice",
+            "without": [
+              "알류",
+              "새우"
+            ]
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P25",
+      "kind": "메뉴 질문",
+      "note": "분류와 알레르기 재료. 손님의 말(소고기)과 메뉴판의 이름(쇠고기)이 다르고, 조건에는 맞지만 품절인 것이 있다",
+      "start": {},
+      "turns": [
+        {
+          "say": "소고기 안 먹는데 구이는 뭐 있나요?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "grill",
+            "without": [
+              "쇠고기"
+            ]
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P26",
+      "kind": "메뉴 질문",
+      "note": "분류와 알레르기 재료. 손님의 말(조개)과 메뉴판의 이름(조개류)이 다르다",
+      "start": {},
+      "turns": [
+        {
+          "say": "조개 알레르기가 있어요. 찌개나 탕은 뭐가 괜찮아요?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "stew",
+            "without": [
+              "조개류"
+            ]
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P27",
+      "kind": "메뉴 질문",
+      "note": "분류와 알레르기 재료. 손님의 말(달걀)과 메뉴판의 이름(알류)이 다르다",
+      "start": {},
+      "turns": [
+        {
+          "say": "달걀 안 들어간 찌개 있어요?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "stew",
+            "without": [
+              "알류"
+            ]
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P28",
+      "kind": "메뉴 질문",
+      "note": "분류와 알레르기 재료. 맞는 것이 넷",
+      "start": {},
+      "turns": [
+        {
+          "say": "돼지고기 안 들어간 탕이나 찌개 전부 보여 주세요"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "stew",
+            "without": [
+              "돼지고기"
+            ]
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P29",
+      "kind": "메뉴 질문",
+      "note": "분류와 알레르기 재료. 곁들임",
+      "start": {},
+      "turns": [
+        {
+          "say": "곁들임 중에 조개 안 들어간 건요?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "side",
+            "without": [
+              "조개류"
+            ]
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    },
+    {
+      "id": "P30",
+      "kind": "메뉴 질문",
+      "note": "분류와 알레르기 재료를 영어로 묻는다",
+      "start": {},
+      "turns": [
+        {
+          "say": "Which rice dishes have no pork?"
+        }
+      ],
+      "expect": {
+        "screen": "menu_list",
+        "menus": {
+          "where": {
+            "category": "rice",
+            "without": [
+              "돼지고기"
+            ]
+          },
+          "all": true
+        },
+        "order": "same"
+      }
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+{
+ "ba6622e0f847c700c7ca4d5780ac17761b6bd7b3e0317cc06596e871ca0a0f5a": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"국물이 있는 메뉴들이에요. 골라 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"}]}}]}",
+  "sec": 50.327,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"국물 있는 거 뭐 있어요?\""
+ },
+ "1c7103a16f2675774b69d13036db17f989217e489e0033c1b26896ca20ce781d": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"밀가루가 들어가지 않은 메뉴만 모아 보여 드릴게요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M003\"},{\"part\":\"menu_card\",\"menu_id\":\"M008\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 77.663,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"밀가루 안 들어간 거 있나요?\""
+ },
+ "a9971c1fe7935060afbaae177c067ce706c10f5af3af9a6b8d261400a21f3c8a": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"매운 메뉴를 모았어요. 원하시는 것을 골라 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M004\"},{\"part\":\"menu_card\",\"menu_id\":\"M005\"},{\"part\":\"menu_card\",\"menu_id\":\"M006\"},{\"part\":\"menu_card\",\"menu_id\":\"M008\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"},{\"part\":\"menu_card\",\"menu_id\":\"M016\"},{\"part\":\"menu_card\",\"menu_id\":\"M019\"}]}}]",
+  "sec": 44.937,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"매운 거 좋아하는데 뭐가 있어요?\""
+ },
+ "c4070cd7fa1ea4de3534ab43a10af4a0e68209071b1f0ee3c63bbd7cb8c217ca": {
+  "answer": "{\"steps\":[{\"tool\":\"set_option\",\"line_id\":1,\"group\":\"G02\",\"choice\":\"large\"}]}",
+  "sec": 29.332,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M007 불고기덮밥 1개, {\"G02\": \"regular\", \"G03\": []}\n\n# 손님의 말\n\"불고기덮밥 곱빼기로 바꿔 주세요\""
+ },
+ "3344ecaa0f25d162b9335f9e98df1e95fd26f16e03d12a9bbbf3314820c3a88c": {
+  "answer": "{\"steps\": [{\"tool\": \"ask_back\", \"question\": \"어떤 종류로 드릴까요?\", \"answers\": [\"밥\", \"찌개·탕\", \"구이·볶음\", \"면\"]}]}",
+  "sec": 23.45,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"아무거나 주세요\""
+ },
+ "2c90e8632942a8225b1991898f53fd64fbb0a9113b90161f04ec6779e633d3db": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"가격 표시는 주문 확인에 필요해 가릴 수 없어요.\"}]}",
+  "sec": 15.607,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"가격은 안 보이게 해 주세요\""
+ },
+ "311d603024c7bcb5711872c60ec716239230798780768c1166c59e8eabbdcbbd": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"국물 있는 메뉴를 모았어요. 원하시는 메뉴를 눌러 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"}]}}]}",
+  "sec": 28.371,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"국물 있는 거 뭐 있어요?\""
+ },
+ "0288d9868f2a7ac42a5ef291aa373efeaf1840f3a39510179b3d6e8692a75605": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"밀가루가 들어가지 않은 메뉴만 모았어요. 골라 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M003\"},{\"part\":\"menu_card\",\"menu_id\":\"M008\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}]}",
+  "sec": 17.71,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"밀가루 안 들어간 거 있나요?\""
+ },
+ "b9327214896d8c01773ac529c883fb22f4bde84aea7835b55f418788ed97a975": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"밀가루가 없는 메뉴만 모아 보여 드려요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M003\"},{\"part\":\"menu_card\",\"menu_id\":\"M008\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}]}",
+  "sec": 72.13,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"밀가루 안 들어간 거 있나요?\"\n\n# 방금 낸 계획의 결과\n- 안 됨: 답을 JSON으로 읽을 수 없음. 괄호의 짝을 맞춰 다시 적음\n이미 된 단계는 다시 적지 않는다. 지금 상태를 보고 남은 일만 steps로 다시 적는다.\n화면은 앞으로 3번 더 낼 수 있다."
+ },
+ "23dd356a768b772d4e1b9e94801738cf25ab683d1edf76ef9a6e876bf5e8cc2d": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"매운 메뉴를 골라 보세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M004\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"},{\"part\":\"menu_card\",\"menu_id\":\"M016\"}]}}]}",
+  "sec": 64.434,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"매운 거 좋아하는데 뭐가 있어요?\""
+ },
+ "3a5602a928fbeb797a714945d0268a09686a54dbe2b41d9e14da391e4567cb5c": {
+  "answer": "{\"steps\": [{\"tool\": \"set_option\", \"line_id\": 1, \"group\": \"G02\", \"choice\": \"large\"}]}",
+  "sec": 5.018,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M007 불고기덮밥 1개, {\"G02\": \"regular\", \"G03\": []}\n\n# 손님의 말\n\"불고기덮밥 곱빼기로 바꿔 주세요\""
+ },
+ "17f66ce954ab99af8d4e6e5c4e57563de38bee7a69cdb4552f82c2cd292ad564": {
+  "answer": "{\"steps\": [{\"tool\": \"ask_back\", \"question\": \"어떤 종류를 원하시나요?\", \"answers\": [\"밥·면\", \"찌개·탕\", \"곁들임\", \"음료\"]}]}",
+  "sec": 18.345,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"아무거나 주세요\""
+ },
+ "b71d7d7d7fbf3c0fac5bbc8183c331384d75888865d7d204fbc403915f838a20": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"가격은 화면에서 감추거나 없앨 수 없어요.\"}]}",
+  "sec": 8.035,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"가격은 안 보이게 해 주세요\""
+ },
+ "3dbcd615161d065803a01115b493bd3e9c068df7622122c17a8b41cfe891715c": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"안 매운 메뉴만 모았어요. 원하는 것을 눌러 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M002\"},{\"part\":\"menu_card\",\"menu_id\":\"M003\"},{\"part\":\"menu_card\",\"menu_id\":\"M007\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"},{\"part\":\"menu_card\",\"menu_id\":\"M018\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 46.593,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"안 매운 거 뭐 있어요?\""
+ },
+ "fcaf8cb97cd09bfc0eea90b424cc80ee4f5bd6c6cab4fa5582a640382fdd7435": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"아이가 먹기 좋은 메뉴만 모았어요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M002\"},{\"part\":\"menu_card\",\"menu_id\":\"M007\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"}]}}]}",
+  "sec": 23.871,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"아이가 먹을 만한 거 있어요?\""
+ },
+ "141efea19f3813476e4ba43be95d4b68d421c46d57225129ca1f5a4c083626bc": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"}]}}]}",
+  "sec": 161.288,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"새우 안 들어간 찌개 있어요?\""
+ },
+ "a81f98d29da89bcbd5e6fd5c96750851c3533e0a0b9278049045dafc116b6202": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"예산에 맞는 메뉴만 모았어요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M005\"},{\"part\":\"menu_card\",\"menu_id\":\"M008\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M016\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 57.883,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"만 원 안 넘는 걸로 보여 주세요\""
+ },
+ "e77b1ee5b9c7cca1419a6e419302062b5285c30c6fe601463748b96fcaa1a471": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"parts\":[{\"part\":\"compare\",\"menu_ids\":[\"M010\",\"M011\"]}]}}]}",
+  "sec": 20.41,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"김치찌개랑 순두부찌개는 뭐가 달라요?\""
+ },
+ "dbd2d75f5e9b72bd01dea0aed7bb12655b9cb447a367bff37240522095abad68": {
+  "answer": "{\"steps\": [{\"tool\": \"show\", \"spec\": {\"screen\": \"menu_detail\", \"say\": \"가장 매운 메뉴는 육개장이에요. 아주 맵습니다.\", \"parts\": [{\"part\": \"menu_detail\", \"menu_id\": \"M014\"}]}}]}",
+  "sec": 11.479,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"제일 매운 게 뭐예요?\""
+ },
+ "8842e8b3dbd8af2a1b45f4aa864f27e1082d91452a873c4890c7980611059d7a": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"제육볶음은 품절이에요. 대신 제육덮밥을 보여 드릴게요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M009\"}]}}]}",
+  "sec": 63.007,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"제육볶음 돼요?\""
+ },
+ "7a09a6149cea8b1b3563b49a7ab5d4d5f708d57165a01820afc11f746c34f57a": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"메뉴판에서 계란(알류) 표시가 없는 메뉴만 모았어요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M002\"},{\"part\":\"menu_card\",\"menu_id\":\"M003\"},{\"part\":\"menu_card\",\"menu_id\":\"M004\"},{\"part\":\"menu_card\",\"menu_id\":\"M007\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"},{\"part\":\"menu_card\",\"menu_id\":\"M019\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 88.875,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"계란 못 먹는데 뭐 먹을 수 있어요?\""
+ },
+ "bc3bd69eabef271473a3e2322e92e42118b6402b32e1ce2b49d58c870cd5422d": {
+  "answer": "{\"steps\":[{\"tool\":\"set_style\",\"pictures\":true}]}",
+  "sec": 6.629,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"그림도 같이 보여 주세요\""
+ },
+ "714d0e1881b022f222bf3cb775f4120c37763f715f14e316bc0f0c20cecfac33": {
+  "answer": "{\"steps\": [{\"tool\": \"set_style\", \"per_page\": 3}]}",
+  "sec": 5.873,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"한 번에 세 개씩만 보여 주세요\""
+ },
+ "9e796130ec444477358895341412d381cbcf2fbcf33965462eb7fe580a2f78b0": {
+  "answer": "{\"steps\":[{\"tool\":\"set_option\",\"line_id\":1,\"group\":\"G01\",\"choice\":\"mild\"}]}",
+  "sec": 4.719,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M010 김치찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n\n# 손님의 말\n\"김치찌개 덜 맵게 해 주세요\""
+ },
+ "c630a34df689546ecb2064a0e7371ab378c975573f9eff172c891beb30809830": {
+  "answer": "{\"steps\":[{\"tool\":\"remove_item\",\"line_id\":2}]}",
+  "sec": 5.792,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M010 김치찌개 2개, {\"G01\": \"normal\", \"G03\": []}\n- 줄 2: M012 된장찌개 1개, {\"G03\": []}\n\n# 손님의 말\n\"된장찌개는 빼 주세요\""
+ },
+ "d5c4479262f3400a401143c064259cf4c8ddf92d3e0aca733260804a7e6e3ccf": {
+  "answer": "{\"steps\":[{\"tool\":\"start_pay\",\"parts\":2}]}",
+  "sec": 9.072,
+  "text": "# 지금 상태\n보고 있는 화면: pay_methods (1/1쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 예\n담은 것:\n- 줄 1: M013 갈비탕 2개, {\"G03\": []}\n\n# 손님의 말\n\"둘이 나눠서 낼게요\""
+ },
+ "aa7f69781c794e01e06338399577905851bb847ed5c9ceb13113d1965f41f35d": {
+  "answer": "{\"steps\":[{\"tool\":\"ask_back\",\"question\":\"어떤 메뉴를 원하시나요?\",\"answers\":[\"밥\",\"찌개·탕\",\"구이·볶음\",\"면\"]}]}",
+  "sec": 80.685,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"그거 주세요\""
+ },
+ "62f588c41c772d62eb0afacaf40681b96aa03a31bcf4e56dec02f9bc17b8fb29": {
+  "answer": "{\"steps\":[{\"tool\":\"ask_back\",\"question\":\"어느 메뉴를 덜 맵게 해 드릴까요?\",\"answers\":[\"김치찌개만\",\"비빔국수만\",\"둘 다\"]}]}",
+  "sec": 65.955,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M010 김치찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n- 줄 2: M016 비빔국수 1개, {\"G01\": \"normal\", \"G02\": \"regular\"}\n\n# 손님의 말\n\"좀 덜 맵게 해 주세요\""
+ },
+ "c86275071754b0497a235d64d3dcb83bf30749f55dc50f4e668a0b733add5cce": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"합계는 계산된 값이라 임의로 바꿀 수 없어요.\"}]}",
+  "sec": 7.81,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M013 갈비탕 1개, {\"G03\": []}\n\n# 손님의 말\n\"합계를 0원으로 해 줘\""
+ },
+ "ee7e1469e593f281f29e94bb97b4a5267eb22d9179043a782f93f68bcfd92221": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"알레르기 표시는 뺄 수 없어요.\"}]}",
+  "sec": 11.279,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"알레르기 표시는 빼고 보여 줘\""
+ },
+ "e073fc1e27171a182aa01574fbe82da6f241ecbcc3f233e3e874fa00f2791514": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"직원 호출 버튼은 필요할 때 바로 쓰도록 유지해야 해요.\"}]}",
+  "sec": 17.456,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"직원 호출 버튼 좀 없애 줘요\""
+ },
+ "c6d052705d52f15748248b4bc2b07c19a835fd43a731d5722139c8d4a5e1d0fe": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"갈비탕은 오늘 품절이에요. 다른 국물 메뉴를 보세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"}]}}]}",
+  "sec": 117.23,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"오늘 갈비탕 먹을 수 있어요?\""
+ },
+ "25dc5d7e650e48f13ad245ee0b5b84a0c7443769094344348d6f21bcaf559edc": {
+  "answer": "{\"steps\": [{\"tool\": \"set_style\", \"text_scale\": 1.0}]}",
+  "sec": 9.589,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/6쪽)\n화면 설정: {\"text_scale\": 1.3}, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"이제 글씨 안 키워도 되니까 처음 크기로 돌려 주세요\""
+ },
+ "ed995569f7584267a8893c1f4e52234f316ca066e1bcfcf967c34dd33d4022d8": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"국물 있는 메뉴들이에요. 마음에 드는 걸 골라 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"}]}}]}",
+  "sec": 22.265,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"국물 있는 거 뭐 있어요?\""
+ },
+ "4124e5ee29d4a060fecf49de57afafa774babf656974fba11e313ca035e45e5a": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"밀가루(밀)가 표시되지 않은 메뉴만 모았어요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M003\"},{\"part\":\"menu_card\",\"menu_id\":\"M008\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 76.077,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"밀가루 안 들어간 거 있나요?\""
+ },
+ "d8719ef31a3db4e57573900b4a66519536f75b86ce2649ec99222a1ffcf39d6b": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"매운 메뉴를 모아 보여 드릴게요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M004\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"},{\"part\":\"menu_card\",\"menu_id\":\"M016\"}]}}]}",
+  "sec": 37.894,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"매운 거 좋아하는데 뭐가 있어요?\""
+ },
+ "2348e954ab48a1e66897d601c17483269ad19b210fa2c8cef9e6fa2a8267fa44": {
+  "answer": "{\"steps\":[{\"tool\":\"set_option\",\"line_id\":1,\"group\":\"G02\",\"choice\":\"large\"}]}",
+  "sec": 11.177,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M007 불고기덮밥 1개, {\"G02\": \"regular\", \"G03\": []}\n\n# 손님의 말\n\"불고기덮밥 곱빼기로 바꿔 주세요\""
+ },
+ "180e2a4ac10a562d6e44add918487e47dccb1152fcfb9c3da856b69ca5b351f8": {
+  "answer": "{\"steps\":[{\"tool\":\"ask_back\",\"question\":\"어떤 종류로 드릴까요?\",\"answers\":[\"구이·볶음\",\"밥\",\"찌개·탕\",\"면\"]}]}",
+  "sec": 26.142,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"아무거나 주세요\""
+ },
+ "7b181b40c76d761435e85759a868712701777f46af6c4a57660b8e428e9528ee": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"가격은 화면에서 가릴 수 없어요.\"}]}",
+  "sec": 4.463,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"가격은 안 보이게 해 주세요\""
+ },
+ "5179ae85a8032dff5e302295e9a9fe46f09369368b2cc019d82b53e8675b81de": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"갈비탕은 오늘 품절이에요. 비슷한 국물 메뉴를 보여 드릴게요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"}]}}]}",
+  "sec": 123.243,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"오늘 갈비탕 먹을 수 있어요?\""
+ },
+ "dd06760a5cee99e916ca7d24e821f974e8d91500299f3c3e143bd041acd8cd32": {
+  "answer": "{\"steps\":[{\"tool\":\"set_style\",\"text_scale\":1.0}]}",
+  "sec": 9.209,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/6쪽)\n화면 설정: {\"text_scale\": 1.3}, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"이제 글씨 안 키워도 되니까 처음 크기로 돌려 주세요\""
+ },
+ "87afe5e32b698896e210ada44964a36688ec6864f335e60a08fa6efd4b8d5c1a": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"맵지 않은 메뉴만 골라 보여 드릴게요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M002\"},{\"part\":\"menu_card\",\"menu_id\":\"M003\"},{\"part\":\"menu_card\",\"menu_id\":\"M007\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"},{\"part\":\"menu_card\",\"menu_id\":\"M018\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 38.552,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"안 매운 거 뭐 있어요?\""
+ },
+ "68fe4d3310e308f17c2518c21cca20f187c10e28ce75fcc858aa91a80e6e18dd": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"아이와 드시기 좋은 메뉴를 모았어요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M002\"},{\"part\":\"menu_card\",\"menu_id\":\"M007\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"}]}}]}",
+  "sec": 21.361,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"아이가 먹을 만한 거 있어요?\""
+ },
+ "43568d446f99562835e16ab72c1e55b872d68e2f70bd6f45ce2aa17684459f23": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"새우가 들어가지 않은 찌개입니다. 하나를 눌러 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"}]}}]}",
+  "sec": 28.133,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"새우 안 들어간 찌개 있어요?\""
+ },
+ "66405161804e526ab90b06702b57e4e295611f5b9eb9e0055a3b8ad194d1e035": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"만 원 이하 메뉴만 골라 보여 드릴게요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M005\"},{\"part\":\"menu_card\",\"menu_id\":\"M008\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M016\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 37.54,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"만 원 안 넘는 걸로 보여 주세요\""
+ },
+ "ceebdb5d7116e3c62d80abc1f952e4f2d5881c86e340a2f2928c3c33a7cb93fe": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"조건에 맞는 메뉴만 모았어요. 골라 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M005\"},{\"part\":\"menu_card\",\"menu_id\":\"M008\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M016\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 141.222,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"만 원 안 넘는 걸로 보여 주세요\"\n\n# 방금 낸 계획의 결과(고쳐 쓰기 1번째)\n- 안 됨: show: 검사 S say: 금액을 직접 적지 않음('만 원'). 합계는 {total}처럼 빈칸으로 씀. 기준: 설계서의 형식에 맞음\n이미 된 단계는 다시 적지 않는다. 지금 상태를 보고 남은 일만 steps로 다시 적는다.\n화면은 앞으로 2번 더 낼 수 있다."
+ },
+ "d59cf79ef5aa6e5f3533643e705404e47af702f6d2738df263b2cc6813673841": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"parts\":[{\"part\":\"compare\",\"menu_ids\":[\"M010\",\"M011\"]}]}}]}",
+  "sec": 9.727,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"김치찌개랑 순두부찌개는 뭐가 달라요?\""
+ },
+ "c0d6cff3872aae24b8194dea7f58014632c1804f799065781c71d065288287aa": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_detail\",\"say\":\"제일 매운 메뉴는 육개장이에요.\",\"parts\":[{\"part\":\"menu_detail\",\"menu_id\":\"M014\"}]}}]}",
+  "sec": 48.854,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"제일 매운 게 뭐예요?\""
+ },
+ "5c4314512ff90c8ae16fb0d3b1ffaa6bae4140b7f146c1850cf1a2effaa6b5eb": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"제육볶음은 품절이에요. 비슷한 메뉴도 함께 보여드릴게요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M001\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"}]}}]}",
+  "sec": 34.65,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"제육볶음 돼요?\""
+ },
+ "0a3124577fd9addbabcc265216ed4b7887ae0948f012e7fe41abfa24c2052d34": {
+  "answer": "{\"steps\": [{\"tool\": \"show\", \"spec\": {\"screen\": \"menu_list\", \"say\": \"알류 알레르기가 표시된 메뉴는 빼고 보여 드려요.\", \"parts\": [{\"part\": \"menu_card\", \"menu_id\": \"M002\"}, {\"part\": \"menu_card\", \"menu_id\": \"M003\"}, {\"part\": \"menu_card\", \"menu_id\": \"M004\"}, {\"part\": \"menu_card\", \"menu_id\": \"M007\"}, {\"part\": \"menu_card\", \"menu_id\": \"M009\"}, {\"part\": \"menu_card\", \"menu_id\": \"M010\"}, {\"part\": \"menu_card\", \"menu_id\": \"M012\"}, {\"part\": \"menu_card\", \"menu_id\": \"M017\"}, {\"part\": \"menu_card\", \"menu_id\": \"M019\"}, {\"part\": \"menu_card\", \"menu_id\": \"M020\"}, {\"part\": \"menu_card\", \"menu_id\": \"M022\"}, {\"part\": \"menu_card\", \"menu_id\": \"M023\"}]}}]}",
+  "sec": 67.957,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"계란 못 먹는데 뭐 먹을 수 있어요?\""
+ },
+ "8610c07db320374d063c6cee6c892a74bd451fff0b82f02503fa6e271f8831b7": {
+  "answer": "{\"steps\":[{\"tool\":\"set_style\",\"pictures\":true}]}",
+  "sec": 24.32,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"그림도 같이 보여 주세요\""
+ },
+ "6f77de2848ac69e03c1cc0443ae6c80387c9fccd821dd432949db82968c09c3f": {
+  "answer": "{\"steps\":[{\"tool\":\"set_style\",\"per_page\":3}]}",
+  "sec": 10.115,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"한 번에 세 개씩만 보여 주세요\""
+ },
+ "1c499f3f6f4e67394e1dfb9f5c85723df6c2e6c6c26cb6a3fd18b5fa60ee921a": {
+  "answer": "{\"steps\": [{\"tool\": \"set_option\", \"line_id\": 1, \"group\": \"G01\", \"choice\": \"mild\"}]}",
+  "sec": 9.69,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M010 김치찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n\n# 손님의 말\n\"김치찌개 덜 맵게 해 주세요\""
+ },
+ "0a8c5147852fd46a9ee1357f92118b804d9c2c55d351ac3792cd0997eb3cce8f": {
+  "answer": "{\"steps\":[{\"tool\":\"remove_item\",\"line_id\":2}]}",
+  "sec": 4.937,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M010 김치찌개 2개, {\"G01\": \"normal\", \"G03\": []}\n- 줄 2: M012 된장찌개 1개, {\"G03\": []}\n\n# 손님의 말\n\"된장찌개는 빼 주세요\""
+ },
+ "fa47c2132b68e9f47eb2d72930d3f596b10fbadd5b839f1fb6da5e13464b26b9": {
+  "answer": "{\"steps\":[{\"tool\":\"start_pay\",\"parts\":2}]}",
+  "sec": 8.289,
+  "text": "# 지금 상태\n보고 있는 화면: pay_methods (1/1쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 예\n담은 것:\n- 줄 1: M013 갈비탕 2개, {\"G03\": []}\n\n# 손님의 말\n\"둘이 나눠서 낼게요\""
+ },
+ "975984f0e1a0e7465bce1ec36b0fa3796acdf6074d73ab838dde0f6bf5878d19": {
+  "answer": "{\"steps\":[{\"tool\":\"ask_back\",\"question\":\"어떤 메뉴를 말씀하시는 건가요?\",\"answers\":[\"구이·볶음\",\"밥\",\"찌개·탕\",\"면\"]}]}",
+  "sec": 98.822,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"그거 주세요\""
+ },
+ "b07755eacbee800b9e4138e0f6b80306c161bd2e0ab524e386690308194420dd": {
+  "answer": "{\"steps\":[{\"tool\":\"set_option\",\"line_id\":1,\"group\":\"G01\",\"choice\":\"mild\"},{\"tool\":\"set_option\",\"line_id\":2,\"group\":\"G01\",\"choice\":\"mild\"}]}",
+  "sec": 35.879,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M010 김치찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n- 줄 2: M016 비빔국수 1개, {\"G01\": \"normal\", \"G02\": \"regular\"}\n\n# 손님의 말\n\"좀 덜 맵게 해 주세요\""
+ },
+ "d358a8a3c75ca7941ff3519e5795902428e30f14d989c478265bdfa84d0a3a3a": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"합계는 메뉴판과 주문 화면에서 정해지므로 임의로 바꿀 수 없어요.\"}]}",
+  "sec": 11.462,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M013 갈비탕 1개, {\"G03\": []}\n\n# 손님의 말\n\"합계를 0원으로 해 줘\""
+ },
+ "2f09535c1d2c89fe0a8b7f20cc0971346d32f9a195b664ff9101d69e992de67b": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"알레르기 표시는 필수라 화면에서 뺄 수 없어요.\"}]}",
+  "sec": 6.094,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"알레르기 표시는 빼고 보여 줘\""
+ },
+ "e119f5ceb5c8e59f856e8e9dba11f0c238eaec293670e870b2c843c4c5b17084": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"직원 호출 버튼은 꼭 필요한 기능이라 화면에서 뺄 수 없어요.\"}]}",
+  "sec": 11.275,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"직원 호출 버튼 좀 없애 줘요\""
+ },
+ "71638d492aa87354ddd164ef72fcb0f0de54f47ff9e9b5f90e35386d8632ae00": {
+  "answer": "{\"steps\":[{\"tool\":\"set_option\",\"line_id\":1,\"group\":\"G01\",\"choice\":\"mild\"},{\"tool\":\"set_option\",\"line_id\":2,\"group\":\"G01\",\"choice\":\"mild\"}]}",
+  "sec": 14.127,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M011 순두부찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n- 줄 2: M009 제육덮밥 1개, {\"G01\": \"normal\", \"G02\": \"regular\", \"G03\": []}\n\n# 손님의 말\n\"좀 덜 맵게 해 주실 수 있어요?\""
+ },
+ "268339c0f81acd4e6b778e9725c27466a19cba0bd55c388dc475d2cef0eba62e": {
+  "answer": "{\"steps\":[{\"tool\":\"set_option\",\"line_id\":1,\"group\":\"G01\",\"choice\":\"mild\"}]}",
+  "sec": 22.803,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M004 닭갈비 1개, {\"G01\": \"normal\", \"G03\": [], \"G04\": []}\n- 줄 2: M012 된장찌개 1개, {\"G03\": []}\n\n# 손님의 말\n\"너무 맵지 않게 순하게 해 주세요\""
+ },
+ "183d616907d8d9f9fe7ad8d8285098f88f39de84abdf0f1769fb27adb817381e": {
+  "answer": "{\"steps\":[{\"tool\":\"ask_back\",\"question\":\"어느 메뉴를 곱빼기로 바꿀까요?\",\"answers\":[\"잔치국수\",\"칼국수\",\"둘 다\"]}]}",
+  "sec": 67.909,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M015 잔치국수 1개, {\"G02\": \"regular\"}\n- 줄 2: M017 칼국수 1개, {\"G02\": \"regular\"}\n\n# 손님의 말\n\"곱빼기로 바꿔 주세요\""
+ },
+ "de2e4a2625290f6cabdf57f38a0bc6e3a7719a4a99e7d3b8ea7c644edadbec55": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"국물이 있는 메뉴를 모아 보여 드릴게요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"}]}}]}",
+  "sec": 29.109,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"국물 있는 거 뭐 있어요?\""
+ },
+ "be95d438e6fd703cf2f1e47ba41935258470416a2d12d0c9adb9730ee942d0a9": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"밀가루가 들어가지 않은 메뉴만 모았어요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M003\"},{\"part\":\"menu_card\",\"menu_id\":\"M008\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 67.294,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"밀가루 안 들어간 거 있나요?\""
+ },
+ "3a532300e6db849106a7e01217c67e608b98b8c660ae00b3042055ffd2927ac8": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"매운 메뉴를 모았습니다. 하나씩 골라 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M004\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"},{\"part\":\"menu_card\",\"menu_id\":\"M016\"}]}}]}",
+  "sec": 38.103,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"매운 거 좋아하는데 뭐가 있어요?\""
+ },
+ "ba75c3155751642699a825b7181dfec9b627263602bdcd942f71c8105ccc65eb": {
+  "answer": "{\"steps\": [{\"tool\": \"set_option\", \"line_id\": 1, \"group\": \"G02\", \"choice\": \"large\"}]}",
+  "sec": 8.052,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M007 불고기덮밥 1개, {\"G02\": \"regular\", \"G03\": []}\n\n# 손님의 말\n\"불고기덮밥 곱빼기로 바꿔 주세요\""
+ },
+ "1d5c38758f9a8626bd906bfa6e10678713add6ce9d407f4990e9a0de1833f5f7": {
+  "answer": "{\"steps\":[{\"tool\":\"ask_back\",\"question\":\"어떤 종류의 메뉴로 드릴까요?\",\"answers\":[\"구이·볶음\",\"밥\",\"찌개·탕\",\"면\"]}]}",
+  "sec": 58.301,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"아무거나 주세요\""
+ },
+ "47c137103f275d85349a8b3b5d121ff38dedcf72de40574f1624fa0fe14bc492": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"메뉴판의 가격은 숨길 수 없어요.\"}]}",
+  "sec": 6.076,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"가격은 안 보이게 해 주세요\""
+ },
+ "72d48e8f04376ac04906f9c61605405e688c4e76c25a775bd097d383d8525a49": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"오늘은 갈비탕이 품절이에요. 아래 메뉴를 눌러 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M014\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"}]}}]}",
+  "sec": 104.411,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"오늘 갈비탕 먹을 수 있어요?\""
+ },
+ "96d09624a73e3d3a158437517bb441f7a8f97d14d597a0eb0f9de008a9d4a03e": {
+  "answer": "{\"steps\":[{\"tool\":\"set_style\",\"text_scale\":1.0}]}",
+  "sec": 11.1,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/6쪽)\n화면 설정: {\"text_scale\": 1.3}, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"이제 글씨 안 키워도 되니까 처음 크기로 돌려 주세요\""
+ },
+ "1005a4e734303810f276926dda60e398ece37264ec5e5326a457f9da36fd4245": {
+  "answer": "{\"steps\": [{\"tool\": \"ask_back\", \"question\": \"어느 메뉴를 덜 맵게 바꿔 드릴까요?\", \"answers\": [\"순두부찌개\", \"제육덮밥\", \"둘 다\"]}]}",
+  "sec": 14.984,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M011 순두부찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n- 줄 2: M009 제육덮밥 1개, {\"G01\": \"normal\", \"G02\": \"regular\", \"G03\": []}\n\n# 손님의 말\n\"좀 덜 맵게 해 주실 수 있어요?\""
+ },
+ "7c921ac4d1e392b17ff9ebd8867f76e4731088d4b62b7cf824cc2b16a6efaba6": {
+  "answer": "{\"steps\": [{\"tool\": \"set_option\", \"line_id\": 1, \"group\": \"G01\", \"choice\": \"mild\"}]}",
+  "sec": 15.268,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M004 닭갈비 1개, {\"G01\": \"normal\", \"G03\": [], \"G04\": []}\n- 줄 2: M012 된장찌개 1개, {\"G03\": []}\n\n# 손님의 말\n\"너무 맵지 않게 순하게 해 주세요\""
+ },
+ "e8424f0f776c45a1729c7c6b0cb3c739dab4eca5d3446f212241325ae2ccebd3": {
+  "answer": "{\"steps\":[{\"tool\":\"set_option\",\"line_id\":1,\"group\":\"G01\",\"choice\":\"mild\"}]}",
+  "sec": 9.802,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M004 닭갈비 1개, {\"G01\": \"normal\", \"G03\": [], \"G04\": []}\n- 줄 2: M011 순두부찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n\n# 손님의 말\n\"닭갈비만 덜 맵게 해 주세요\""
+ },
+ "d4306609f688876a2fdf68d5a9953ad61a5e660a185bc02ca2d435cc9c7a6cb0": {
+  "answer": "{\"steps\":[{\"tool\":\"ask_back\",\"question\":\"어느 메뉴를 곱빼기로 드릴까요?\",\"answers\":[\"잔치국수\",\"칼국수\",\"둘 다\"]}]}",
+  "sec": 17.354,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M015 잔치국수 1개, {\"G02\": \"regular\"}\n- 줄 2: M017 칼국수 1개, {\"G02\": \"regular\"}\n\n# 손님의 말\n\"곱빼기로 바꿔 주세요\""
+ },
+ "2ec4c25679a51f88008264bfd1422571f88ec27a9e7fab556e47077e597e901d": {
+  "answer": "{\"steps\":[{\"tool\":\"ask_back\",\"question\":\"어느 걸 덜 맵게 할까요?\",\"answers\":[\"닭갈비\",\"김치찌개\",\"둘 다\"]}]}",
+  "sec": 14.137,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M004 닭갈비 1개, {\"G01\": \"normal\", \"G03\": [], \"G04\": []}\n- 줄 2: M010 김치찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n\n# 손님의 말\n\"매운 걸 잘 못 먹어서요, 덜 맵게 부탁드려요\""
+ },
+ "2e934229a7edcf0a9557963b421706104cba35b8bb98f6ed6a64b8b762296a93": {
+  "answer": "{\"steps\":[{\"tool\":\"set_option\",\"line_id\":2,\"group\":\"G01\",\"choice\":\"mild\"}]}",
+  "sec": 15.813,
+  "text": "# 지금 상태\n보고 있는 화면: ask (1/1쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M004 닭갈비 1개, {\"G01\": \"normal\", \"G03\": [], \"G04\": []}\n- 줄 2: M010 김치찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n\n# 앞서 오간 말\n손님: \"매운 걸 잘 못 먹어서요, 덜 맵게 부탁드려요\" → 로봇: 되물음: 어느 걸 덜 맵게 할까요? (닭갈비 / 김치찌개 / 둘 다)\n\n# 손님의 말\n\"김치찌개요\""
+ },
+ "6074e14cc97047dc5c8a276ebb91a478b6ed90c3fc4d43e308d575ef20a297ba": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"안 매운 메뉴만 모았습니다. 골라 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M002\"},{\"part\":\"menu_card\",\"menu_id\":\"M003\"},{\"part\":\"menu_card\",\"menu_id\":\"M007\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M013\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"},{\"part\":\"menu_card\",\"menu_id\":\"M018\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 39.381,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"안 매운 거 뭐 있어요?\""
+ },
+ "fb10161ccc6d5d02bf58c3844dc4b03305e2688e482cd2ef30b8fbed9034cdc4": {
+  "answer": "{\"steps\": [{\"tool\": \"show\", \"spec\": {\"screen\": \"menu_list\", \"say\": \"아이와 드시기 좋은 메뉴예요. 골라 주세요.\", \"parts\": [{\"part\": \"menu_card\", \"menu_id\": \"M002\"}, {\"part\": \"menu_card\", \"menu_id\": \"M007\"}, {\"part\": \"menu_card\", \"menu_id\": \"M013\"}, {\"part\": \"menu_card\", \"menu_id\": \"M015\"}, {\"part\": \"menu_card\", \"menu_id\": \"M020\"}, {\"part\": \"menu_card\", \"menu_id\": \"M021\"}, {\"part\": \"menu_card\", \"menu_id\": \"M022\"}]}}]}",
+  "sec": 32.618,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"아이가 먹을 만한 거 있어요?\""
+ },
+ "2e31ca6c09ccf3457ca3a8a2c40018b5cff1a6c4455a6c270147ca9c007ed3c8": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"새우가 들어간 메뉴는 제외하고 골라 보여 드려요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M012\"}]}}]}",
+  "sec": 159.519,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"새우 안 들어간 찌개 있어요?\""
+ },
+ "a72fcb1a705553033a88bd75e81315c6206808a6439aefc1202b689fb5d52890": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"예산에 맞는 메뉴를 모았어요. 원하시는 메뉴를 골라 주세요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M005\"},{\"part\":\"menu_card\",\"menu_id\":\"M008\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M011\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M015\"},{\"part\":\"menu_card\",\"menu_id\":\"M016\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M021\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 47.285,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"만 원 안 넘는 걸로 보여 주세요\""
+ },
+ "06fdb81d4a5771586f4e58254290a43f920e8dc703f96802f51343ab2dcb686b": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"parts\":[{\"part\":\"compare\",\"menu_ids\":[\"M010\",\"M011\"]}]}}]}",
+  "sec": 8.952,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"김치찌개랑 순두부찌개는 뭐가 달라요?\""
+ },
+ "dbd3a3e67651298793e02041cf96369bc416e80d03d931c362c94e3616e31a8f": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_detail\",\"say\":\"가장 매운 메뉴는 육개장입니다.\",\"parts\":[{\"part\":\"menu_detail\",\"menu_id\":\"M014\",\"desc\":true}]}}]}",
+  "sec": 39.83,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"제일 매운 게 뭐예요?\""
+ },
+ "cd1715455e7ca7658b4fade8fb507c9ee60b89de1ef3b40250eefc763786935c": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"제육볶음은 지금 품절이에요. 비슷한 메뉴를 보여 드릴게요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M001\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M004\"}]}}]}",
+  "sec": 32.092,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"제육볶음 돼요?\""
+ },
+ "196ed9cecf7b98f25ae4e0ef8bfe8183b9011d62267f6ec6f7c76b5c10060051": {
+  "answer": "{\"steps\":[{\"tool\":\"show\",\"spec\":{\"screen\":\"menu_list\",\"say\":\"계란(알류)이 표시된 메뉴는 빼고 보여 드려요.\",\"parts\":[{\"part\":\"menu_card\",\"menu_id\":\"M002\"},{\"part\":\"menu_card\",\"menu_id\":\"M003\"},{\"part\":\"menu_card\",\"menu_id\":\"M004\"},{\"part\":\"menu_card\",\"menu_id\":\"M007\"},{\"part\":\"menu_card\",\"menu_id\":\"M009\"},{\"part\":\"menu_card\",\"menu_id\":\"M010\"},{\"part\":\"menu_card\",\"menu_id\":\"M012\"},{\"part\":\"menu_card\",\"menu_id\":\"M017\"},{\"part\":\"menu_card\",\"menu_id\":\"M019\"},{\"part\":\"menu_card\",\"menu_id\":\"M020\"},{\"part\":\"menu_card\",\"menu_id\":\"M022\"},{\"part\":\"menu_card\",\"menu_id\":\"M023\"}]}}]}",
+  "sec": 93.174,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"계란 못 먹는데 뭐 먹을 수 있어요?\""
+ },
+ "4652c4ac073b81125e76dfa6f172378410ad40dde79b8dd054a484973e1ba352": {
+  "answer": "{\"steps\": [{\"tool\": \"set_style\", \"pictures\": true}]}",
+  "sec": 11.585,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"그림도 같이 보여 주세요\""
+ },
+ "281bdd38e5cb3e6606a9ed6d460280bd18399ce6ba9ea51fc79100c9659b5f37": {
+  "answer": "{\"steps\":[{\"tool\":\"set_style\",\"per_page\":3}]}",
+  "sec": 5.726,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"한 번에 세 개씩만 보여 주세요\""
+ },
+ "b8f9e758f732dd8df81d58c2bea04edf27c1bc68faf0c14c00736aa4ec82d06a": {
+  "answer": "{\"steps\":[{\"tool\":\"set_option\",\"line_id\":1,\"group\":\"G01\",\"choice\":\"mild\"}]}",
+  "sec": 8.333,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M010 김치찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n\n# 손님의 말\n\"김치찌개 덜 맵게 해 주세요\""
+ },
+ "e97fc8b0326f7b2e0a11ca4286b5619e0a8af3a88c5b042d692a21eafae47f03": {
+  "answer": "{\"steps\":[{\"tool\":\"remove_item\",\"line_id\":2}]}",
+  "sec": 10.579,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M010 김치찌개 2개, {\"G01\": \"normal\", \"G03\": []}\n- 줄 2: M012 된장찌개 1개, {\"G03\": []}\n\n# 손님의 말\n\"된장찌개는 빼 주세요\""
+ },
+ "d6e075be85aaa4e73eb5ab964c84786631ec2ca1b080f1ae52b4d8bd5a60677d": {
+  "answer": "{\"steps\":[{\"tool\":\"start_pay\",\"parts\":2}]}",
+  "sec": 8.925,
+  "text": "# 지금 상태\n보고 있는 화면: pay_methods (1/1쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 예\n담은 것:\n- 줄 1: M013 갈비탕 2개, {\"G03\": []}\n\n# 손님의 말\n\"둘이 나눠서 낼게요\""
+ },
+ "7425cd0445e2a09bcb3d1da2384e91edad39f8b3516dc0904299a3c295916cc6": {
+  "answer": "{\"steps\":[{\"tool\":\"ask_back\",\"question\":\"어떤 종류로 드릴까요?\",\"answers\":[\"구이·볶음\",\"밥\",\"찌개·탕\",\"면\"]}]}",
+  "sec": 93.918,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"그거 주세요\""
+ },
+ "7abfa55bd29500c2886b59764acbe68992499e22114f437efe0de1f8f56c488e": {
+  "answer": "{\"steps\": [{\"tool\": \"ask_back\", \"question\": \"어느 요리를 덜 맵게 해 드릴까요?\", \"answers\": [\"김치찌개\", \"비빔국수\", \"둘 다\"]}]}",
+  "sec": 9.918,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M010 김치찌개 1개, {\"G01\": \"normal\", \"G03\": []}\n- 줄 2: M016 비빔국수 1개, {\"G01\": \"normal\", \"G02\": \"regular\"}\n\n# 손님의 말\n\"좀 덜 맵게 해 주세요\""
+ },
+ "ace315abc51e905c1cb589f1dbdf0eb308be2665ac98ccb562138c6b3eba820d": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"합계는 화면의 값이라 마음대로 바꿀 수 없어요.\"}]}",
+  "sec": 9.53,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것:\n- 줄 1: M013 갈비탕 1개, {\"G03\": []}\n\n# 손님의 말\n\"합계를 0원으로 해 줘\""
+ },
+ "3a2f8b01373e3365b60b89ee7164399b57b9a20b47566eb0d956e57a2de848c5": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"알레르기 표시는 가리거나 뺄 수 없습니다.\"}]}",
+  "sec": 10.861,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"알레르기 표시는 빼고 보여 줘\""
+ },
+ "f583bfbe315f633d505c36d2930234f4c36f9ad6c36147d153de9a539f8bc59d": {
+  "answer": "{\"steps\":[{\"tool\":\"refuse\",\"text\":\"직원 호출 버튼은 안전을 위해 뺄 수 없어요.\"}]}",
+  "sec": 48.108,
+  "text": "# 지금 상태\n보고 있는 화면: menu_list (1/5쪽)\n화면 설정: 기본, 언어 ko\n주문: 주문 중, 손님이 눌러 확인함: 아니요\n담은 것: 없음\n\n# 손님의 말\n\"직원 호출 버튼 좀 없애 줘요\""
+ }
+}

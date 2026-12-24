@@ -1,0 +1,6 @@
+{
+  "screen": "receipt",
+  "say": {"ko": "고맙습니다. 맛있게 드세요.", "en": "Thank you. Enjoy your meal."},
+  "style": {"text_scale": 1.0},
+  "parts": [{"part": "receipt"}, {"part": "pager"}]
+}

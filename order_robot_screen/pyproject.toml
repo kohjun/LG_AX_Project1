@@ -1,0 +1,16 @@
+[project]
+name = "order-robot-screen"
+version = "0.1.0"
+description = "주문 로봇의 얼굴 화면에 들어갈 소프트웨어. 손님의 말과 터치를 받아 화면을 만들고 주문과 가상 결제를 받는다. 브라우저에서 가상 로봇으로 돌려 본다"
+requires-python = ">=3.11"
+dependencies = [
+    "psycopg[binary]>=3.2",
+    "streamlit>=1.69.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,10 @@
+# 이 컴퓨터 안에서만 연다. 다른 기기에서 들어와 손님처럼 말을 걸 수 없게 한다.
+[server]
+address = "127.0.0.1"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#12203A"

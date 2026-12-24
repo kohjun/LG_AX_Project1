@@ -1,0 +1,152 @@
+{
+  "note": "지어낸 예시 메뉴판입니다. 실제 식당의 가격이나 알레르기 정보가 아닙니다.",
+  "categories": [
+    {"id": "stew", "ko": "찌개·탕", "en": "Stews & Soups"},
+    {"id": "rice", "ko": "밥", "en": "Rice"},
+    {"id": "noodle", "ko": "면", "en": "Noodles"},
+    {"id": "grill", "ko": "구이·볶음", "en": "Grilled & Stir-fried"},
+    {"id": "side", "ko": "곁들임", "en": "Sides"},
+    {"id": "drink", "ko": "음료", "en": "Drinks"}
+  ],
+  "spicy_labels": [
+    {"ko": "안 매움", "en": "Not spicy"},
+    {"ko": "조금 매움", "en": "A little spicy"},
+    {"ko": "매움", "en": "Spicy"},
+    {"ko": "아주 매움", "en": "Very spicy"}
+  ],
+  "allergens": [
+    {"ko": "알류", "en": "Eggs"},
+    {"ko": "우유", "en": "Milk"},
+    {"ko": "메밀", "en": "Buckwheat"},
+    {"ko": "땅콩", "en": "Peanuts"},
+    {"ko": "대두", "en": "Soybeans"},
+    {"ko": "밀", "en": "Wheat"},
+    {"ko": "고등어", "en": "Mackerel"},
+    {"ko": "게", "en": "Crab"},
+    {"ko": "새우", "en": "Shrimp"},
+    {"ko": "돼지고기", "en": "Pork"},
+    {"ko": "복숭아", "en": "Peach"},
+    {"ko": "토마토", "en": "Tomato"},
+    {"ko": "아황산류", "en": "Sulfites"},
+    {"ko": "호두", "en": "Walnuts"},
+    {"ko": "닭고기", "en": "Chicken"},
+    {"ko": "쇠고기", "en": "Beef"},
+    {"ko": "오징어", "en": "Squid"},
+    {"ko": "조개류", "en": "Shellfish"},
+    {"ko": "잣", "en": "Pine nuts"}
+  ],
+  "tags": ["아이", "인기", "국물"],
+  "option_groups": [
+    {
+      "id": "G01", "ko": "맵기", "en": "Spice level", "kind": "one", "default": "normal",
+      "choices": [
+        {"id": "mild", "ko": "덜 맵게", "en": "Milder"},
+        {"id": "normal", "ko": "보통", "en": "Regular"},
+        {"id": "hot", "ko": "더 맵게", "en": "Spicier"}
+      ]
+    },
+    {
+      "id": "G02", "ko": "양", "en": "Portion", "kind": "one", "default": "regular",
+      "choices": [
+        {"id": "regular", "ko": "보통", "en": "Regular"},
+        {"id": "large", "ko": "곱빼기", "en": "Large", "extra": 2000}
+      ]
+    },
+    {
+      "id": "G03", "ko": "곁들이기", "en": "Add-ons", "kind": "many",
+      "choices": [
+        {"id": "rice", "ko": "공깃밥", "en": "Bowl of rice", "extra": 1000},
+        {"id": "egg", "ko": "계란프라이", "en": "Fried egg", "extra": 1000, "allergens": ["알류"]}
+      ]
+    },
+    {
+      "id": "G04", "ko": "토핑", "en": "Topping", "kind": "many",
+      "choices": [
+        {"id": "cheese", "ko": "치즈", "en": "Cheese", "extra": 1500, "allergens": ["우유"]}
+      ]
+    },
+    {
+      "id": "G05", "ko": "종류", "en": "Kind", "kind": "one", "default": "cola",
+      "choices": [
+        {"id": "cola", "ko": "콜라", "en": "Cola"},
+        {"id": "cider", "ko": "사이다", "en": "Lemon-lime soda"}
+      ]
+    }
+  ],
+  "items": [
+    {"id": "M001", "ko": "제육볶음", "en": "Spicy stir-fried pork", "category": "grill", "price": 11000, "spicy": 2,
+     "allergens": ["돼지고기", "대두", "밀"], "tags": ["인기"], "options": ["G01", "G03"], "sold_out": true,
+     "desc_ko": "돼지고기를 고추장 양념에 볶았습니다.", "desc_en": "Pork stir-fried in red chili paste sauce."},
+    {"id": "M002", "ko": "불고기", "en": "Bulgogi", "category": "grill", "price": 14000, "spicy": 0,
+     "allergens": ["쇠고기", "대두", "밀"], "tags": ["아이"], "options": ["G03"],
+     "desc_ko": "간장 양념에 잰 소고기를 구웠습니다.", "desc_en": "Grilled beef marinated in soy sauce."},
+    {"id": "M003", "ko": "고등어구이", "en": "Grilled mackerel", "category": "grill", "price": 12000, "spicy": 0,
+     "allergens": ["고등어"], "tags": [], "options": ["G03"],
+     "desc_ko": "고등어 반 마리를 소금으로 구웠습니다.", "desc_en": "Half a mackerel grilled with salt."},
+    {"id": "M004", "ko": "닭갈비", "en": "Spicy stir-fried chicken", "category": "grill", "price": 13000, "spicy": 2,
+     "allergens": ["닭고기", "대두", "밀"], "tags": [], "options": ["G01", "G03", "G04"],
+     "desc_ko": "닭고기와 채소를 매운 양념에 볶았습니다.", "desc_en": "Chicken and vegetables stir-fried in spicy sauce."},
+
+    {"id": "M005", "ko": "비빔밥", "en": "Bibimbap", "category": "rice", "price": 10000, "spicy": 1,
+     "allergens": ["알류", "쇠고기", "대두", "밀"], "tags": ["인기"], "options": ["G03"],
+     "desc_ko": "나물과 소고기, 계란을 밥에 올렸습니다. 고추장은 따로 드립니다.", "desc_en": "Rice topped with vegetables, beef and egg. Chili paste on the side."},
+    {"id": "M006", "ko": "돌솥비빔밥", "en": "Hot stone bibimbap", "category": "rice", "price": 11000, "spicy": 1,
+     "allergens": ["알류", "쇠고기", "대두", "밀"], "tags": [], "options": ["G03"],
+     "desc_ko": "뜨거운 돌솥에 담은 비빔밥입니다.", "desc_en": "Bibimbap served in a hot stone bowl."},
+    {"id": "M007", "ko": "불고기덮밥", "en": "Bulgogi rice bowl", "category": "rice", "price": 11000, "spicy": 0,
+     "allergens": ["쇠고기", "대두", "밀"], "tags": ["아이", "인기"], "options": ["G02", "G03"],
+     "desc_ko": "밥 위에 불고기를 올렸습니다.", "desc_en": "Bulgogi over rice."},
+    {"id": "M008", "ko": "김치볶음밥", "en": "Kimchi fried rice", "category": "rice", "price": 9000, "spicy": 1,
+     "allergens": ["알류", "돼지고기", "새우"], "tags": [], "options": ["G02", "G04"],
+     "desc_ko": "김치와 돼지고기를 넣어 볶고 계란프라이를 올렸습니다.", "desc_en": "Rice fried with kimchi and pork, topped with a fried egg."},
+    {"id": "M009", "ko": "제육덮밥", "en": "Spicy pork rice bowl", "category": "rice", "price": 10000, "spicy": 2,
+     "allergens": ["돼지고기", "대두", "밀"], "tags": [], "options": ["G01", "G02", "G03"],
+     "desc_ko": "밥 위에 제육볶음을 올렸습니다.", "desc_en": "Spicy stir-fried pork over rice."},
+
+    {"id": "M010", "ko": "김치찌개", "en": "Kimchi stew", "category": "stew", "price": 9000, "spicy": 2,
+     "allergens": ["돼지고기", "대두", "새우"], "tags": ["인기", "국물"], "options": ["G01", "G03"],
+     "desc_ko": "묵은 김치와 돼지고기, 두부를 넣고 끓였습니다. 밥이 함께 나옵니다.", "desc_en": "Aged kimchi, pork and tofu stew. Served with rice."},
+    {"id": "M011", "ko": "순두부찌개", "en": "Soft tofu stew", "category": "stew", "price": 9000, "spicy": 2,
+     "allergens": ["대두", "알류", "조개류", "새우"], "tags": ["국물"], "options": ["G01", "G03"],
+     "desc_ko": "순두부와 조개, 계란을 넣고 끓였습니다. 밥이 함께 나옵니다.", "desc_en": "Soft tofu stew with clams and egg. Served with rice."},
+    {"id": "M012", "ko": "된장찌개", "en": "Soybean paste stew", "category": "stew", "price": 9000, "spicy": 0,
+     "allergens": ["대두", "조개류"], "tags": ["국물"], "options": ["G03"],
+     "desc_ko": "된장에 두부와 채소, 조개를 넣고 끓였습니다. 밥이 함께 나옵니다.", "desc_en": "Soybean paste stew with tofu, vegetables and clams. Served with rice."},
+    {"id": "M013", "ko": "갈비탕", "en": "Short rib soup", "category": "stew", "price": 14000, "spicy": 0,
+     "allergens": ["쇠고기", "알류"], "tags": ["아이", "국물"], "options": ["G03"],
+     "desc_ko": "소갈비를 오래 끓인 맑은 국입니다. 밥이 함께 나옵니다.", "desc_en": "Clear soup of slow-cooked beef short ribs. Served with rice."},
+    {"id": "M014", "ko": "육개장", "en": "Spicy beef soup", "category": "stew", "price": 11000, "spicy": 3,
+     "allergens": ["쇠고기", "알류", "대두", "밀"], "tags": ["국물"], "options": ["G03"],
+     "desc_ko": "소고기와 고사리, 대파를 넣은 아주 매운 국입니다. 밥이 함께 나옵니다.", "desc_en": "Very spicy soup with beef, bracken and green onion. Served with rice."},
+
+    {"id": "M015", "ko": "잔치국수", "en": "Warm noodle soup", "category": "noodle", "price": 8000, "spicy": 0,
+     "allergens": ["밀", "알류", "대두"], "tags": ["아이", "국물"], "options": ["G02"],
+     "desc_ko": "따뜻한 국물에 소면을 말았습니다.", "desc_en": "Thin wheat noodles in warm broth."},
+    {"id": "M016", "ko": "비빔국수", "en": "Spicy mixed noodles", "category": "noodle", "price": 8500, "spicy": 2,
+     "allergens": ["밀", "알류", "대두"], "tags": [], "options": ["G01", "G02"],
+     "desc_ko": "소면을 매콤한 양념에 비볐습니다. 차갑게 나옵니다.", "desc_en": "Cold thin noodles mixed with spicy sauce."},
+    {"id": "M017", "ko": "칼국수", "en": "Knife-cut noodle soup", "category": "noodle", "price": 9000, "spicy": 0,
+     "allergens": ["밀", "조개류", "대두"], "tags": ["국물"], "options": ["G02"],
+     "desc_ko": "조개 국물에 칼로 썬 면을 넣고 끓였습니다.", "desc_en": "Hand-cut noodles in clam broth."},
+
+    {"id": "M018", "ko": "해물파전", "en": "Seafood scallion pancake", "category": "side", "price": 15000, "spicy": 0,
+     "allergens": ["밀", "알류", "오징어", "새우", "조개류"], "tags": [], "options": [],
+     "desc_ko": "쪽파와 해물을 넣어 크게 부쳤습니다. 둘이 나눠 먹기 좋습니다.", "desc_en": "Large pancake with scallions and seafood. Good for sharing."},
+    {"id": "M019", "ko": "김치전", "en": "Kimchi pancake", "category": "side", "price": 12000, "spicy": 1,
+     "allergens": ["밀", "새우"], "tags": [], "options": [],
+     "desc_ko": "김치를 넣어 바삭하게 부쳤습니다.", "desc_en": "Crispy pancake with kimchi."},
+    {"id": "M020", "ko": "고기만두", "en": "Pork dumplings", "category": "side", "price": 7000, "spicy": 0,
+     "allergens": ["밀", "돼지고기", "대두"], "tags": ["아이"], "options": [],
+     "desc_ko": "찐만두 여섯 개입니다.", "desc_en": "Six steamed dumplings."},
+    {"id": "M021", "ko": "계란말이", "en": "Rolled omelet", "category": "side", "price": 8000, "spicy": 0,
+     "allergens": ["알류"], "tags": ["아이"], "options": ["G04"],
+     "desc_ko": "계란을 도톰하게 말았습니다.", "desc_en": "Thick rolled omelet."},
+
+    {"id": "M022", "ko": "식혜", "en": "Sweet rice drink", "category": "drink", "price": 3000, "spicy": 0,
+     "allergens": [], "tags": ["아이"], "options": [],
+     "desc_ko": "차갑고 달콤한 쌀 음료입니다.", "desc_en": "Cold, sweet rice drink."},
+    {"id": "M023", "ko": "탄산음료", "en": "Soft drink", "category": "drink", "price": 2000, "spicy": 0,
+     "allergens": [], "tags": [], "options": ["G05"],
+     "desc_ko": "콜라와 사이다 가운데 고릅니다.", "desc_en": "Choose cola or lemon-lime soda."}
+  ]
+}

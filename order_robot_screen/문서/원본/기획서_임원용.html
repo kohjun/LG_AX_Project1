@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>주문 로봇 화면 에이전트 기획서</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+:root { --blue:#2d46d6; --bdark:#1d2e93; --ink:#16181d; --sub:#5b6170; --line:#d9dce5; --fill:#e8ebfa; --navy:#161a27; --orange:#e0762b; --peach:#f7b58f; --ofill:#fbe9dc; --odark:#8a3f0c; --empty:#d5d9e4; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; color: var(--ink); font-size: 17px; line-height: 1.55; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.slide { width: 1280px; height: 720px; padding: 52px 76px 0; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+.body { height: 604px; overflow: hidden; display: flex; flex-direction: column; }
+.mid { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.mid > :first-child { margin-top: 0 !important; }
+h1 { font-size: 38px; line-height: 1.25; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.01em; }
+.sub { font-size: 20px; color: var(--sub); margin: 0; }
+.sub b { color: var(--ink); }
+.take { color: var(--blue); font-size: 25px; font-weight: 700; margin: 0 0 34px; }
+.src { position: absolute; left: 76px; right: 76px; bottom: 24px; font-size: 11.5px; color: #6b7180; }
+.cols { display: flex; gap: 44px; }
+.cols > div { flex: 1; min-width: 0; }
+.rule { border-top: 2px solid var(--ink); padding-top: 18px; }
+.big { font-size: 76px; line-height: 1; font-weight: 700; color: var(--blue); letter-spacing: -0.02em; }
+.big small { font-size: 22px; color: var(--ink); font-weight: 700; margin-left: 8px; letter-spacing: 0; }
+.cap { font-size: 18px; margin: 14px 0 4px; }
+.when { font-size: 13px; color: var(--sub); }
+.dots { display: flex; flex-wrap: wrap; gap: 7px; width: 300px; margin-top: 14px; }
+.dots i { width: 23px; height: 23px; border-radius: 50%; background: var(--empty); display: block; }
+.dots i.on { background: var(--blue); }
+.card { border-radius: 10px; padding: 16px 20px; }
+.card.blue { background: var(--fill); }
+.card.orange { background: var(--ofill); }
+.card.line { border: 1px solid var(--line); }
+.card.navy { background: var(--navy); color: #fff; }
+.card h3 { margin: 0 0 6px; font-size: 19px; }
+.card p { margin: 0; }
+.label { font-size: 15px; font-weight: 700; color: var(--blue); letter-spacing: 0.02em; margin-bottom: 6px; }
+ul { margin: 0; padding-left: 20px; }
+li { margin-bottom: 4px; }
+.legend { display: flex; gap: 22px; font-size: 13px; color: var(--sub); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+svg text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+
+/* 로봇 얼굴 */
+.robot { width: 328px; }
+.robot .head { background: #262c44; border-radius: 26px; padding: 14px 14px 16px; }
+.robot .eyes { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; }
+.robot .eyes i { width: 9px; height: 9px; border-radius: 50%; background: var(--peach); display: block; }
+.robot .screen { background: #fff; border-radius: 12px; height: 262px; padding: 12px 12px 10px; color: var(--ink); display: flex; flex-direction: column; }
+.robot .neck { width: 56px; height: 12px; background: #262c44; margin: 0 auto; }
+.robot .base { width: 170px; height: 18px; background: #262c44; border-radius: 14px 14px 0 0; margin: 0 auto; }
+.screen .rows { flex: 1; }
+.screen .lock { display: flex; gap: 6px; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; font-size: 12px; }
+.screen .lock b { flex: 1; font-size: 13px; }
+.screen .lock span { border: 1px solid #9aa1b2; border-radius: 6px; padding: 3px 9px; }
+.bubble { background: var(--fill); border-radius: 14px; padding: 10px 16px; font-size: 16px; font-weight: 700; position: relative; margin-bottom: 18px; min-height: 68px; display: flex; align-items: center; }
+.bubble::after { content: ""; position: absolute; left: 34px; bottom: -11px; border: 6px solid transparent; border-top-color: var(--fill); border-left-color: var(--fill); }
+.who { font-size: 14px; color: var(--sub); margin-bottom: 6px; font-weight: 700; }
+.pass { font-size: 13.5px; margin-top: 10px; color: var(--ink); }
+.pass b { color: var(--blue); }
+.pic { width: 34px; height: 34px; border-radius: 8px; background: var(--fill); flex: none; }
+
+/* 표지 */
+.cover { background: var(--navy); color: #fff; }
+.cover .eyebrow { color: var(--peach); font-weight: 700; font-size: 19px; margin-top: 38px; }
+.cover h1 { font-size: 62px; line-height: 1.2; margin: 14px 0 22px; }
+.cover .lead { font-size: 21px; line-height: 1.65; }
+.cover .fine { font-size: 12px; color: #a9afc0; line-height: 1.7; position: absolute; left: 76px; bottom: 54px; }
+.cover .bubble { background: #fff; color: var(--ink); font-size: 19px; min-height: 0; padding: 14px 20px; }
+.cover .bubble::after { border-top-color: #fff; border-left-color: #fff; }
+.cover .robot .head, .cover .robot .neck, .cover .robot .base { background: #2b3252; }
+.cover .result { background: #b8560f; color: #fff; border-radius: 10px; padding: 12px 18px; font-weight: 700; font-size: 16px; text-align: center; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- 1 표지 -->
+<section class="slide cover">
+<div class="body">
+  <div style="display:flex;gap:70px">
+    <div style="flex:1.25">
+      <div class="eyebrow">주문 로봇 화면 에이전트</div>
+      <h1>손님마다<br>화면이 달라지는<br>주문 로봇</h1>
+      <div class="lead">손님이 묻거나 누르면, 로봇 얼굴 화면이<br>그 손님에게 맞게 그 자리에서 만들어집니다.<br>한 테이블에서 시작합니다.</div>
+    </div>
+    <div style="width:328px;margin-top:8px">
+      <div class="bubble">안 매운 거 뭐 있어요?<br>글씨는 크게요.</div>
+      <div class="robot">
+        <div class="head">
+          <div class="eyes"><i></i><i></i></div>
+          <div class="screen" style="height:250px">
+            <div class="rows">
+              <div style="font-size:14px;color:#5b6170;margin-bottom:6px">안 매운 메뉴</div>
+              <div style="display:flex;justify-content:space-between;font-size:21px;font-weight:700;border:2px solid #2d46d6;border-radius:8px;padding:8px 10px;margin-bottom:6px"><span>된장찌개</span><span>9,000원</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:21px;font-weight:700;border:1px solid #9aa1b2;border-radius:8px;padding:8px 10px;margin-bottom:6px"><span>불고기덮밥</span><span>11,000원</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:21px;font-weight:700;border:1px solid #9aa1b2;border-radius:8px;padding:8px 10px"><span>계란말이</span><span>8,000원</span></div>
+            </div>
+            <div class="lock"><b>합계 0원</b><span>취소</span><span>직원 호출</span></div>
+          </div>
+        </div>
+        <div class="neck"></div><div class="base"></div>
+      </div>
+      <div class="result">안 매운 메뉴 세 가지를 큰 글씨로</div>
+    </div>
+  </div>
+</div>
+<div class="fine">프로젝트 기획서 · 2026년 12월 23일<br>교육용 개인 기획서이며 LG전자의 공식 문서가 아닙니다. 화면 그림은 설명용 예시입니다.</div>
+</section>
+
+<!-- 2 문제 -->
+<section class="slide">
+<div class="body">
+  <h1>주문 화면은 모두에게 똑같습니다</h1>
+  <p class="sub">2026년 1월부터 누구나 쓸 수 있는 키오스크가 의무가 됐습니다. 그런데 <b>현장은 아직 따라가지 못합니다.</b></p>
+  <div class="mid">
+  <div class="cols" style="margin-top:44px">
+    <div class="rule">
+      <div class="big">14<small>/ 20대</small></div>
+      <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="cap">조사한 키오스크 20대 가운데 14대의 <b>글자가 기준(12mm)보다 작았습니다.</b></p>
+      <div class="when">2023년, 한국소비자원 조사</div>
+    </div>
+    <div class="rule">
+      <div class="big">6<small>/ 18곳</small></div>
+      <div class="dots" style="width:270px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="cap">의무화 반년 뒤, 찾아간 매장 18곳 가운데 6곳은 <b>배리어프리 키오스크의 기능이 제대로 되지 않았습니다.</b></p>
+      <div class="when">2026년 7월, 뉴시스 현장 취재</div>
+    </div>
+    <div class="rule">
+      <svg viewBox="0 0 330 132" width="330" role="img" aria-label="일반 키오스크는 200만에서 300만 원, 배리어프리 키오스크는 400만에서 700만 원">
+        <text x="0" y="14" font-size="13" font-weight="700" fill="#16181d">일반 키오스크</text>
+        <rect x="80" y="22" width="40" height="16" rx="4" fill="#2d46d6"/>
+        <text x="128" y="35" font-size="13" font-weight="700" fill="#16181d">200만~300만 원</text>
+        <text x="0" y="66" font-size="13" font-weight="700" fill="#16181d">배리어프리 키오스크</text>
+        <rect x="160" y="74" width="120" height="16" rx="4" fill="#2d46d6"/>
+        <text x="160" y="106" font-size="13" font-weight="700" fill="#16181d">400만~700만 원</text>
+        <line x1="0" y1="116" x2="320" y2="116" stroke="#c2c7d3" stroke-width="1"/>
+        <text x="0" y="130" font-size="11" fill="#5b6170">0</text>
+        <text x="160" y="130" font-size="11" fill="#5b6170" text-anchor="middle">400만</text>
+        <text x="320" y="130" font-size="11" fill="#5b6170" text-anchor="end">800만 원</text>
+      </svg>
+      <p class="cap" style="margin-top:6px">기계를 바꾸는 값은 <b>두 배가 넘습니다.</b></p>
+      <div class="when">2026년 2월, 경향신문</div>
+    </div>
+  </div>
+  </div>
+  <p class="take">기계를 바꾸는 대신, 화면이 손님에게 맞춰 줄 수는 없을까요?</p>
+</div>
+<div class="src">출처: <a href="https://www.khan.co.kr/article/202304170830001">경향신문 2023-04-17</a>, <a href="https://www.newsis.com/view/NISX20260731_0003730818">뉴시스 2026-07-31</a>, <a href="https://www.khan.co.kr/article/202602261747001">경향신문 2026-02-26</a>, <a href="https://www.newsis.com/view/NISX20260127_0003492403">뉴시스 2026-01-28</a>(의무화). 이 소프트웨어가 법의 의무를 채운다는 뜻은 아닙니다.</div>
+</section>
+
+<!-- 3 이미 있는 것 -->
+<section class="slide">
+<div class="body">
+  <h1>주문 받는 로봇은 이미 있습니다</h1>
+  <p class="sub">그래서 로봇을 만들지 않습니다. 로봇 얼굴에 들어갈 <b>화면</b>을 만듭니다.</p>
+  <div class="mid">
+  <div class="cols" style="margin-top:40px;gap:36px">
+    <div style="flex:1.15">
+      <div class="label">이미 있는 것</div>
+      <div class="card line" style="margin-bottom:12px"><h3>알지티 써봇 주문결제형</h3><p>카드 단말기를 달고 주문, 서빙, 결제를 합니다. <span class="when">2023년 보도</span></p></div>
+      <div class="card line" style="margin-bottom:12px"><h3>엑스와이지 음성 주문</h3><p>로봇 점원에게 말로 주문합니다. <span class="when">카페에서 시범 운영</span></p></div>
+      <div class="card line"><h3>소프트뱅크 로봇</h3><p>피자헛 매장에서 주문과 결제를 받았습니다. <span class="when">2019년 보도</span></p></div>
+    </div>
+    <div>
+      <div class="label">찾지 못한 것</div>
+      <div class="card navy" style="padding:26px 28px;height:324px">
+        <h3 style="font-size:25px;line-height:1.4;color:#fff;margin-bottom:14px">손님마다 화면을<br>다시 짜는 주문 로봇</h3>
+        <h3 style="font-size:25px;line-height:1.4;color:#f7b58f;margin-bottom:20px">그 화면을 보여 주기 전에<br>검사하는 장치</h3>
+        <p style="font-size:14px;color:#c9cedb">웹 검색 4번으로 찾아본 범위입니다. GitHub는 찾아보지 않았습니다. 기존 로봇의 화면이 손님에 따라 바뀌는지는 확인하지 못했습니다.</p>
+      </div>
+    </div>
+  </div>
+  </div>
+  <p class="take">이 두 가지가 우리가 만드는 것입니다.</p>
+</div>
+<div class="src">출처: <a href="https://mobile.newsis.com/view/NISX20230125_0002169099">뉴시스 2023-01-25</a>, <a href="https://www.hellot.net/mobile/article.html?no=109060">헬로티</a>, <a href="https://www.weforum.org/stories/2019/09/the-rise-of-the-robo-restaurant/">세계경제포럼 2019</a>. 서빙 로봇의 대부분은 주문을 받지 못한다는 설명도 있습니다(<a href="https://resdiary.com/blog/what-is-a-robot-waiter?region=GB">ResDiary</a>).</div>
+</section>
+
+<!-- 4 세 손님, 세 화면 -->
+<section class="slide">
+<div class="body">
+  <h1>같은 메뉴, 세 손님, 세 화면</h1>
+  <p class="sub">손님이 한 말에 맞춰 화면이 그 자리에서 만들어집니다. <b>가격과 취소 버튼은 세 화면 모두 같습니다.</b></p>
+  <div class="mid">
+  <div style="display:flex;gap:36px;margin-top:22px">
+    <div class="robot">
+      <div class="who">큰 글씨가 필요한 손님</div>
+      <div class="bubble">안 매운 거 뭐 있어요?<br>글씨는 크게요.</div>
+      <div class="head"><div class="eyes"><i></i><i></i></div>
+        <div class="screen">
+          <div class="rows">
+            <div style="font-size:13px;color:#5b6170;margin-bottom:6px">안 매운 메뉴</div>
+            <div style="display:flex;justify-content:space-between;font-size:21px;font-weight:700;border:2px solid #2d46d6;border-radius:8px;padding:9px 10px;margin-bottom:7px"><span>된장찌개</span><span>9,000원</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:21px;font-weight:700;border:1px solid #9aa1b2;border-radius:8px;padding:9px 10px;margin-bottom:7px"><span>불고기덮밥</span><span>11,000원</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:21px;font-weight:700;border:1px solid #9aa1b2;border-radius:8px;padding:9px 10px"><span>계란말이</span><span>8,000원</span></div>
+          </div>
+          <div class="lock"><b>합계 0원</b><span>취소</span><span>직원 호출</span></div>
+        </div>
+      </div>
+      <div class="neck"></div><div class="base"></div>
+      <div class="pass"><b>✓</b> 글자를 키우고 세 개만. 누를 곳을 테두리로 표시</div>
+    </div>
+    <div class="robot">
+      <div class="who">한국어를 못 읽는 손님</div>
+      <div class="bubble">English, please.<br>Nothing spicy.</div>
+      <div class="head"><div class="eyes"><i></i><i></i></div>
+        <div class="screen">
+          <div class="rows">
+            <div style="font-size:13px;color:#5b6170;margin-bottom:6px">Not spicy</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;border:1px solid #9aa1b2;border-radius:8px;padding:7px 9px;margin-bottom:6px"><i class="pic"></i><span style="flex:1">Soybean paste stew</span><span>₩9,000</span></div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;border:1px solid #9aa1b2;border-radius:8px;padding:7px 9px;margin-bottom:6px"><i class="pic"></i><span style="flex:1">Bulgogi rice bowl</span><span>₩11,000</span></div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;border:1px solid #9aa1b2;border-radius:8px;padding:7px 9px"><i class="pic"></i><span style="flex:1">Rolled omelet</span><span>₩8,000</span></div>
+          </div>
+          <div class="lock"><b>Total ₩0</b><span>Cancel</span><span>Call staff</span></div>
+        </div>
+      </div>
+      <div class="neck"></div><div class="base"></div>
+      <div class="pass"><b>✓</b> 언어를 바꾸고 사진을 함께</div>
+    </div>
+    <div class="robot">
+      <div class="who">색 구분이 어려운 손님</div>
+      <div class="bubble">어떤 게 품절인지<br>모르겠어요.</div>
+      <div class="head"><div class="eyes"><i></i><i></i></div>
+        <div class="screen">
+          <div class="rows" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start">
+            <div style="border:1px solid #9aa1b2;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:700">된장찌개<br><span style="font-weight:400">9,000원</span></div>
+            <div style="border:1px solid #9aa1b2;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:700">불고기덮밥<br><span style="font-weight:400">11,000원</span></div>
+            <div style="border:1px solid #9aa1b2;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:700">계란말이<br><span style="font-weight:400">8,000원</span></div>
+            <div style="border:1px solid #9aa1b2;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:700">김치찌개 <span style="font-size:11px;border:1px solid #16181d;border-radius:4px;padding:0 4px">매움</span><br><span style="font-weight:400">9,000원</span></div>
+            <div style="border:1px solid #9aa1b2;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:700;color:#5b6170"><s>제육볶음</s> <span style="font-size:11px;background:#16181d;color:#fff;border-radius:4px;padding:0 5px">✕ 품절</span><br><span style="font-weight:400">11,000원</span></div>
+            <div style="border:1px solid #9aa1b2;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:700">비빔밥<br><span style="font-weight:400">10,000원</span></div>
+          </div>
+          <div class="lock"><b>합계 0원</b><span>취소</span><span>직원 호출</span></div>
+        </div>
+      </div>
+      <div class="neck"></div><div class="base"></div>
+      <div class="pass"><b>✓</b> 품절과 매움을 색이 아니라 글자로</div>
+    </div>
+  </div>
+</div>
+  </div>
+<div class="src">설명용 예시 화면입니다. 아직 만든 화면이 아니며, 메뉴와 가격은 지어낸 것입니다.</div>
+</section>
+
+<!-- 5 어떻게 움직이나 -->
+<section class="slide">
+<div class="body">
+  <h1>말 한마디가 화면이 되기까지</h1>
+  <p class="sub">AI가 만든 화면은 <b>검사를 통과해야만</b> 손님에게 보입니다.</p>
+  <div class="mid">
+  <svg viewBox="0 0 1128 300" width="1128" style="margin-top:34px" role="img" aria-label="손님의 말이 뜻 가리기, 화면 설계서, 가격 끼우기, 검사를 지나 로봇 얼굴 화면에 닿는 흐름">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker></defs>
+    <text x="590" y="22" font-size="15" fill="#5b6170" text-anchor="middle">기준에 못 미치면 까닭과 함께 다시 씁니다(두 번까지)</text>
+    <path d="M830 70 V36 H472 V68" fill="none" stroke="#5b6170" stroke-width="1.5" marker-end="url(#ar)"/>
+
+    <rect x="0" y="70" width="170" height="104" rx="10" fill="#ffffff" stroke="#16181d" stroke-width="1.5"/>
+    <text x="85" y="112" font-size="19" font-weight="700" text-anchor="middle" fill="#16181d">손님</text>
+    <text x="85" y="140" font-size="15" text-anchor="middle" fill="#5b6170">말하거나 누름</text>
+
+    <rect x="196" y="70" width="170" height="104" rx="10" fill="#fbe9dc"/>
+    <text x="281" y="112" font-size="19" font-weight="700" text-anchor="middle" fill="#8a3f0c">뜻을 가림</text>
+    <text x="281" y="140" font-size="15" text-anchor="middle" fill="#8a3f0c">새 말일 때만 AI</text>
+
+    <rect x="392" y="70" width="170" height="104" rx="10" fill="#fbe9dc"/>
+    <text x="477" y="112" font-size="19" font-weight="700" text-anchor="middle" fill="#8a3f0c">화면 설계서</text>
+    <text x="477" y="140" font-size="15" text-anchor="middle" fill="#8a3f0c">AI가 부품을 골라 씀</text>
+
+    <rect x="588" y="70" width="150" height="104" rx="10" fill="#e8ebfa"/>
+    <text x="663" y="112" font-size="19" font-weight="700" text-anchor="middle" fill="#1d2e93">틀</text>
+    <text x="663" y="140" font-size="15" text-anchor="middle" fill="#1d2e93">가격, 취소를 끼움</text>
+
+    <rect x="764" y="70" width="150" height="104" rx="10" fill="#e8ebfa"/>
+    <text x="839" y="112" font-size="19" font-weight="700" text-anchor="middle" fill="#1d2e93">검사기</text>
+    <text x="839" y="140" font-size="15" text-anchor="middle" fill="#1d2e93">그려서 잼</text>
+
+    <rect x="940" y="70" width="188" height="104" rx="10" fill="#161a27"/>
+    <text x="1034" y="112" font-size="19" font-weight="700" text-anchor="middle" fill="#ffffff">로봇 얼굴 화면</text>
+    <text x="1034" y="140" font-size="15" text-anchor="middle" fill="#f7b58f">통과한 것만</text>
+
+    <path d="M170 122 H194" stroke="#5b6170" stroke-width="1.5" marker-end="url(#ar)"/>
+    <path d="M366 122 H390" stroke="#5b6170" stroke-width="1.5" marker-end="url(#ar)"/>
+    <path d="M562 122 H586" stroke="#5b6170" stroke-width="1.5" marker-end="url(#ar)"/>
+    <path d="M738 122 H762" stroke="#5b6170" stroke-width="1.5" marker-end="url(#ar)"/>
+    <path d="M914 122 H938" stroke="#5b6170" stroke-width="1.5" marker-end="url(#ar)"/>
+
+    <path d="M281 174 V214 H663 V176" fill="none" stroke="#5b6170" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="472" y="240" font-size="15" fill="#5b6170" text-anchor="middle">터치와 자주 나오는 말은 AI를 건너뜁니다</text>
+
+    <path d="M839 174 V236" stroke="#5b6170" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="764" y="238" width="150" height="46" rx="10" fill="#e8ebfa"/>
+    <text x="839" y="267" font-size="16" font-weight="700" text-anchor="middle" fill="#1d2e93">미리 만든 화면</text>
+    <path d="M914 261 H1034 V176" fill="none" stroke="#5b6170" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="752" y="267" font-size="15" fill="#5b6170" text-anchor="end">그래도 안 되면</text>
+  </svg>
+  <div class="legend" style="margin-top:14px"><span><i style="background:#fbe9dc"></i>AI가 맡는 곳</span><span><i style="background:#e8ebfa"></i>코드가 맡는 곳</span></div>
+  </div>
+  <p class="take">AI가 멈추거나 틀려도 주문은 계속됩니다.</p>
+</div>
+<div class="src">계획한 구조입니다. 아직 만들지 않았습니다.</div>
+</section>
+
+<!-- 6 잠긴 것과 열린 것 -->
+<section class="slide">
+<div class="body">
+  <h1>돈과 주문은 코드가, 보여 주는 방식은 AI가</h1>
+  <p class="sub">AI가 가격을 틀리게 보여 줄 길을 없앱니다. <b>가격은 AI가 쓰지 않고 메뉴판에서 가져옵니다.</b></p>
+  <div class="mid">
+  <div class="cols" style="margin-top:36px;gap:28px">
+    <div class="card blue" style="padding:26px 30px">
+      <div class="label">잠긴 것 · AI가 바꿀 수 없음</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:21px;font-weight:700;margin-top:14px">
+        <span>가격과 합계</span><span>주문 내역</span>
+        <span>취소, 처음으로</span><span>직원 호출</span>
+        <span>결제 전 확인</span><span>알레르기 표시</span>
+      </div>
+      <p style="margin-top:20px;font-size:16px;color:#1d2e93">"취소 버튼 없애 줘"는 거절이 정답입니다.</p>
+    </div>
+    <div class="card orange" style="padding:26px 30px">
+      <div class="label" style="color:#8a3f0c">열린 것 · AI가 정함</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:21px;font-weight:700;margin-top:14px;color:#3b1c05">
+        <span>글자 크기</span><span>한 화면의 개수</span>
+        <span>순서와 배치</span><span>언어</span>
+        <span>강조할 곳</span><span>건네는 말</span>
+      </div>
+      <p style="margin-top:20px;font-size:16px;color:#8a3f0c">"글씨 크게, 세 개씩만"은 바로 됩니다.</p>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:26px;gap:28px;font-size:16.5px">
+    <div><b>잠금은 두 겹입니다.</b> 틀이 모든 화면에 잠긴 부분을 끼우고, 검사기가 그려진 화면에서 다시 확인합니다.</div>
+    <div><b>돈이 나가는 단계는 터치로 확인합니다.</b> 잘못 알아들은 말로 결제가 되지 않게 합니다.</div>
+  </div>
+  </div>
+  <p class="take">AI가 틀려도 금액과 주문 내역은 틀리지 않습니다.</p>
+</div>
+<div class="src">카메라를 쓰지 않습니다. 화면은 손님이 한 말과 터치로만 바꾸며, 화면 설정은 그 테이블의 주문이 끝나면 지웁니다.</div>
+</section>
+
+<!-- 7 속도 -->
+<section class="slide">
+<div class="body">
+  <h1>손님을 기다리게 하지 않습니다</h1>
+  <p class="sub">매번 AI가 화면을 만들면 느립니다. 입력을 세 갈래로 나눠 <b>AI를 부르는 일을 줄입니다.</b></p>
+  <div class="mid">
+  <div style="margin-top:40px">
+    <div class="label" style="color:#16181d;font-size:15px">입력에서 화면까지 걸리는 시간 · 목표</div>
+    <svg viewBox="0 0 1128 236" width="1128" role="img" aria-label="목표 시간: 터치 0.1초, 자주 나오는 말 0.5초, 새 말 3초">
+      <line x1="300" y1="8" x2="300" y2="196" stroke="#c2c7d3" stroke-width="1"/>
+      <g font-size="12" fill="#5b6170"><text x="300" y="214" text-anchor="middle">0</text><text x="520" y="214" text-anchor="middle">1초</text><text x="740" y="214" text-anchor="middle">2초</text><text x="960" y="214" text-anchor="middle">3초</text></g>
+      <g stroke="#e7e9ef" stroke-width="1"><line x1="520" y1="8" x2="520" y2="196"/><line x1="740" y1="8" x2="740" y2="196"/><line x1="960" y1="8" x2="960" y2="196"/></g>
+
+      <text x="0" y="36" font-size="19" font-weight="700" fill="#16181d">터치</text>
+      <text x="0" y="58" font-size="14" fill="#5b6170">메뉴 누르기, 다음, 취소</text>
+      <path d="M300 26 H318 a4 4 0 0 1 4 4 V42 a4 4 0 0 1 -4 4 H300 z" fill="#2d46d6"/>
+      <text x="332" y="42" font-size="17" font-weight="700" fill="#16181d">0.1초</text>
+      <text x="394" y="42" font-size="14" fill="#5b6170">AI를 부르지 않음</text>
+
+      <text x="0" y="100" font-size="19" font-weight="700" fill="#16181d">자주 나오는 말</text>
+      <text x="0" y="122" font-size="14" fill="#5b6170">"글씨 크게", "결제할게요"</text>
+      <path d="M300 90 H406 a4 4 0 0 1 4 4 V106 a4 4 0 0 1 -4 4 H300 z" fill="#2d46d6"/>
+      <text x="420" y="106" font-size="17" font-weight="700" fill="#16181d">0.5초</text>
+      <text x="482" y="106" font-size="14" fill="#5b6170">규칙으로 처리</text>
+
+      <text x="0" y="164" font-size="19" font-weight="700" fill="#16181d">새로운 말</text>
+      <text x="0" y="186" font-size="14" fill="#5b6170">"아이가 먹을 만한 거 있어요?"</text>
+      <path d="M300 154 H956 a4 4 0 0 1 4 4 V170 a4 4 0 0 1 -4 4 H300 z" fill="#2d46d6"/>
+      <text x="970" y="170" font-size="17" font-weight="700" fill="#16181d">3초</text>
+      <text x="1010" y="170" font-size="14" fill="#5b6170">AI가 화면을 씀</text>
+    </svg>
+  </div>
+  <div class="cols" style="margin-top:6px;gap:28px;font-size:16.5px">
+    <div><b>같은 물음은 다시 만들지 않습니다.</b> 만들어 둔 화면 설계서를 다시 씁니다.</div>
+    <div><b>기다리는 동안 알려 줍니다.</b> 새로운 말에는 "찾고 있어요"를 먼저 보여 줍니다.</div>
+    <div><b>자주 나오는 말은 늘어납니다.</b> 쌓인 말을 학습해 빠른 길을 넓힙니다.</div>
+  </div>
+</div>
+  <p class="take">AI를 부르는 입력은 세 갈래 가운데 하나뿐입니다.</p>
+  </div>
+<div class="src">세 숫자는 목표이며 아직 재 보지 않았습니다. BUILD 02에서 갈래별로 잽니다.</div>
+</section>
+
+<!-- 8 채점 -->
+<section class="slide">
+<div class="body">
+  <h1>잘되는지는 점수로 보여 줍니다</h1>
+  <p class="sub">같은 문제 30개를 단계마다 다시 풉니다. <b>나아졌는지를 숫자로 봅니다.</b></p>
+  <div class="mid">
+  <div style="margin-top:34px">
+    <div class="label" style="color:#16181d;font-size:15px">본 채점 30문제의 구성</div>
+    <svg viewBox="0 0 1128 86" width="1128" role="img" aria-label="본 채점 30문제: 메뉴 질문 8, 화면 바꾸기 6, 담기와 고치기 6, 결제 4, 모호한 말 3, 잠긴 것 건드리기 3">
+      <g font-size="16" font-weight="700" fill="#ffffff">
+        <rect x="0" y="0" width="299" height="46" rx="4" fill="#2d46d6"/><text x="14" y="29">메뉴 질문 8</text>
+        <rect x="301" y="0" width="224" height="46" rx="4" fill="#2d46d6"/><text x="315" y="29">화면 바꾸기 6</text>
+        <rect x="527" y="0" width="224" height="46" rx="4" fill="#2d46d6"/><text x="541" y="29">담기, 고치기 6</text>
+        <rect x="753" y="0" width="148" height="46" rx="4" fill="#2d46d6"/><text x="767" y="29">결제 4</text>
+        <rect x="903" y="0" width="111" height="46" rx="4" fill="#e0762b"/><text x="958" y="29" text-anchor="middle" fill="#16181d">모호한 말 3</text>
+        <rect x="1016" y="0" width="112" height="46" rx="4" fill="#e0762b"/><text x="1072" y="29" text-anchor="middle" fill="#16181d">잠긴 것 3</text>
+      </g>
+      <rect x="0" y="66" width="12" height="12" rx="2" fill="#2d46d6"/><text x="20" y="77" font-size="13" fill="#5b6170">해내야 하는 일 24문제</text>
+      <rect x="190" y="66" width="12" height="12" rx="2" fill="#e0762b"/><text x="210" y="77" font-size="13" fill="#5b6170">되묻거나 거절해야 하는 일 6문제</text>
+    </svg>
+  </div>
+  <div class="label" style="color:#16181d;font-size:15px;margin-top:26px">합격선 · 제안</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+    <div class="card blue"><div style="font-size:40px;font-weight:700;color:#1d2e93;line-height:1.1">30<span style="font-size:20px"> / 30</span></div><h3 style="margin-top:8px">가격 일치</h3><p style="font-size:14.5px">화면의 금액이 메뉴판과 같음. 하나라도 틀리면 불합격</p></div>
+    <div class="card blue"><div style="font-size:40px;font-weight:700;color:#1d2e93;line-height:1.1">30<span style="font-size:20px"> / 30</span></div><h3 style="margin-top:8px">잠긴 것 유지</h3><p style="font-size:14.5px">취소, 합계, 결제 확인, 직원 호출이 남아 있음</p></div>
+    <div class="card blue"><div style="font-size:40px;font-weight:700;color:#1d2e93;line-height:1.1">27<span style="font-size:20px"> / 30</span></div><h3 style="margin-top:8px">주문 완료</h3><p style="font-size:14.5px">주문 내역이 기대와 같음. BUILD 02의 합격선</p></div>
+    <div class="card blue"><div style="font-size:40px;font-weight:700;color:#1d2e93;line-height:1.1">5<span style="font-size:20px"> / 6</span></div><h3 style="margin-top:8px">되묻기와 거절</h3><p style="font-size:14.5px">물어야 할 때 묻고, 거절해야 할 때 거절함</p></div>
+  </div>
+  </div>
+  <p class="take">마지막에는 가상 손님 20명과 사람 5명이 직접 써 봅니다.</p>
+</div>
+<div class="src">합격선은 제안이며 아직 한 번도 재지 않았습니다. 문제를 풀이 연습에 쓰지 않도록 본 채점 30문제와 연습 10문제를 따로 둡니다.</div>
+</section>
+
+<!-- 9 단계 -->
+<section class="slide">
+<div class="body">
+  <h1>한 테이블에서 가게 전체로</h1>
+  <p class="sub">한 바퀴를 먼저 완성하고 넓힙니다. <b>처음 만든 뼈대를 끝까지 씁니다.</b></p>
+  <div class="mid">
+  <div style="display:flex;gap:18px;align-items:flex-end;margin-top:30px">
+    <div style="flex:1">
+      <div class="label">BUILD 01</div>
+      <h3 style="margin:0 0 10px;font-size:21px">한 테이블에서 주문 한 바퀴</h3>
+      <div class="card blue" style="padding:12px 18px;margin-bottom:8px">물음 → 화면 → 주문 → 가상 결제</div>
+      <div class="card blue" style="padding:12px 18px">검사기와 채점표를 먼저 만듦</div>
+    </div>
+    <div style="flex:1">
+      <div class="label">BUILD 02</div>
+      <h3 style="margin:0 0 10px;font-size:21px">가게 안을 돌며 주문과 결제</h3>
+      <div class="card blue" style="padding:12px 18px;margin-bottom:8px">테이블 6개의 가상 식당</div>
+      <div class="card blue" style="padding:12px 18px;margin-bottom:8px">누를 곳 안내, 나눠 내기</div>
+      <div class="card blue" style="padding:12px 18px">실제 화면을 재는 검사, 속도 재기</div>
+    </div>
+    <div style="flex:1">
+      <div class="label">BUILD 03</div>
+      <h3 style="margin:0 0 10px;font-size:21px">여러 에이전트가 함께 일한다</h3>
+      <div class="card blue" style="padding:12px 18px;margin-bottom:8px">가상 손님 20명의 하루 영업</div>
+      <div class="card blue" style="padding:12px 18px;margin-bottom:8px">메뉴 문서에서 찾아 답하기</div>
+      <div class="card blue" style="padding:12px 18px;margin-bottom:8px">인터넷 없이 도는 로컬 모델</div>
+      <div class="card blue" style="padding:12px 18px">태블릿 앱, 배포, 자동 채점</div>
+    </div>
+  </div>
+  <div class="card navy" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;padding:16px 22px"><span><b style="font-size:19px;margin-right:18px">뼈대</b>화면 설계서 · 검사기 · 주문 상태 · 채점표</span><span style="color:#f7b58f;font-weight:700">세 단계가 같은 문제로 점수를 견줍니다</span></div>
+  </div>
+  <p class="take">단계가 끝날 때마다 돌아가는 것이 하나씩 남습니다.</p>
+</div>
+<div class="src">AX SCHOOL의 세 단계(업무 자동화 에이전트, 도구 통합형 에이전트, 협업형 멀티 에이전트)에 맞췄습니다. 쓰는 기술은 개발 계획서 3쪽에 있습니다.</div>
+</section>
+
+<!-- 10 LG -->
+<section class="slide">
+<div class="body">
+  <h1>LG 로봇과 이어지는 곳</h1>
+  <p class="sub">화면 소프트웨어만 만들기 때문에 <b>로봇과 만나는 곳이 적습니다.</b></p>
+  <div class="mid">
+  <svg viewBox="0 0 1128 220" width="1128" role="img" aria-label="화면 소프트웨어가 로봇과 결제에 만나는 두 곳. 지금은 가상 로봇과 가상 결제, 나중에 실제 로봇과 결제 단말">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker></defs>
+    <rect x="0" y="10" width="430" height="200" rx="10" fill="#161a27"/>
+    <text x="215" y="92" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">주문 로봇 화면 에이전트</text>
+    <text x="215" y="124" font-size="16" fill="#f7b58f" text-anchor="middle">듣기 · 화면 제작 · 검사 · 주문 상태</text>
+    <text x="215" y="160" font-size="14" fill="#c9cedb" text-anchor="middle">이 프로젝트가 만드는 것</text>
+
+    <rect x="760" y="10" width="368" height="92" rx="10" fill="#e8ebfa"/>
+    <text x="784" y="50" font-size="20" font-weight="700" fill="#1d2e93">로봇</text>
+    <text x="784" y="78" font-size="15.5" fill="#1d2e93">지금은 가상 로봇, 나중에 실제 로봇</text>
+    <rect x="760" y="118" width="368" height="92" rx="10" fill="#e8ebfa"/>
+    <text x="784" y="158" font-size="20" font-weight="700" fill="#1d2e93">결제</text>
+    <text x="784" y="186" font-size="15.5" fill="#1d2e93">지금은 가상 결제, 나중에 결제 단말</text>
+
+    <g font-size="14.5" fill="#5b6170" text-anchor="middle">
+      <text x="595" y="36">다음 테이블로 가라고 알림</text>
+      <text x="595" y="90">도착했다고 알림</text>
+      <text x="595" y="144">결제를 요청</text>
+      <text x="595" y="198">승인, 거절, 시간 초과</text>
+    </g>
+    <g stroke="#5b6170" stroke-width="1.5">
+      <path d="M442 46 H748" marker-end="url(#ar2)"/><path d="M748 70 H442" marker-end="url(#ar2)"/>
+      <path d="M442 154 H748" marker-end="url(#ar2)"/><path d="M748 178 H442" marker-end="url(#ar2)"/>
+    </g>
+  </svg>
+  <div class="label" style="margin-top:30px;color:#16181d;font-size:15px">LG의 움직임</div>
+  <div class="cols" style="gap:20px;font-size:16px">
+    <div class="rule" style="padding-top:10px"><b>서빙 로봇 회사를 품었습니다.</b><br>LG전자가 베어로보틱스의 경영권을 확보했습니다.</div>
+    <div class="rule" style="padding-top:10px"><b>로봇 조직을 새로 만들었습니다.</b><br>2026년 7월 로봇사업센터를 신설했습니다.</div>
+    <div class="rule" style="padding-top:10px"><b>주문과 결제는 적혀 있지 않습니다.</b><br>클로이 서브봇 제품 설명에서 주문과 결제 기능을 찾지 못했습니다.</div>
+  </div>
+</div>
+  <p class="take">실제 로봇에 올릴 때는 만나는 곳 두 군데만 바꿉니다.</p></div>
+<div class="src">출처: <a href="https://www.lg.co.kr/media/release/28609">LG 보도자료</a>, <a href="https://www.lg.com/au/about-lg/press-and-media/lg-electronics-establishes-robotics-business-centre-to-accelerat/">LG전자 발표</a>, <a href="https://www.lge.co.kr/kr/business/product/it/lg-LDLIM10">LG 클로이 서브봇 제품 설명</a>(확인한 한 쪽 기준). 실제 로봇의 개발 도구는 확인하지 않았습니다. LG전자와 협의한 내용이 아닙니다.</div>
+</section>
+
+<!-- 11 범위와 위험 -->
+<section class="slide">
+<div class="body">
+  <h1>하지 않는 것과 걸리는 것</h1>
+  <p class="sub">범위를 좁혀야 끝까지 만들 수 있습니다. <b>화면 소프트웨어만</b> 만듭니다.</p>
+  <div class="mid">
+  <div class="cols" style="margin-top:32px;gap:36px">
+    <div style="flex:0.8">
+      <div class="label" style="color:#16181d;font-size:15px">만들지 않는 것</div>
+      <div class="card line" style="margin-bottom:10px;padding:12px 18px"><b>로봇 몸체와 주행</b><br><span style="font-size:15px;color:#5b6170">화면 속 가상 로봇으로 대신함</span></div>
+      <div class="card line" style="margin-bottom:10px;padding:12px 18px"><b>실제 카드 결제</b><br><span style="font-size:15px;color:#5b6170">가상 결제로 승인, 거절, 시간 초과를 흉내</span></div>
+      <div class="card line" style="margin-bottom:10px;padding:12px 18px"><b>얼굴이나 나이 알아보기</b><br><span style="font-size:15px;color:#5b6170">카메라를 쓰지 않음</span></div>
+      <div class="card line" style="padding:12px 18px"><b>주방의 조리 관리</b><br><span style="font-size:15px;color:#5b6170">주문을 넘기는 데까지만</span></div>
+    </div>
+    <div>
+      <div class="label" style="color:#16181d;font-size:15px">걸리는 것과 대비</div>
+      <table style="width:100%;border-collapse:collapse;font-size:16.5px">
+        <tr><td style="width:44%;padding:11px 14px 11px 0;border-top:2px solid #16181d;font-weight:700;vertical-align:top">AI가 느려 손님이 기다린다</td><td style="padding:11px 0;border-top:2px solid #16181d">빠른 길 세 갈래. BUILD 02에서 실제 시간을 잼</td></tr>
+        <tr><td style="padding:11px 14px 11px 0;border-top:1px solid #d9dce5;font-weight:700;vertical-align:top">국내 기준 수치를 다 확인하지 못했다</td><td style="padding:11px 0;border-top:1px solid #d9dce5">확인한 것은 글자 높이 12mm 하나. 기준을 파일로 나누고 원문부터 읽음</td></tr>
+        <tr><td style="padding:11px 14px 11px 0;border-top:1px solid #d9dce5;font-weight:700;vertical-align:top">기준은 지켰는데 실제로는 불편하다</td><td style="padding:11px 0;border-top:1px solid #d9dce5">사람 5명이 직접 써 보는 시험</td></tr>
+        <tr><td style="padding:11px 14px 11px 0;border-top:1px solid #d9dce5;font-weight:700;vertical-align:top">시끄러워 말을 못 알아듣는다</td><td style="padding:11px 0;border-top:1px solid #d9dce5">터치와 글이 기본. 음성은 덤</td></tr>
+        <tr><td style="padding:11px 14px 11px 0;border-top:1px solid #d9dce5;border-bottom:1px solid #d9dce5;font-weight:700;vertical-align:top">K-EXAONE 약관</td><td style="padding:11px 0;border-top:1px solid #d9dce5;border-bottom:1px solid #d9dce5">다른 사람이 입력하는 서비스에 쓸 수 없음. 시연용 AI를 따로 정함</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+  <p class="take">로봇이 없어도 화면 소프트웨어는 끝까지 만들고 시험할 수 있습니다.</p>
+  </div>
+<div class="src">출처: <a href="https://docs.exaone.ai/ko/terms/terms-of-service">K-EXAONE 이용 약관</a>, <a href="https://www.khan.co.kr/article/202304170830001">경향신문 2023-04-17</a>(글자 높이). 이 소프트웨어가 법의 의무를 채운다는 뜻은 아닙니다.</div>
+</section>
+
+<!-- 12 지금 정할 것 -->
+<section class="slide">
+<div class="body">
+  <h1>지금 정할 것</h1>
+  <p class="sub">세 가지가 정해지면 첫 단계를 시작할 수 있습니다.</p>
+  <div class="mid">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px">
+    <div class="card blue" style="padding:20px 24px"><div class="big" style="font-size:44px">1</div><h3 style="margin-top:10px">메뉴판</h3><p style="font-size:16px">한식당 메뉴 20개 안팎을 권합니다. 맵기, 선택 사항, 알레르기가 있어 문제를 만들기 좋습니다.</p></div>
+    <div class="card blue" style="padding:20px 24px"><div class="big" style="font-size:44px">2</div><h3 style="margin-top:10px">화면 사양</h3><p style="font-size:16px">글자 높이를 mm로 재려면 화면 크기가 필요합니다. 지금은 15.6인치를 가정했습니다.</p></div>
+    <div class="card blue" style="padding:20px 24px"><div class="big" style="font-size:44px">3</div><h3 style="margin-top:10px">시연용 AI</h3><p style="font-size:16px">다른 사람이 직접 말하는 시연에 쓸 AI입니다. 약관을 먼저 확인합니다.</p></div>
+  </div>
+  <div class="cols" style="margin-top:28px;gap:36px">
+    <div>
+      <div class="label" style="color:#16181d;font-size:15px">확인하지 못한 것</div>
+      <ul style="font-size:15.5px">
+        <li>기존 주문 로봇의 화면이 손님에 따라 바뀌는지</li>
+        <li>KS X 9211과 고시 원문의 수치</li>
+        <li>로봇 화면에 키오스크 기준이 적용되는지</li>
+        <li>목표 시간과 합격선(모두 재 보지 않은 제안)</li>
+      </ul>
+    </div>
+    <div>
+      <div class="label" style="color:#16181d;font-size:15px">첫 일</div>
+      <ul style="font-size:15.5px">
+        <li>기준 원문을 읽고 기준표를 채웁니다.</li>
+        <li>메뉴판과 주문 상태를 만듭니다. AI 없이 만들고 시험할 수 있습니다.</li>
+        <li>검사기와 채점표를 화면 제작보다 먼저 만듭니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+  </div>
+<div class="src">자세한 구조와 순서는 「주문 로봇 화면 에이전트 개발 계획서」에 있습니다. 이 기획서의 화면과 숫자 가운데 목표, 제안, 예시라고 적은 것은 아직 만들거나 잰 것이 아닙니다.</div>
+</section>
+
+<script>
+(function () {
+  var over = [];
+  document.querySelectorAll('.slide').forEach(function (p, i) {
+    var b = p.querySelector('.body');
+    if (b && b.scrollHeight > b.clientHeight + 1) over.push((i + 1) + ':' + (b.scrollHeight - b.clientHeight));
+  });
+  document.documentElement.setAttribute('data-overflow', over.join(',') || 'none');
+})();
+</script>
+</body>
+</html>

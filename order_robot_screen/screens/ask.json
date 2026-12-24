@@ -1,0 +1,11 @@
+{
+  "screen": "ask",
+  "style": {"text_scale": 1.0},
+  "parts": [
+    {
+      "part": "ask",
+      "question": {"ko": "잘 못 알아들었어요. 어떻게 할까요?", "en": "Sorry, I missed that. What would you like to do?"},
+      "answers": {"ko": ["메뉴판 보기", "담은 것 보기", "직원 부르기"], "en": ["See the menu", "See my order", "Call staff"]}
+    }
+  ]
+}

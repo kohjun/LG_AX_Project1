@@ -1,0 +1,9 @@
+{
+  "screen": "menu_list",
+  "say": {"ko": "드시고 싶은 것을 눌러 주세요.", "en": "Touch what you would like."},
+  "style": {"text_scale": 1.0, "per_page": 5},
+  "parts": [
+    {"part": "menu_card", "menu_id": "$each_menu"},
+    {"part": "pager"}
+  ]
+}

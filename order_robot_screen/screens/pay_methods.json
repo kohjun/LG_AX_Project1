@@ -1,0 +1,6 @@
+{
+  "screen": "pay_methods",
+  "say": {"ko": "어떻게 결제할까요?", "en": "How would you like to pay?"},
+  "style": {"text_scale": 1.0},
+  "parts": [{"part": "pay_methods"}, {"part": "split"}]
+}

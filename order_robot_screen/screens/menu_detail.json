@@ -1,0 +1,5 @@
+{
+  "screen": "menu_detail",
+  "style": {"text_scale": 1.0},
+  "parts": [{"part": "menu_detail", "menu_id": "$menu_id", "desc": true}]
+}

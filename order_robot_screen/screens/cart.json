@@ -1,0 +1,6 @@
+{
+  "screen": "cart",
+  "say": {"ko": "담은 것이 맞는지 봐 주세요.", "en": "Please check your order."},
+  "style": {"text_scale": 1.0},
+  "parts": [{"part": "cart"}, {"part": "pager"}]
+}
